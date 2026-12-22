@@ -338,7 +338,7 @@ function CoverSlide() {
       </p>
       <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto w-full">
         {[
-          { icon: 'truck', label: 'On-Site Field Testing', sub: 'Trained technicians, ASTM F1936 protocol' },
+          { icon: 'truck', label: 'On-Site Field Testing', sub: 'Testing to ASTM F1936' },
           { icon: 'shield', label: 'Independent Results', sub: 'Zero installer ties or conflicts' },
           { icon: 'monitor', label: 'Compliance Software', sub: 'Records, history, maintenance alerts' },
         ].map(({ icon, label, sub }) => (
@@ -362,7 +362,7 @@ function RiskSlide() {
         <div className="text-emerald-400 font-semibold text-sm uppercase tracking-widest mb-3">The Stakes</div>
         <h2 className="text-5xl font-black text-white mb-4">When a field fails,<br />districts pay.</h2>
         <p className="text-slate-400 text-lg max-w-xl">
-          ASTM F1936 is the federal safety standard for artificial turf. Most Texas fields have no documented independent test on record — leaving athletic directors and administrators exposed.
+          ASTM F1936 is the industry specification for how hard a synthetic turf field can be. Most Texas fields have no documented independent test on record — leaving athletic directors and administrators exposed.
         </p>
       </div>
       <div className="grid grid-cols-3 gap-6">
@@ -476,14 +476,14 @@ function TestingProcessSlide() {
       <div className="mb-8">
         <div className="text-emerald-400 font-semibold text-sm uppercase tracking-widest mb-3">How We Test</div>
         <h2 className="text-5xl font-black text-white mb-3">We come to your field.<br />Here is what happens.</h2>
-        <p className="text-slate-400 text-lg max-w-2xl">Our certified technicians conduct a full on-site evaluation using a calibrated missile drop device across a standardized 12-point grid — producing a complete ASTM F1936 compliance record.</p>
+        <p className="text-slate-400 text-lg max-w-2xl">A full on-site evaluation using the ASTM F355 missile drop method across a standardized 12-point grid, reported against the ASTM F1936 limit.</p>
       </div>
 
       {/* Steps */}
       <div className="flex items-start gap-4 mb-10">
         {[
-          { icon: 'calendar', step: '01', label: 'Schedule', desc: 'We coordinate visits around your game calendar — 2 or 4 times per year per field.' },
-          { icon: 'truck', step: '02', label: 'Arrive On-Site', desc: 'A certified ASTF technician arrives with calibrated testing equipment.' },
+          { icon: 'calendar', step: '01', label: 'Schedule', desc: 'We coordinate visits around your game calendar — twice a year per field.' },
+          { icon: 'truck', step: '02', label: 'Arrive On-Site', desc: 'We set up the test equipment and check field and weather conditions.' },
           { icon: 'grid', step: '03', label: 'Test the Grid', desc: 'Minimum 12 points across the field using a standardized location protocol.' },
           { icon: 'clipboard', step: '04', label: 'Report & Upload', desc: 'Full results delivered within 24 hours and synced to your dashboard.' },
         ].map(({ icon, step, label, desc }, i, arr) => (
@@ -872,41 +872,41 @@ function PricingSlide() {
       <div className="mb-10">
         <div className="text-emerald-400 font-semibold text-sm uppercase tracking-widest mb-3">Pricing</div>
         <h2 className="text-5xl font-black text-white mb-4">Simple. Predictable. Defensible.</h2>
-        <p className="text-slate-400 text-lg">Annual contracts. On-site visits + platform access included. No one-off tests.</p>
+        <p className="text-slate-400 text-lg">Agreements include two on-site visits a year and platform access.</p>
       </div>
       <div className="grid grid-cols-3 gap-6">
         {[
           {
-            name: 'Essential',
-            price: '$3,000',
-            per: 'per field / year',
-            sub: '$250 / month',
-            desc: '1–4 fields · 2 visits/year',
-            features: ['Pre-season + post-season testing', 'GMAX, shear factor, infill depth', 'ASTM F1936 compliance reports', 'Field Health dashboard access', 'Historical trend tracking', '24-hr report turnaround'],
+            name: 'One-Time Test',
+            price: '$3,500',
+            per: 'per field',
+            sub: 'Single visit',
+            desc: 'A snapshot of one day',
+            features: ['1 on-site assessment', 'GMAX, infill depth, visual condition', 'Independent written report'],
             highlight: false,
           },
           {
-            name: 'Pro',
-            price: '$5,400',
+            name: 'Multi-Year Agreement',
+            price: '$2,500',
             per: 'per field / year',
-            sub: '$450 / month',
-            desc: '1–4 fields · 4 visits/year',
-            features: ['Quarterly on-site monitoring', 'Everything in Essential', 'Mid-season issue detection', 'Maintenance alert notifications', 'Insurer-ready documentation', 'Priority scheduling'],
+            sub: '3-year term',
+            desc: '2 visits/year, every year',
+            features: ['Everything in Annual', 'Year-over-year wear record for each field', 'Data to support replacement budgets'],
             highlight: true,
           },
           {
-            name: 'District Shield',
-            price: 'Custom',
-            per: 'tailored to your district',
-            sub: '5+ fields',
-            desc: 'Flat district rate · 5+ fields',
-            features: ['Everything in Pro', 'Unlimited fields — one price', 'Dedicated technician', 'District-wide dashboard', 'Board presentation materials', 'Risk manager portal access'],
+            name: 'Annual Agreement',
+            price: '$2,500',
+            per: 'per field / year',
+            sub: '1-year term',
+            desc: '2 visits/year',
+            features: ['2 on-site assessments', 'GMAX, infill depth, visual condition', 'Independent written reports', 'Field Health dashboard access', 'Shear testing available on request'],
             highlight: false,
           },
         ].map(({ name, price, per, sub, desc, features, highlight }) => (
           <div key={name} className={`rounded-2xl border p-7 relative ${highlight ? 'border-emerald-500/50 bg-emerald-500/5 ring-1 ring-emerald-500/20' : 'border-slate-700 bg-slate-800/40'}`}>
             {highlight && (
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-xs font-bold px-3 py-1 rounded-full">Most Popular</div>
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-black text-xs font-bold px-3 py-1 rounded-full">Best Value</div>
             )}
             <div className="text-slate-400 text-sm font-semibold mb-1">{name}</div>
             <div className="text-4xl font-black text-white mb-1">{price}</div>
@@ -925,9 +925,9 @@ function PricingSlide() {
         ))}
       </div>
       <div className="mt-6 flex items-center justify-center gap-8 text-slate-400 text-sm">
-        <span>Platform access <span className="text-white font-medium">included in all plans</span> — historical records, compliance docs, trend tracking</span>
+        <span>Platform access <span className="text-white font-medium">included in agreements</span> — historical records, compliance docs, trend tracking</span>
         <span>·</span>
-        <span>No one-time testing. Annual contracts only.</span>
+        <span>Agreements cost less per year than a single one-time test.</span>
       </div>
     </div>
   )
@@ -941,13 +941,13 @@ function AskSlide() {
         Let&apos;s protect your fields — and your district.
       </h2>
       <p className="text-slate-400 text-xl max-w-2xl mb-12 leading-relaxed">
-        Start with a free pilot test on one field. We&apos;ll come out, run the full ASTM protocol, and deliver a complete compliance report — no obligation.
+        Tell us how many fields you have. We&apos;ll send a proposal for two independent assessments a year on each one.
       </p>
       <div className="grid grid-cols-3 gap-6 w-full max-w-3xl mb-12">
         {[
-          { icon: 'calendar', step: '1', label: 'Schedule a pilot test', sub: 'One field, free, no obligation' },
-          { icon: 'clipboard', step: '2', label: 'Review your report', sub: 'Full ASTM F1936 compliance documentation' },
-          { icon: 'shield', step: '3', label: 'Enroll your district', sub: 'Annual contract, all fields covered' },
+          { icon: 'calendar', step: '1', label: 'Get a proposal', sub: 'Priced per field' },
+          { icon: 'clipboard', step: '2', label: 'Set your test dates', sub: 'Two visits a year, around your seasons' },
+          { icon: 'shield', step: '3', label: 'Build your record', sub: 'A dated report for every field, every visit' },
         ].map(({ icon, step, label, sub }) => (
           <div key={step} className="rounded-xl border border-slate-700 bg-slate-800/40 p-5">
             <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto mb-3">
