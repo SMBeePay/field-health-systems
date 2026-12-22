@@ -82,9 +82,8 @@ export const authOptions: NextAuthOptions = {
     }
   },
   pages: {
-    signIn: '/auth/login',
-    signOut: '/auth/logout',
-    error: '/auth/error'
+    signIn: '/app/auth/login',
+    error: '/app/auth/login'
   },
   secret: process.env.NEXTAUTH_SECRET
 }

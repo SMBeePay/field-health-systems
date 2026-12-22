@@ -1,10 +1,17 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Settings, LogOut, Bell } from 'lucide-react'
-import { mockUser } from '@/lib/mock-data'
+import { LogOut } from 'lucide-react'
+import { useSession, signOut } from 'next-auth/react'
+
+export const ROLE_LABELS: Record<string, string> = {
+  SUPER_ADMIN: 'FHS Administrator',
+  ORG_ADMIN: 'Organization Admin',
+}
 
 export function Header() {
+  const { data: session } = useSession()
+  const displayName = session?.user.name || session?.user.email || ''
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
@@ -22,43 +29,24 @@ export function Header() {
 
         {/* Right side */}
         <div className="flex items-center gap-2">
-          {/* Bell */}
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="p-2 rounded-lg transition-colors hover:bg-slate-100"
-            style={{ color: '#64748b' }}
-          >
-            <Bell className="w-5 h-5" />
-          </motion.button>
-
-          {/* Settings */}
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="p-2 rounded-lg transition-colors hover:bg-slate-100"
-            style={{ color: '#64748b' }}
-          >
-            <Settings className="w-5 h-5" />
-          </motion.button>
-
-          <div className="w-px h-6 bg-slate-200 mx-1" />
-
           {/* User avatar */}
           <motion.div
-            whileHover={{ scale: 1.02 }}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors"
+            className="flex items-center gap-2.5 px-3 py-2 rounded-lg transition-colors"
           >
             <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold" style={{ background: '#1F8A8A' }}>
-              {mockUser.name.charAt(0)}
+              {displayName.charAt(0).toUpperCase()}
             </div>
             <div>
-              <p className="text-sm font-medium leading-tight" style={{ color: '#12324A' }}>{mockUser.name}</p>
-              <p className="text-xs leading-tight" style={{ color: '#64748b' }}>Athletic Director</p>
+              <p className="text-sm font-medium leading-tight" style={{ color: '#12324A' }}>{displayName}</p>
+              <p className="text-xs leading-tight" style={{ color: '#64748b' }}>{session ? ROLE_LABELS[session.user.role] ?? 'Team Member' : ''}</p>
             </div>
           </motion.div>
 
           <motion.button
+            type="button"
+            onClick={() => signOut({ callbackUrl: '/' })}
+            aria-label="Sign out"
+            title="Sign out"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="p-2 rounded-lg transition-colors hover:bg-slate-100"

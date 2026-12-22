@@ -1,120 +1,37 @@
 import { withAuth } from 'next-auth/middleware'
 import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
+
+const LOGIN_PAGE = '/app/auth/login'
+
+/** Signed-in pages shared by every organization. Their APIs only return the
+ *  user's own organization's data. */
+const SHARED_SECTIONS = new Set(['dashboard', 'fields', 'testing', 'reports', 'analytics', 'settings'])
 
 export default withAuth(
-  function middleware(request: NextRequest) {
+  function middleware(request) {
     const token = request.nextauth.token
-    const { pathname } = request.nextUrl
+    const section = request.nextUrl.pathname.split('/')[2] ?? ''
 
-    // Allow public routes
-    if (
-      pathname.startsWith('/api/auth') ||
-      pathname.startsWith('/auth') ||
-      pathname === '/' ||
-      pathname.startsWith('/partnerships') ||
-      pathname.startsWith('/schedule-assessment') ||
-      pathname.startsWith('/athlete-safety') ||
-      pathname.startsWith('/testing') ||
-      pathname.startsWith('/maintenance') ||
-      pathname.startsWith('/analytics') ||
-      pathname.startsWith('/reports') ||
-      pathname.startsWith('/team') ||
-      pathname.startsWith('/marketing') ||
-      pathname.startsWith('/_next') ||
-      pathname.startsWith('/public') ||
-      pathname.includes('.')
-    ) {
-      return NextResponse.next()
-    }
+    // Login, forgot password, reset password, unauthorized
+    if (section === 'auth') return NextResponse.next()
 
-    // Redirect unauthenticated users to login
-    if (!token) {
-      const loginUrl = new URL('/auth/login', request.url)
-      loginUrl.searchParams.set('callbackUrl', pathname)
-      return NextResponse.redirect(loginUrl)
-    }
+    if (token?.role === 'SUPER_ADMIN') return NextResponse.next()
+    if (SHARED_SECTIONS.has(section)) return NextResponse.next()
 
-    // Admin routes - only SUPER_ADMIN can access
-    if (pathname.startsWith('/admin')) {
-      if (token.role !== 'SUPER_ADMIN') {
-        return NextResponse.redirect(new URL('/auth/unauthorized', request.url))
-      }
-      return NextResponse.next()
-    }
+    // Anything else is /app/admin (super admins only) or /app/[orgSlug]
+    if (section !== 'admin' && token?.organizationSlug === section) return NextResponse.next()
 
-    // Organization routes - /app/[orgSlug]
-    if (pathname.startsWith('/app/')) {
-      const pathParts = pathname.split('/')
-      const orgSlug = pathParts[2]
-
-      // Super admin can access any org
-      if (token.role === 'SUPER_ADMIN') {
-        return NextResponse.next()
-      }
-
-      // Users can only access their own organization
-      if (token.organizationSlug !== orgSlug) {
-        return NextResponse.redirect(new URL('/auth/unauthorized', request.url))
-      }
-
-      return NextResponse.next()
-    }
-
-    // Dashboard routes - authenticated users only
-    if (pathname.startsWith('/dashboard') || pathname.startsWith('/settings')) {
-      return NextResponse.next()
-    }
-
-    return NextResponse.next()
+    return NextResponse.redirect(new URL('/app/auth/unauthorized', request.url))
   },
   {
+    pages: { signIn: LOGIN_PAGE, error: LOGIN_PAGE },
     callbacks: {
-      authorized: ({ token, req }) => {
-        // Allow access to public routes without a token
-        const { pathname } = req.nextUrl
-        
-        if (
-          pathname.startsWith('/api/auth') ||
-          pathname.startsWith('/auth') ||
-          pathname === '/' ||
-          pathname.startsWith('/partnerships') ||
-          pathname.startsWith('/schedule-assessment') ||
-          pathname.startsWith('/athlete-safety') ||
-          pathname.startsWith('/testing') ||
-          pathname.startsWith('/maintenance') ||
-          pathname.startsWith('/analytics') ||
-          pathname.startsWith('/reports') ||
-          pathname.startsWith('/team') ||
-          pathname.startsWith('/marketing') ||
-          pathname.startsWith('/_next') ||
-          pathname.startsWith('/public') ||
-          pathname.includes('.')
-        ) {
-          return true
-        }
-
-        // All other routes require authentication
-        return !!token
-      },
+      authorized: ({ token, req }) =>
+        req.nextUrl.pathname.startsWith('/app/auth/') || !!token,
     },
   }
 )
 
 export const config = {
-  matcher: [
-    /*
-     * Only apply middleware to protected routes:
-     * - /app/* (organization dashboards)  
-     * - /admin/* (admin panel)
-     * - /dashboard/* (authenticated user dashboards)
-     * - /settings/* (user settings)
-     * - /fields/* (field management - authenticated)
-     */
-    '/app/:path*',
-    '/admin/:path*', 
-    '/dashboard/:path*',
-    '/settings/:path*',
-    '/fields/:path*'
-  ],
+  matcher: ['/app/:path*'],
 }

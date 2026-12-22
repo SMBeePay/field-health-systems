@@ -42,22 +42,27 @@ export async function POST(request: NextRequest) {
     })
 
     // Send email (if configured)
-    if (process.env.EMAIL_SERVER_HOST && process.env.EMAIL_SERVER_USER) {
+    const env = process.env
+    const host = env.EMAIL_SERVER_HOST || env.SMTP_HOST
+    const mailUser = env.EMAIL_SERVER_USER || env.SMTP_USER
+    if (!host || !mailUser) {
+      console.error('Password reset requested, but no email server is configured')
+    } else {
       try {
-        const transporter = nodemailer.createTransporter({
-          host: process.env.EMAIL_SERVER_HOST,
-          port: parseInt(process.env.EMAIL_SERVER_PORT || '587'),
+        const transporter = nodemailer.createTransport({
+          host,
+          port: parseInt(env.EMAIL_SERVER_PORT || env.SMTP_PORT || '587'),
           secure: false,
           auth: {
-            user: process.env.EMAIL_SERVER_USER,
-            pass: process.env.EMAIL_SERVER_PASSWORD,
+            user: mailUser,
+            pass: env.EMAIL_SERVER_PASSWORD || env.SMTP_PASSWORD,
           },
         })
 
-        const resetUrl = `${process.env.APP_URL}/auth/reset-password?token=${token}`
+        const resetUrl = `${env.APP_URL || env.NEXTAUTH_URL}/app/auth/reset-password?token=${token}`
 
         await transporter.sendMail({
-          from: process.env.EMAIL_FROM,
+          from: env.EMAIL_FROM || env.SMTP_FROM,
           to: email,
           subject: 'Password Reset Request - Field Health Systems',
           html: `

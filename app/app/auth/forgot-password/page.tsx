@@ -45,11 +45,11 @@ export default function ForgotPasswordPage() {
               Check your email
             </h2>
             <p className="mt-2 text-sm text-gray-600">
-              We&apos;ve sent a password reset link to {email}
+              If there is an account for {email}, a password reset link is on its way.
             </p>
             <div className="mt-6">
               <Link
-                href="/app/login"
+                href="/app/auth/login"
                 className="text-sm font-medium hover:underline"
                 style={{ color: '#1F8A8A' }}
               >
@@ -112,7 +112,7 @@ export default function ForgotPasswordPage() {
 
           <div className="text-center">
             <Link
-              href="/app/login"
+              href="/app/auth/login"
               className="text-sm font-medium hover:underline"
               style={{ color: '#1F8A8A' }}
             >

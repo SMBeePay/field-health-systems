@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Header } from '@/components/layout/header'
 import { Sidebar } from '@/components/layout/sidebar'
@@ -22,7 +22,16 @@ const inputClass =
 const labelClass = 'text-sm font-medium text-slate-700 mb-1 block'
 
 export default function NewFieldPage() {
+  return (
+    <Suspense>
+      <NewFieldForm />
+    </Suspense>
+  )
+}
+
+function NewFieldForm() {
   const router = useRouter()
+  const orgSlug = useSearchParams().get('org')
   const [submitting, setSubmitting] = useState(false)
   const [apiError, setApiError] = useState<string | null>(null)
 
@@ -56,6 +65,7 @@ export default function NewFieldPage() {
         name: form.name.trim(),
         type: form.type,
       }
+      if (orgSlug) payload.organizationSlug = orgSlug
       if (form.surface.trim()) payload.surface = form.surface.trim()
       if (form.manufacturer.trim()) payload.manufacturer = form.manufacturer.trim()
       if (form.infillType.trim()) payload.infillType = form.infillType.trim()
@@ -80,7 +90,7 @@ export default function NewFieldPage() {
       }
 
       // Navigate to the new field detail page
-      router.push(`/fields/${data.field.id}`)
+      router.push(`/app/fields/${data.field.id}`)
     } catch (err) {
       setApiError(err instanceof Error ? err.message : 'An unexpected error occurred')
     } finally {
@@ -105,7 +115,7 @@ export default function NewFieldPage() {
               className="mb-6"
             >
               <Link
-                href="/fields"
+                href={orgSlug ? `/app/${orgSlug}` : '/app/fields'}
                 className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -358,7 +368,7 @@ export default function NewFieldPage() {
                 {/* ── Actions ───────────────────────────────────────── */}
                 <div className="flex items-center justify-end gap-3 pt-2">
                   <Link
-                    href="/fields"
+                    href={orgSlug ? `/app/${orgSlug}` : '/app/fields'}
                     className="border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
                   >
                     Cancel

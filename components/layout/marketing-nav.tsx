@@ -69,7 +69,7 @@ export function MarketingNav({ activePath }: MarketingNavProps) {
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-5 flex-shrink-0">
             <Link
-              href="/app/login"
+              href="/app/auth/login"
               className="text-sm font-semibold transition-colors whitespace-nowrap"
               style={{ color: '#0D1B2A' }}
               onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = '#1E88E5')}
@@ -140,7 +140,7 @@ export function MarketingNav({ activePath }: MarketingNavProps) {
               })}
               <div className="pt-4 space-y-3 border-t" style={{ borderColor: '#E6E6EA' }}>
                 <Link
-                  href="/app/login"
+                  href="/app/auth/login"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-2 text-base font-semibold"
                   style={{ color: '#0D1B2A' }}

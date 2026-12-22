@@ -267,7 +267,7 @@ export default function FieldsPage() {
                       >
                         <FieldStatusCard
                           field={field as Parameters<typeof FieldStatusCard>[0]['field']}
-                          onClick={() => router.push(`/fields/${field.id}`)}
+                          onClick={() => router.push(`/app/fields/${field.id}`)}
                         />
                       </motion.div>
                     ))}
@@ -291,7 +291,7 @@ export default function FieldsPage() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: 0.3, delay: 0.5 + index * 0.05 }}
                           className="px-6 py-4 hover:bg-gray-50 cursor-pointer"
-                          onClick={() => router.push(`/fields/${field.id}`)}
+                          onClick={() => router.push(`/app/fields/${field.id}`)}
                         >
                           <div className="grid grid-cols-12 gap-4 items-center">
                             <div className="col-span-3">
@@ -338,7 +338,7 @@ export default function FieldsPage() {
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation()
-                                  router.push(`/fields/${field.id}`)
+                                  router.push(`/app/fields/${field.id}`)
                                 }}
                                 className="text-teal-600 hover:text-teal-700"
                               >

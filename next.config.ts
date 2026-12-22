@@ -89,6 +89,14 @@ const nextConfig: NextConfig = {
         destination: '/services/turf-testing',
         permanent: true,
       },
+      // Older sign-in and dashboard addresses, including links in sent emails
+      { source: '/app/login', destination: '/app/auth/login', permanent: false },
+      { source: '/app/forgot-password', destination: '/app/auth/forgot-password', permanent: false },
+      { source: '/auth/:path*', destination: '/app/auth/:path*', permanent: false },
+      { source: '/login', destination: '/app/auth/login', permanent: false },
+      { source: '/dashboard', destination: '/app/dashboard', permanent: false },
+      { source: '/fields/:path*', destination: '/app/fields/:path*', permanent: false },
+      { source: '/admin/:path*', destination: '/app/admin/:path*', permanent: false },
       // Outdated copy of the homepage with old pricing
       {
         source: '/marketing',

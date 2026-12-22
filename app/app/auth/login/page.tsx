@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react'
 import { signIn, getSession } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { safeAppPath } from '@/lib/safe-redirect'
 import { Shield } from 'lucide-react'
 
 function LoginForm() {
@@ -13,7 +14,7 @@ function LoginForm() {
   const [error, setError] = useState('')
   const router = useRouter()
   const searchParams = useSearchParams()
-  const callbackUrl = searchParams.get('callbackUrl') || '/'
+  const callbackUrl = searchParams.get('callbackUrl')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -31,13 +32,8 @@ function LoginForm() {
         setError('Invalid email or password')
       } else {
         const session = await getSession()
-        if (session?.user.role === 'SUPER_ADMIN') {
-          router.push('/app/admin')
-        } else if (session?.user.organizationSlug) {
-          router.push(`/app/${session.user.organizationSlug}`)
-        } else {
-          router.push(callbackUrl)
-        }
+        const home = session?.user.role === 'SUPER_ADMIN' ? '/app/admin' : '/app/dashboard'
+        router.push(safeAppPath(callbackUrl, window.location.origin, home))
       }
     } catch {
       setError('An error occurred. Please try again.')
@@ -110,7 +106,7 @@ function LoginForm() {
 
             <div className="flex justify-end">
               <Link
-                href="/app/forgot-password"
+                href="/app/auth/forgot-password"
                 className="text-sm font-medium transition-colors"
                 style={{ color: '#1F8A8A' }}
               >

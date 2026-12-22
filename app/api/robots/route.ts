@@ -14,6 +14,7 @@ Crawl-delay: 1
 
 # Block admin and private areas
 Disallow: /admin/
+Disallow: /app/
 Disallow: /api/
 Disallow: /.well-known/
 Disallow: /private/

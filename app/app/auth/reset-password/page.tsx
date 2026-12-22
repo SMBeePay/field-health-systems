@@ -70,7 +70,7 @@ function ResetPasswordForm() {
       if (response.ok) {
         setSuccess(true)
         setTimeout(() => {
-          router.push('/app/login')
+          router.push('/app/auth/login')
         }, 3000)
       } else {
         const data = await response.json()
@@ -107,7 +107,7 @@ function ResetPasswordForm() {
             </p>
             <div className="mt-6">
               <Link
-                href="/app/forgot-password"
+                href="/app/auth/forgot-password"
                 className="text-sm font-medium hover:underline"
                 style={{ color: '#1F8A8A' }}
               >
@@ -133,7 +133,7 @@ function ResetPasswordForm() {
             </p>
             <div className="mt-6">
               <Link
-                href="/app/login"
+                href="/app/auth/login"
                 className="text-sm font-medium hover:underline"
                 style={{ color: '#1F8A8A' }}
               >

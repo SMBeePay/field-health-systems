@@ -68,11 +68,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Forbidden: insufficient permissions' }, { status: 403 })
     }
 
-    if (!organizationId) {
+    const body = await req.json()
+
+    // Administrators can add a field to any client; everyone else only to their own
+    let targetOrgId: string | null = organizationId
+    if (role === UserRole.SUPER_ADMIN && body.organizationSlug) {
+      const org = await prisma.organization.findUnique({
+        where: { slug: String(body.organizationSlug) },
+        select: { id: true },
+      })
+      if (!org) {
+        return NextResponse.json({ error: 'Organization not found' }, { status: 404 })
+      }
+      targetOrgId = org.id
+    }
+    if (!targetOrgId) {
       return NextResponse.json({ error: 'No organization associated with your account' }, { status: 403 })
     }
 
-    const body = await req.json()
     const {
       name,
       type,
@@ -116,7 +129,7 @@ export async function POST(req: NextRequest) {
         name: name.trim(),
         type: type as FieldType,
         status: FieldStatus.GOOD,
-        organizationId,
+        organizationId: targetOrgId,
         installDate: installDate ? new Date(installDate) : undefined,
         manufacturer: manufacturer ?? undefined,
         surface: surface ?? undefined,

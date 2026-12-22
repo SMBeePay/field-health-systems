@@ -3,32 +3,28 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import {
-  LayoutDashboard,
-  MapPin,
-  TestTube,
-  Wrench,
-  FileText,
-  BarChart3,
-  Users,
-  Settings,
-  Shield
-} from 'lucide-react'
+import { useSession } from 'next-auth/react'
+import { LayoutDashboard, MapPin, TestTube, Settings, Shield } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
+// Reports, Analytics, Maintenance, Team and Settings stay out of the menu until
+// their pages show real data instead of examples.
 const navigation = [
-  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'Fields', href: '/fields', icon: MapPin },
-  { name: 'Testing Data', href: '/testing', icon: TestTube },
-  { name: 'Maintenance', href: '/maintenance', icon: Wrench },
-  { name: 'Reports', href: '/reports', icon: FileText },
-  { name: 'Analytics', href: '/analytics', icon: BarChart3 },
-  { name: 'Team', href: '/team', icon: Users },
-  { name: 'Settings', href: '/settings', icon: Settings },
+  { name: 'Dashboard', href: '/app/dashboard', icon: LayoutDashboard },
+  { name: 'Fields', href: '/app/fields', icon: MapPin },
+  { name: 'Testing Data', href: '/app/testing', icon: TestTube },
 ]
 
 export function Sidebar() {
   const pathname = usePathname()
+  const { data: session } = useSession()
+  const isSuperAdmin = session?.user.role === 'SUPER_ADMIN'
+  // The shared pages list one organization's fields, so an administrator who
+  // doesn't belong to one only gets the admin panel.
+  const items = [
+    ...(isSuperAdmin ? [{ name: 'Admin Panel', href: '/app/admin', icon: Settings }] : []),
+    ...(isSuperAdmin && !session?.user.organizationId ? [] : navigation),
+  ]
 
   return (
     <motion.nav
@@ -53,7 +49,7 @@ export function Sidebar() {
 
       {/* Nav items */}
       <div className="flex-1 px-3 py-4 space-y-0.5">
-        {navigation.map((item, index) => {
+        {items.map((item, index) => {
           const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
           return (
             <motion.div
@@ -102,11 +98,6 @@ export function Sidebar() {
         })}
       </div>
 
-      {/* Bottom org label */}
-      <div className="px-5 py-4 border-t" style={{ borderColor: '#0d2438' }}>
-        <div className="text-xs font-medium" style={{ color: '#64748b' }}>Lincoln High School</div>
-        <div className="text-xs mt-0.5" style={{ color: '#475569' }}>Athletic Director</div>
-      </div>
     </motion.nav>
   )
 }

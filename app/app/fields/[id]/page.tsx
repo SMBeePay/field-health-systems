@@ -5,7 +5,6 @@ import { motion } from 'framer-motion'
 import { Header } from '@/components/layout/header'
 import { Sidebar } from '@/components/layout/sidebar'
 import { FieldDiagram } from '@/components/ui/field-diagram'
-import { PerformanceChart } from '@/components/ui/performance-chart'
 import { MaintenanceAlerts } from '@/components/ui/maintenance-alerts'
 import { InfillSpecEditor } from '@/components/ui/infill-spec-editor'
 import { gradeGmax, gradeInfill, gradeShear, gradeTextColor, highestGmax } from '@/lib/grading'
@@ -28,6 +27,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
+import { useSession } from 'next-auth/react'
 
 interface FieldRecord {
   id: string
@@ -44,6 +44,7 @@ interface FieldRecord {
   longitude?: number | null
   length?: number | null
   width?: number | null
+  organization?: { slug: string }
   installDate?: Date
   lastTestingDate?: Date
 }
@@ -156,6 +157,13 @@ export default function FieldDetailPage() {
     return () => { cancelled = true }
   }, [id, loadField])
 
+  // Administrators open fields from a client's page, so take them back there
+  const { data: session } = useSession()
+  const backHref =
+    session?.user.role === 'SUPER_ADMIN' && field?.organization
+      ? `/app/${field.organization.slug}`
+      : '/app/fields'
+
   const latestTest = testingData[0] ?? null
   const firstTest = testingData.length > 1 ? testingData[testingData.length - 1] : null
   const infillSpec = field?.infillSpecDepth
@@ -189,7 +197,7 @@ export default function FieldDetailPage() {
           <Sidebar />
           <main className="flex-1 p-6">
             <Link
-              href="/fields"
+              href={backHref}
               className="flex items-center text-gray-600 hover:text-gray-900 mb-6"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
@@ -202,7 +210,7 @@ export default function FieldDetailPage() {
               </h2>
               <p className="text-sm text-slate-500 mb-6">{error}</p>
               <Link
-                href="/fields"
+                href={backHref}
                 className="border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
               >
                 Back to Fields
@@ -232,7 +240,7 @@ export default function FieldDetailPage() {
             >
               <div className="flex items-center space-x-4 mb-4">
                 <Link
-                  href="/fields"
+                  href={backHref}
                   className="flex items-center text-gray-600 hover:text-gray-900"
                 >
                   <ArrowLeft className="w-4 h-4 mr-1" />
@@ -273,7 +281,7 @@ export default function FieldDetailPage() {
                 {/* Action buttons */}
                 <div className="flex items-center gap-3">
                   <Link
-                    href={`/fields/${id}/test/new`}
+                    href={`/app/fields/${id}/test/new`}
                     className="inline-flex items-center gap-2 text-white rounded-lg px-4 py-2.5 text-sm font-semibold"
                     style={{ background: '#4CAF50' }}
                   >
@@ -440,7 +448,7 @@ export default function FieldDetailPage() {
                         <Gauge className="w-10 h-10 text-slate-300" />
                         <p className="text-sm text-slate-500">No test results yet</p>
                         <Link
-                          href={`/fields/${id}/test/new`}
+                          href={`/app/fields/${id}/test/new`}
                           className="text-sm font-medium text-white rounded-lg px-4 py-2"
                           style={{ background: '#4CAF50' }}
                         >
@@ -476,13 +484,6 @@ export default function FieldDetailPage() {
                     field={field as unknown as Parameters<typeof FieldDiagram>[0]['field']}
                     testingData={(latestTest ?? undefined) as unknown as Parameters<typeof FieldDiagram>[0]['testingData']}
                   />
-
-                  {/* Performance Chart */}
-                  <PerformanceChart
-                    title={`${field.name as string} Performance Trends`}
-                    timeframe="30d"
-                    onTimeframeChange={() => {}}
-                  />
                 </div>
               )}
 
@@ -491,7 +492,7 @@ export default function FieldDetailPage() {
                   {/* Quick action */}
                   <div className="flex justify-end">
                     <Link
-                      href={`/fields/${id}/test/new`}
+                      href={`/app/fields/${id}/test/new`}
                       className="inline-flex items-center gap-2 text-white rounded-lg px-4 py-2.5 text-sm font-semibold"
                       style={{ background: '#4CAF50' }}
                     >
@@ -517,7 +518,7 @@ export default function FieldDetailPage() {
                         <Gauge className="w-10 h-10 text-slate-300 mx-auto mb-3" />
                         <p className="text-sm text-slate-500">No testing records yet.</p>
                         <Link
-                          href={`/fields/${id}/test/new`}
+                          href={`/app/fields/${id}/test/new`}
                           className="inline-flex items-center gap-2 mt-4 text-sm font-medium text-white rounded-lg px-4 py-2"
                           style={{ background: '#4CAF50' }}
                         >

@@ -95,7 +95,7 @@ export function CapitalPlanSummary() {
         {rows.map((r) => (
           <Link
             key={r.id}
-            href={`/fields/${r.id}`}
+            href={`/app/fields/${r.id}`}
             className="flex items-center justify-between py-3 gap-3 hover:bg-slate-50 -mx-2 px-2 rounded-lg"
           >
             <div className="min-w-0">

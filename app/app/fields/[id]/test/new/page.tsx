@@ -246,7 +246,7 @@ export default function NewTestPage() {
       }
 
       // Redirect back to the field detail page with a success indicator
-      router.push(`/fields/${fieldId}?testSaved=1`)
+      router.push(`/app/fields/${fieldId}?testSaved=1`)
     } catch (err) {
       setApiError(err instanceof Error ? err.message : 'An unexpected error occurred')
     } finally {
@@ -294,7 +294,7 @@ export default function NewTestPage() {
               className="mb-6"
             >
               <Link
-                href={`/fields/${fieldId}`}
+                href={`/app/fields/${fieldId}`}
                 className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -491,7 +491,7 @@ export default function NewTestPage() {
                 {/* ── Actions ───────────────────────────────────────── */}
                 <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
                   <Link
-                    href={`/fields/${fieldId}`}
+                    href={`/app/fields/${fieldId}`}
                     className="border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 transition-colors"
                   >
                     Cancel

@@ -23,7 +23,7 @@ export default function UnauthorizedPage() {
             </div>
             <div>
               <Link
-                href="/app/login"
+                href="/app/auth/login"
                 className="text-sm font-medium hover:underline"
                 style={{ color: '#1F8A8A' }}
               >

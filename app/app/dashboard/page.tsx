@@ -9,7 +9,6 @@ import { Sidebar } from '@/components/layout/sidebar'
 import { StatusOverview } from '@/components/ui/status-overview'
 import { FieldStatusCard } from '@/components/ui/field-status-card'
 import { MaintenanceAlerts } from '@/components/ui/maintenance-alerts'
-import { PerformanceChart } from '@/components/ui/performance-chart'
 import { CapitalPlanSummary } from '@/components/ui/capital-plan-summary'
 import { designTokens } from '@/lib/design-tokens'
 import { Plus } from 'lucide-react'
@@ -57,7 +56,6 @@ function SkeletonCard() {
 }
 
 export default function Dashboard() {
-  const [selectedTimeframe, setSelectedTimeframe] = useState<'7d' | '30d' | '90d'>('30d')
   const [fields, setFields] = useState<ReturnType<typeof normaliseField>[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -200,7 +198,7 @@ export default function Dashboard() {
                         >
                           <FieldStatusCard
                             field={field as Parameters<typeof FieldStatusCard>[0]['field']}
-                            onClick={() => router.push(`/fields/${field.id}`)}
+                            onClick={() => router.push(`/app/fields/${field.id}`)}
                           />
                         </motion.div>
                       ))}
@@ -215,10 +213,7 @@ export default function Dashboard() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: 0.4 }}
               >
-                <MaintenanceAlerts
-                  recommendations={[]}
-                  onViewAll={() => router.push('/maintenance')}
-                />
+                <MaintenanceAlerts recommendations={[]} />
               </motion.div>
             </div>
 
@@ -233,19 +228,6 @@ export default function Dashboard() {
                 <CapitalPlanSummary />
               </motion.div>
             )}
-
-            {/* Performance Chart */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.5 }}
-            >
-              <PerformanceChart
-                title="Field Performance Trends"
-                timeframe={selectedTimeframe}
-                onTimeframeChange={setSelectedTimeframe}
-              />
-            </motion.div>
           </div>
         </main>
       </div>

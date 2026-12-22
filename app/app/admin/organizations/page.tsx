@@ -120,7 +120,7 @@ export default function AdminOrganizationsPage() {
 
       {/* Breadcrumbs */}
       <nav className="flex text-sm text-gray-600">
-        <Link href="/admin" className="hover:text-teal-600">Admin</Link>
+        <Link href="/app/admin" className="hover:text-teal-600">Admin</Link>
         <span className="mx-2">/</span>
         <span>Organizations</span>
       </nav>
