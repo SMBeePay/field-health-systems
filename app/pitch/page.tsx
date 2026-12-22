@@ -16,29 +16,27 @@ const PITCH_FOOTBALL_DATA = {
   testingTechnician: 'S. Johnson — ASTM F1936 Protocol',
   weatherConditions: 'Clear, 68°F',
   temperature: 68,
-  gmaxReadings: [112, 178, 167, 105, 173, 95, 88, 188, 192, 196, 162, 108],
-  gmaxAverage: 155,
+  gmaxReadings: [112, 178, 167, 173, 95, 188, 192, 196, 162, 108],
+  gmaxAverage: 157,
   gmaxStatus: 'monitor',
-  shearReadings: [22, 34, 31, 24, 32, 21, 20, 37, 39, 41, 30, 24],
-  shearAverage: 30,
+  shearReadings: [22, 34, 31, 32, 21, 37, 39, 41, 30, 24],
+  shearAverage: 31,
   shearStatus: 'good',
-  infillDepthReadings: [44, 29, 32, 46, 31, 47, 48, 27, 25, 23, 33, 45],
-  infillDepthAverage: 36,
+  infillDepthReadings: [44, 29, 32, 31, 47, 27, 25, 23, 33, 45],
+  infillDepthAverage: 34,
   infillDepthStatus: 'monitor',
   overallStatus: 'monitor',
   testingLocations: [
     { id: 'p1',  name: 'N Goal Line — Center',  zone: 'Goal Line',     position: { x: 0.5,  y: 0.083 }, gmaxReading: 112, shearReading: 22, infillDepthReading: 44 },
     { id: 'p2',  name: 'N 25-Yd — Left Hash',   zone: 'North Quarter', position: { x: 0.33, y: 0.292 }, gmaxReading: 178, shearReading: 34, infillDepthReading: 29 },
     { id: 'p3',  name: 'N 25-Yd — Right Hash',  zone: 'North Quarter', position: { x: 0.67, y: 0.292 }, gmaxReading: 167, shearReading: 31, infillDepthReading: 32 },
-    { id: 'p4',  name: 'N 40-Yd — Center',      zone: 'North Third',   position: { x: 0.5,  y: 0.417 }, gmaxReading: 105, shearReading: 24, infillDepthReading: 46 },
-    { id: 'p5',  name: '50-Yd — Left Hash',     zone: 'Midfield',      position: { x: 0.33, y: 0.500 }, gmaxReading: 173, shearReading: 32, infillDepthReading: 31 },
-    { id: 'p6',  name: '50-Yd — Center',        zone: 'Midfield',      position: { x: 0.5,  y: 0.500 }, gmaxReading: 95,  shearReading: 21, infillDepthReading: 47 },
-    { id: 'p7',  name: '50-Yd — Right Hash',    zone: 'Midfield',      position: { x: 0.67, y: 0.500 }, gmaxReading: 88,  shearReading: 20, infillDepthReading: 48 },
-    { id: 'p8',  name: 'S 40-Yd — Center',      zone: 'South Third',   position: { x: 0.5,  y: 0.583 }, gmaxReading: 188, shearReading: 37, infillDepthReading: 27 },
-    { id: 'p9',  name: 'S 25-Yd — Left Hash',   zone: 'South Quarter', position: { x: 0.33, y: 0.708 }, gmaxReading: 192, shearReading: 39, infillDepthReading: 25 },
-    { id: 'p10', name: 'S 25-Yd — Right Hash',  zone: 'South Quarter', position: { x: 0.67, y: 0.708 }, gmaxReading: 196, shearReading: 41, infillDepthReading: 23 },
-    { id: 'p11', name: 'S 10-Yd — Center',      zone: 'South Goal Area',position:{ x: 0.5,  y: 0.833 }, gmaxReading: 162, shearReading: 30, infillDepthReading: 33 },
-    { id: 'p12', name: 'S Goal Line — Center',  zone: 'Goal Line',     position: { x: 0.5,  y: 0.917 }, gmaxReading: 108, shearReading: 24, infillDepthReading: 45 },
+    { id: 'p4',  name: '50-Yd — Left Hash',     zone: 'Midfield',      position: { x: 0.33, y: 0.500 }, gmaxReading: 173, shearReading: 32, infillDepthReading: 31 },
+    { id: 'p5',  name: '50-Yd — Center',        zone: 'Midfield',      position: { x: 0.5,  y: 0.500 }, gmaxReading: 95,  shearReading: 21, infillDepthReading: 47 },
+    { id: 'p6',  name: 'S 40-Yd — Center',      zone: 'South Third',   position: { x: 0.5,  y: 0.583 }, gmaxReading: 188, shearReading: 37, infillDepthReading: 27 },
+    { id: 'p7',  name: 'S 25-Yd — Left Hash',   zone: 'South Quarter', position: { x: 0.33, y: 0.708 }, gmaxReading: 192, shearReading: 39, infillDepthReading: 25 },
+    { id: 'p8',  name: 'S 25-Yd — Right Hash',  zone: 'South Quarter', position: { x: 0.67, y: 0.708 }, gmaxReading: 196, shearReading: 41, infillDepthReading: 23 },
+    { id: 'p9',  name: 'S 10-Yd — Center',      zone: 'South Goal Area',position:{ x: 0.5,  y: 0.833 }, gmaxReading: 162, shearReading: 30, infillDepthReading: 33 },
+    { id: 'p10', name: 'S Goal Line — Center',  zone: 'Goal Line',     position: { x: 0.5,  y: 0.917 }, gmaxReading: 108, shearReading: 24, infillDepthReading: 45 },
   ],
 } as any
 
@@ -234,7 +232,7 @@ function DashboardMockup() {
 }
 
 function FieldDetailMockup() {
-  const readings = [62, 58, 188, 59, 185, 64, 57, 182, 63, 66, 180, 62]
+  const readings = [62, 58, 188, 59, 185, 64, 182, 63, 180, 62]
   return (
     <AppShell page="Fields">
       <div className="grid grid-cols-5 gap-3 h-full">
@@ -278,9 +276,9 @@ function FieldDetailMockup() {
         </div>
         <div className="col-span-3 space-y-2">
           <div className="bg-white rounded-lg border border-gray-200 p-3">
-            <div className="font-semibold text-gray-700 mb-2" style={{ fontSize: '10px' }}>GMAX Reading Map — 12-Point Grid</div>
+            <div className="font-semibold text-gray-700 mb-2" style={{ fontSize: '10px' }}>GMAX Reading Map — 10-Point Grid</div>
             <div className="relative bg-emerald-900/10 rounded border border-emerald-200 overflow-hidden" style={{ height: '110px' }}>
-              <div className="absolute inset-2 grid grid-cols-4 grid-rows-3 gap-1">
+              <div className="absolute inset-2 grid grid-cols-5 grid-rows-2 gap-1">
                 {readings.map((r, i) => {
                   const color = r >= 180 ? 'bg-red-500 text-white' : r >= 160 ? 'bg-amber-400 text-white' : 'bg-emerald-500 text-white'
                   return (
@@ -476,7 +474,7 @@ function TestingProcessSlide() {
       <div className="mb-8">
         <div className="text-emerald-400 font-semibold text-sm uppercase tracking-widest mb-3">How We Test</div>
         <h2 className="text-5xl font-black text-white mb-3">We come to your field.<br />Here is what happens.</h2>
-        <p className="text-slate-400 text-lg max-w-2xl">A full on-site evaluation using the ASTM F355 missile drop method across a standardized 12-point grid, reported against the ASTM F1936 limit.</p>
+        <p className="text-slate-400 text-lg max-w-2xl">A full on-site evaluation using the ASTM F355 missile drop method across a standardized 10-point grid, reported against the ASTM F1936 limit.</p>
       </div>
 
       {/* Steps */}
@@ -484,7 +482,7 @@ function TestingProcessSlide() {
         {[
           { icon: 'calendar', step: '01', label: 'Schedule', desc: 'We coordinate visits around your game calendar — twice a year per field.' },
           { icon: 'truck', step: '02', label: 'Arrive On-Site', desc: 'We set up the test equipment and check field and weather conditions.' },
-          { icon: 'grid', step: '03', label: 'Test the Grid', desc: 'Minimum 12 points across the field using a standardized location protocol.' },
+          { icon: 'grid', step: '03', label: 'Test the Grid', desc: '10 mapped points on a football field, tested in the same locations every visit.' },
           { icon: 'clipboard', step: '04', label: 'Report & Upload', desc: 'Full results delivered within 24 hours and synced to your dashboard.' },
         ].map(({ icon, step, label, desc }, i, arr) => (
           <div key={step} className="flex items-start gap-4 flex-1">
@@ -673,17 +671,17 @@ function MultiSportSlide() {
           {
             field: PITCH_FOOTBALL,
             data: PITCH_FOOTBALL_DATA,
-            caption: '12-point grid — yard lines & hash marks',
+            caption: '10-point grid — yard lines & hash marks',
           },
           {
             field: PITCH_SOCCER,
             data: undefined,
-            caption: '13-point grid — penalty areas, wings, center',
+            caption: 'Mapped test points — penalty areas, wings, center',
           },
           {
             field: PITCH_BASEBALL,
             data: undefined,
-            caption: '12-point grid — bases, mound, outfield zones',
+            caption: 'Mapped test points — bases, mound, outfield zones',
           },
         ].map(({ field, data, caption }) => (
           <div key={field.id} className="flex flex-col gap-2 min-h-0">
@@ -833,7 +831,7 @@ function InsuranceSlide() {
           <div className="text-slate-300 text-sm font-semibold mb-3">What a complete FHS record includes</div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-2">
             {[
-              'GMAX readings — all 12+ test points',
+              'GMAX readings — all 10 football test points',
               'HIC scores at every location',
               'Shear factor measurements',
               'Infill depth by zone',
