@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { Field, TestingData, UserRole } from '@prisma/client'
+import { highestGmax, infillGradeLabel } from '@/lib/grading'
 
 // ─── CSV helpers ──────────────────────────────────────────────────────────────
 
@@ -48,10 +49,12 @@ function buildFieldCsv(field: Field, tests: TestingData[]): string {
       'Weather',
       'Temp (°F)',
       'GMAX Avg',
+      'Highest GMAX',
       'GMAX Status',
       'Shear Avg',
       'Shear Status',
       'Infill Avg (mm)',
+      'Infill Spec (mm)',
       'Infill Status',
       'Overall Status',
       'Notes',
@@ -66,11 +69,13 @@ function buildFieldCsv(field: Field, tests: TestingData[]): string {
         csvCell(test.weatherConditions),
         csvCell(test.temperature),
         csvCell(test.gmaxAverage !== null ? test.gmaxAverage.toFixed(2) : ''),
+        csvCell(highestGmax(test).toFixed(2)),
         csvCell(test.gmaxStatus),
         csvCell(test.shearAverage !== null ? test.shearAverage.toFixed(2) : ''),
         csvCell(test.shearStatus),
         csvCell(test.infillDepthAverage !== null ? test.infillDepthAverage.toFixed(2) : ''),
-        csvCell(test.infillDepthStatus),
+        csvCell(field.infillSpecDepth),
+        csvCell(infillGradeLabel(test.infillDepthAverage, field.infillSpecDepth)),
         csvCell(test.overallStatus),
         csvCell(test.notes),
       ].join(',')
@@ -124,10 +129,14 @@ export async function GET(
           type: field.type,
           surface: field.surface,
           manufacturer: field.manufacturer,
+          infillSpecDepth: field.infillSpecDepth,
           installDate: field.installDate,
           lastTestingDate: field.lastTestingDate,
         },
-        testingHistory: field.testingData,
+        testingHistory: field.testingData.map((test) => ({
+          ...test,
+          infillDepthStatus: infillGradeLabel(test.infillDepthAverage, field.infillSpecDepth),
+        })),
       })
     }
 

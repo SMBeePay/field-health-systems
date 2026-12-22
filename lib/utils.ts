@@ -1,7 +1,6 @@
 import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
-import { FieldStatus, TestingData, FieldType } from './schemas'
-import { getPerformanceStatus, generateAdvancedRecommendations, SPORT_STANDARDS } from './field-performance-knowledge'
+import { FieldStatus } from './schemas'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -23,29 +22,6 @@ export function formatCurrency(amount: number): string {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(amount)
-}
-
-export function calculateGMAXStatus(average: number, sport: FieldType = 'multi_purpose', temperature?: number): FieldStatus {
-  return getPerformanceStatus('gmax', average, sport, temperature ? { temperature } : undefined)
-}
-
-export function calculateShearStatus(average: number, sport: FieldType = 'multi_purpose'): FieldStatus {
-  return getPerformanceStatus('shear', average, sport)
-}
-
-export function calculateInfillDepthStatus(average: number, sport: FieldType = 'multi_purpose'): FieldStatus {
-  return getPerformanceStatus('infillDepth', average, sport)
-}
-
-export function calculateOverallStatus(gmaxStatus: FieldStatus, shearStatus: FieldStatus, infillStatus: FieldStatus): FieldStatus {
-  const statusValues = { excellent: 4, good: 3, monitor: 2, critical: 1 }
-  const scores = [statusValues[gmaxStatus], statusValues[shearStatus], statusValues[infillStatus]]
-  const minScore = Math.min(...scores)
-
-  if (minScore === 1) return 'critical'
-  if (minScore === 2) return 'monitor'
-  if (scores.every(score => score >= 4)) return 'excellent'
-  return 'good'
 }
 
 export function getStatusColor(status: FieldStatus): string {
@@ -90,27 +66,4 @@ export function parseNumberArray(input: string): number[] {
 export function calculateAverage(numbers: number[]): number {
   if (numbers.length === 0) return 0
   return numbers.reduce((sum, num) => sum + num, 0) / numbers.length
-}
-
-export function generateRecommendations(
-  testingData: TestingData,
-  sport: FieldType = 'multi_purpose',
-  temperature?: number,
-  fieldAge?: number
-) {
-  return generateAdvancedRecommendations(
-    testingData.gmaxAverage,
-    testingData.shearAverage,
-    testingData.infillDepthAverage,
-    sport,
-    {
-      temperature,
-      fieldAge
-    }
-  )
-}
-
-// Helper function to get sport-specific standards for display
-export function getSportStandards(sport: FieldType) {
-  return SPORT_STANDARDS[sport] || SPORT_STANDARDS.multi_purpose
 }

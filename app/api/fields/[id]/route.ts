@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { FieldStatus, FieldType, UserRole } from '@prisma/client'
+import { gradeColumns, gradeTest, parseInfillSpec } from '@/lib/grading'
 
 // GET /api/fields/[id] — get single field with full testing history and maintenance recommendations
 export async function GET(
@@ -72,7 +73,7 @@ export async function PATCH(
 
     const existing = await prisma.field.findUnique({
       where: { id },
-      select: { organizationId: true },
+      select: { organizationId: true, status: true },
     })
 
     if (!existing) {
@@ -95,6 +96,7 @@ export async function PATCH(
       'manufacturer',
       'surface',
       'infillType',
+      'infillSpecDepth',
       'totalArea',
       'replacementCost',
       'lastTestingDate',
@@ -121,6 +123,12 @@ export async function PATCH(
             return NextResponse.json({ error: `Invalid date for ${key}` }, { status: 400 })
           }
           updateData[key] = d
+        } else if (key === 'infillSpecDepth') {
+          const parsed = parseInfillSpec(body[key])
+          if ('error' in parsed) {
+            return NextResponse.json({ error: parsed.error }, { status: 400 })
+          }
+          updateData[key] = parsed.value
         } else if (key === 'replacementCost') {
           const v = body[key]
           if (v === null || v === '') {
@@ -151,10 +159,31 @@ export async function PATCH(
       updateData['updatedBy'] = dbUser.id
     }
 
-    const updated = await prisma.field.update({
-      where: { id },
-      data: updateData,
-    })
+    // Infill is graded against the spec, so a new spec regrades the field's tests
+    const regrades = []
+    if ('infillSpecDepth' in updateData) {
+      const spec = updateData.infillSpecDepth as number | null
+      const tests = await prisma.testingData.findMany({
+        where: { fieldId: id },
+        orderBy: { testingDate: 'desc' },
+      })
+      for (const test of tests) {
+        regrades.push(
+          prisma.testingData.update({
+            where: { id: test.id },
+            data: gradeColumns(gradeTest(test, spec)),
+          })
+        )
+      }
+      if (tests.length > 0 && !('status' in updateData) && existing.status !== FieldStatus.OUT_OF_SERVICE) {
+        updateData.status = gradeTest(tests[0], spec).fieldStatus
+      }
+    }
+
+    const [updated] = await prisma.$transaction([
+      prisma.field.update({ where: { id }, data: updateData }),
+      ...regrades,
+    ])
 
     return NextResponse.json({ field: updated })
   } catch (error) {

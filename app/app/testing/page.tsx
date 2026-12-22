@@ -7,6 +7,7 @@ import { Sidebar } from '@/components/layout/sidebar'
 import { designTokens } from '@/lib/design-tokens'
 import { Activity, Calendar, Plus, ArrowRight, Loader2, ChevronDown, ChevronUp } from 'lucide-react'
 import Link from 'next/link'
+import { gradeGmax, gradeInfill, gradeShear, gradeTextColor, highestGmax } from '@/lib/grading'
 
 // ── Types coming from the API ──────────────────────────────────────────────────
 interface ApiField {
@@ -15,6 +16,7 @@ interface ApiField {
   type: string
   status: string
   lastTestingDate: string | null
+  infillSpecDepth?: number | null
   testingData?: ApiTestRecord[]
 }
 
@@ -26,6 +28,7 @@ interface ApiTestRecord {
   weatherConditions?: string
   temperature?: number
   gmaxAverage: number
+  gmaxReadings?: unknown
   gmaxStatus: string
   shearAverage: number
   shearStatus: string
@@ -56,12 +59,6 @@ function formatStatus(s: string) {
   if (lower === 'passed') return 'Passed'
   if (lower === 'failed') return 'Failed'
   return lower.charAt(0).toUpperCase() + lower.slice(1)
-}
-
-function gmaxColor(avg: number) {
-  if (avg < 165) return 'text-green-600'
-  if (avg < 200) return 'text-amber-600'
-  return 'text-red-600'
 }
 
 // ── Testing history row for a single field ────────────────────────────────────
@@ -101,22 +98,26 @@ function FieldTestingRow({ field }: { field: ApiField }) {
         {latestTest && (
           <div className="flex items-center gap-5 text-sm">
             <div className="text-center">
-              <div className={`font-semibold ${gmaxColor(latestTest.gmaxAverage)}`}>
-                {latestTest.gmaxAverage.toFixed(1)}
+              <div className={`font-semibold ${gradeTextColor(gradeGmax(highestGmax(latestTest)))}`}>
+                {highestGmax(latestTest).toFixed(1)}
               </div>
-              <div className="text-xs text-slate-400">GMAX</div>
+              <div className="text-xs text-slate-400">Highest GMAX</div>
             </div>
             <div className="text-center">
-              <div className="font-semibold text-slate-700">
+              <div className={`font-semibold ${gradeTextColor(gradeShear(latestTest.shearAverage))}`}>
                 {latestTest.shearAverage.toFixed(1)}
               </div>
               <div className="text-xs text-slate-400">Shear</div>
             </div>
             <div className="text-center">
-              <div className="font-semibold text-slate-700">
+              <div
+                className={`font-semibold ${gradeTextColor(gradeInfill(latestTest.infillDepthAverage, field.infillSpecDepth))}`}
+              >
                 {latestTest.infillDepthAverage.toFixed(1)}mm
               </div>
-              <div className="text-xs text-slate-400">Infill</div>
+              <div className="text-xs text-slate-400">
+                {field.infillSpecDepth ? 'Infill' : 'Infill, no spec'}
+              </div>
             </div>
           </div>
         )}
@@ -164,7 +165,7 @@ function FieldTestingRow({ field }: { field: ApiField }) {
           <div className="px-5 py-3 text-xs text-slate-500 font-medium grid grid-cols-12 gap-2 bg-slate-50">
             <div className="col-span-3">Date</div>
             <div className="col-span-3">Technician</div>
-            <div className="col-span-1 text-center">GMAX</div>
+            <div className="col-span-1 text-center" title="Highest reading">High GMAX</div>
             <div className="col-span-1 text-center">Shear</div>
             <div className="col-span-2 text-center">Infill (mm)</div>
             <div className="col-span-2 text-center">Overall</div>
@@ -181,8 +182,8 @@ function FieldTestingRow({ field }: { field: ApiField }) {
                 <div className="col-span-3 text-slate-600 text-xs truncate">
                   {t.testingTechnician}
                 </div>
-                <div className={`col-span-1 text-center font-medium ${gmaxColor(t.gmaxAverage)}`}>
-                  {t.gmaxAverage.toFixed(1)}
+                <div className={`col-span-1 text-center font-medium ${gradeTextColor(gradeGmax(highestGmax(t)))}`}>
+                  {highestGmax(t).toFixed(1)}
                 </div>
                 <div className="col-span-1 text-center font-medium text-slate-700">
                   {t.shearAverage.toFixed(1)}
@@ -321,9 +322,9 @@ export default function TestingDataPage() {
                   <h4 className="text-sm font-semibold text-green-700 mb-2">Infill Depth</h4>
                   <ul className="text-sm text-gray-600 space-y-1">
                     <li>• Measures infill level</li>
-                    <li>• Target: ≥38mm</li>
-                    <li>• Monitor: 25–38mm</li>
-                    <li>• Critical: &lt;25mm</li>
+                    <li>• Target: the manufacturer&apos;s spec for each field</li>
+                    <li>• Below spec: monitor</li>
+                    <li>• No spec on file: tracked, not graded</li>
                   </ul>
                 </div>
               </div>

@@ -351,7 +351,7 @@ export default function AthleteSafetyPage() {
                     Insufficient infill depth reduces shock absorption and affects traction
                   </p>
                   <div className="bg-yellow-50 p-2 rounded text-xs text-yellow-700">
-                    Standard: 25-38mm infill depth for optimal performance
+                    Standard: the infill depth the turf manufacturer specifies for the field
                   </div>
                 </div>
 

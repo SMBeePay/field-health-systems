@@ -85,6 +85,7 @@ async function main() {
       manufacturer: 'FieldTurf',
       surface: 'FieldTurf Revolution 360',
       infillType: 'TPE + Sand',
+      infillSpecDepth: 44, // example manufacturer spec, mm
       totalArea: 87120, // 120 yards x 53.33 yards x 144 sq in/sq yd
       lastTestingDate: new Date('2024-08-15'),
       latitude: 32.7767,
@@ -106,7 +107,7 @@ async function main() {
     data: {
       fieldId: demoField.id,
       testingDate: new Date('2024-08-15'),
-      testingTechnician: 'Sarah Johnson, ASTF Certified',
+      testingTechnician: 'Sarah Johnson',
       weatherConditions: 'Clear, 75°F, Light Breeze',
       temperature: 75.2,
       
@@ -120,9 +121,9 @@ async function main() {
       shearAverage: 30.0,
       shearStatus: 'PASSED',
       
-      // Infill depth readings (typically 0.5-2 inches)
-      infillDepthReadings: [1.8, 1.9, 1.7, 2.0, 1.8, 1.9, 1.8, 1.9, 1.7, 1.8, 1.9, 1.8],
-      infillDepthAverage: 1.83,
+      // Infill depth readings in mm
+      infillDepthReadings: [46, 48, 43, 51, 46, 48, 46, 48, 43, 46, 48, 46],
+      infillDepthAverage: 46.6,
       infillDepthStatus: 'PASSED',
       
       overallStatus: 'PASSED',
@@ -133,18 +134,18 @@ async function main() {
       // Testing locations with yard line positions
       testingLocations: {
         locations: [
-          { name: 'North End 10 Yard Line Center', x: 50, y: 10, gmax: 62, shear: 28, infillDepth: 1.8 },
-          { name: 'North End 25 Yard Line Left Hash', x: 30, y: 25, gmax: 58, shear: 32, infillDepth: 1.9 },
-          { name: 'North End 25 Yard Line Right Hash', x: 70, y: 25, gmax: 65, shear: 29, infillDepth: 1.7 },
-          { name: 'North End 40 Yard Line Center', x: 50, y: 40, gmax: 59, shear: 31, infillDepth: 2.0 },
-          { name: '50 Yard Line Left Hash', x: 30, y: 50, gmax: 61, shear: 30, infillDepth: 1.8 },
-          { name: '50 Yard Line Center', x: 50, y: 50, gmax: 64, shear: 33, infillDepth: 1.9 },
-          { name: '50 Yard Line Right Hash', x: 70, y: 50, gmax: 57, shear: 27, infillDepth: 1.8 },
-          { name: 'South End 40 Yard Line Center', x: 50, y: 60, gmax: 60, shear: 29, infillDepth: 1.9 },
-          { name: 'South End 25 Yard Line Left Hash', x: 30, y: 75, gmax: 63, shear: 31, infillDepth: 1.7 },
-          { name: 'South End 25 Yard Line Right Hash', x: 70, y: 75, gmax: 66, shear: 28, infillDepth: 1.8 },
-          { name: 'South End 10 Yard Line Center', x: 50, y: 90, gmax: 55, shear: 32, infillDepth: 1.9 },
-          { name: 'Goal Line Center', x: 50, y: 100, gmax: 62, shear: 30, infillDepth: 1.8 }
+          { name: 'North End 10 Yard Line Center', x: 50, y: 10, gmax: 62, shear: 28, infillDepth: 46 },
+          { name: 'North End 25 Yard Line Left Hash', x: 30, y: 25, gmax: 58, shear: 32, infillDepth: 48 },
+          { name: 'North End 25 Yard Line Right Hash', x: 70, y: 25, gmax: 65, shear: 29, infillDepth: 43 },
+          { name: 'North End 40 Yard Line Center', x: 50, y: 40, gmax: 59, shear: 31, infillDepth: 51 },
+          { name: '50 Yard Line Left Hash', x: 30, y: 50, gmax: 61, shear: 30, infillDepth: 46 },
+          { name: '50 Yard Line Center', x: 50, y: 50, gmax: 64, shear: 33, infillDepth: 48 },
+          { name: '50 Yard Line Right Hash', x: 70, y: 50, gmax: 57, shear: 27, infillDepth: 46 },
+          { name: 'South End 40 Yard Line Center', x: 50, y: 60, gmax: 60, shear: 29, infillDepth: 48 },
+          { name: 'South End 25 Yard Line Left Hash', x: 30, y: 75, gmax: 63, shear: 31, infillDepth: 43 },
+          { name: 'South End 25 Yard Line Right Hash', x: 70, y: 75, gmax: 66, shear: 28, infillDepth: 46 },
+          { name: 'South End 10 Yard Line Center', x: 50, y: 90, gmax: 55, shear: 32, infillDepth: 48 },
+          { name: 'Goal Line Center', x: 50, y: 100, gmax: 62, shear: 30, infillDepth: 46 }
         ]
       },
       

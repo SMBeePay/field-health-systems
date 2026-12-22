@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
+import { gradeGmax, gradeInfill, gradeShear, gradeTextColor } from '@/lib/grading'
 import { Header } from '@/components/layout/header'
 import { Sidebar } from '@/components/layout/sidebar'
 import { ArrowLeft, Plus, Trash2, Loader2 } from 'lucide-react'
@@ -32,27 +33,6 @@ function calcAverage(readings: Reading[]): number | null {
   return nums.reduce((a, b) => a + b, 0) / nums.length
 }
 
-function gmaxAvgColor(avg: number | null): string {
-  if (avg === null) return 'text-slate-400'
-  if (avg < 165) return 'text-green-600'
-  if (avg < 200) return 'text-amber-600'
-  return 'text-red-600'
-}
-
-function shearAvgColor(avg: number | null): string {
-  if (avg === null) return 'text-slate-400'
-  if (avg >= 25 && avg <= 50) return 'text-green-600'
-  if (avg >= 20 && avg <= 55) return 'text-amber-600'
-  return 'text-red-600'
-}
-
-function infillAvgColor(avg: number | null): string {
-  if (avg === null) return 'text-slate-400'
-  if (avg >= 38) return 'text-green-600'
-  if (avg >= 25) return 'text-amber-600'
-  return 'text-red-600'
-}
-
 // ── Reusable dynamic reading list ─────────────────────────────────────────────
 interface ReadingListProps {
   title: string
@@ -61,7 +41,8 @@ interface ReadingListProps {
   onAdd: () => void
   onRemove: (id: number) => void
   onChange: (id: number, field: 'value' | 'label', val: string) => void
-  avgColor: (avg: number | null) => string
+  /** Text color for the average line */
+  avgClass: string
   avgLabel: string
 }
 
@@ -72,7 +53,7 @@ function ReadingList({
   onAdd,
   onRemove,
   onChange,
-  avgColor,
+  avgClass,
   avgLabel,
 }: ReadingListProps) {
   const avg = calcAverage(readings)
@@ -153,7 +134,7 @@ function ReadingList({
       {/* Running average */}
       <div className="mt-3 flex items-center gap-2">
         <span className="text-xs text-slate-500">{avgLabel} Average:</span>
-        <span className={`text-sm font-semibold ${avgColor(avg)}`}>
+        <span className={`text-sm font-semibold ${avgClass}`}>
           {avg !== null ? `${avg.toFixed(1)}${unit ? ` ${unit}` : ''}` : '—'}
         </span>
         {avg !== null && (
@@ -277,6 +258,24 @@ export default function NewTestPage() {
   const gmaxAvg = useMemo(() => calcAverage(gmaxReadings), [gmaxReadings])
   const shearAvg = useMemo(() => calcAverage(shearReadings), [shearReadings])
   const infillAvg = useMemo(() => calcAverage(infillReadings), [infillReadings])
+  const gmaxHigh = useMemo(() => {
+    const nums = gmaxReadings.map((r) => parseFloat(r.value)).filter((n) => !isNaN(n))
+    return nums.length ? Math.max(...nums) : null
+  }, [gmaxReadings])
+
+  // This field's manufacturer infill spec. undefined = still loading or unavailable.
+  const [infillSpec, setInfillSpec] = useState<number | null | undefined>(undefined)
+  useEffect(() => {
+    fetch(`/api/fields/${fieldId}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data && setInfillSpec(data.field.infillSpecDepth ?? null))
+      .catch(() => {})
+  }, [fieldId])
+
+  const empty = 'text-slate-400'
+  const gmaxClass = gmaxHigh === null ? empty : gradeTextColor(gradeGmax(gmaxHigh))
+  const shearClass = shearAvg === null ? empty : gradeTextColor(gradeShear(shearAvg))
+  const infillClass = infillAvg === null ? empty : gradeTextColor(gradeInfill(infillAvg, infillSpec))
 
   return (
     <div className="min-h-screen" style={{ background: '#F7FAFC' }}>
@@ -327,25 +326,27 @@ export default function NewTestPage() {
                 className="bg-white rounded-xl border border-slate-200 px-5 py-3 mb-6 flex flex-wrap gap-6"
               >
                 <div>
-                  <span className="text-xs text-slate-500 block">GMAX Avg</span>
-                  <span className={`font-bold text-lg ${gmaxAvgColor(gmaxAvg)}`}>
-                    {gmaxAvg !== null ? gmaxAvg.toFixed(1) : '—'}
+                  <span className="text-xs text-slate-500 block">Highest GMAX</span>
+                  <span className={`font-bold text-lg ${gmaxClass}`}>
+                    {gmaxHigh !== null ? gmaxHigh.toFixed(1) : '—'}
                   </span>
                   <span className="text-xs text-slate-400 ml-1">/ 200 limit</span>
                 </div>
                 <div>
                   <span className="text-xs text-slate-500 block">Shear Avg</span>
-                  <span className={`font-bold text-lg ${shearAvgColor(shearAvg)}`}>
+                  <span className={`font-bold text-lg ${shearClass}`}>
                     {shearAvg !== null ? shearAvg.toFixed(1) : '—'}
                   </span>
                   <span className="text-xs text-slate-400 ml-1">N·m / 25–50 range</span>
                 </div>
                 <div>
                   <span className="text-xs text-slate-500 block">Infill Avg</span>
-                  <span className={`font-bold text-lg ${infillAvgColor(infillAvg)}`}>
+                  <span className={`font-bold text-lg ${infillClass}`}>
                     {infillAvg !== null ? infillAvg.toFixed(1) : '—'}
                   </span>
-                  <span className="text-xs text-slate-400 ml-1">mm / 38 min</span>
+                  <span className="text-xs text-slate-400 ml-1">mm
+                    {infillSpec ? ` / ${infillSpec} spec` : infillSpec === null ? ' / no spec on file, not graded' : ''}
+                  </span>
                 </div>
               </motion.div>
             )}
@@ -434,7 +435,7 @@ export default function NewTestPage() {
                   onAdd={() => addReading(setGmaxReadings)}
                   onRemove={(id) => removeReading(setGmaxReadings, id)}
                   onChange={(id, f, v) => changeReading(setGmaxReadings, id, f, v)}
-                  avgColor={gmaxAvgColor}
+                  avgClass={gmaxClass}
                   avgLabel="GMAX"
                 />
 
@@ -446,7 +447,7 @@ export default function NewTestPage() {
                   onAdd={() => addReading(setShearReadings)}
                   onRemove={(id) => removeReading(setShearReadings, id)}
                   onChange={(id, f, v) => changeReading(setShearReadings, id, f, v)}
-                  avgColor={shearAvgColor}
+                  avgClass={shearClass}
                   avgLabel="Shear"
                 />
 
@@ -458,7 +459,7 @@ export default function NewTestPage() {
                   onAdd={() => addReading(setInfillReadings)}
                   onRemove={(id) => removeReading(setInfillReadings, id)}
                   onChange={(id, f, v) => changeReading(setInfillReadings, id, f, v)}
-                  avgColor={infillAvgColor}
+                  avgClass={infillClass}
                   avgLabel="Infill Depth"
                 />
 

@@ -37,6 +37,7 @@ export const fieldSchema = z.object({
   manufacturer: z.string().optional(),
   surface: z.string().optional(),
   infillType: z.string().optional(),
+  infillSpecDepth: z.number().positive().nullish(), // manufacturer spec, mm
   totalArea: z.number().positive().optional(),
   status: fieldStatusSchema,
   lastTestingDate: z.date().optional(),

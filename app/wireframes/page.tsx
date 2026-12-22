@@ -77,7 +77,7 @@ export default function WireframesPage() {
 
         {/* Field diagram — takes up most of the width */}
         <FieldDiagram
-          field={activeField}
+          field={{ ...activeField, infillSpecDepth: 38 }}
           testingData={activeTesting}
           className="w-full"
         />
@@ -123,7 +123,7 @@ export default function WireframesPage() {
               </div>
               <div className="flex items-start gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" />
-                <span><strong>Infill Depth</strong> — in mm. Falling below 38mm is an early warning of rising GMAX</span>
+                <span><strong>Infill Depth</strong> — in mm, against the manufacturer&apos;s spec (38mm in this example). Falling below it is an early warning of rising GMAX</span>
               </div>
             </div>
           </div>

@@ -5,9 +5,9 @@ import { FieldDiagram } from '@/components/ui/field-diagram'
 
 // ─── Pitch-deck field stubs (typed as any — display only) ────────────────────
 
-const PITCH_FOOTBALL = { id: 'pitch-fb', name: 'Senior HS Varsity Football', type: 'football', status: 'monitor' } as any
-const PITCH_SOCCER   = { id: 'pitch-sc', name: 'District Soccer Complex',    type: 'soccer',   status: 'good'    } as any
-const PITCH_BASEBALL = { id: 'pitch-bb', name: 'Varsity Baseball Complex',   type: 'baseball', status: 'good'    } as any
+const PITCH_FOOTBALL = { id: 'pitch-fb', name: 'Senior HS Varsity Football', type: 'football', status: 'monitor' , infillSpecDepth: 38 } as any
+const PITCH_SOCCER   = { id: 'pitch-sc', name: 'District Soccer Complex',    type: 'soccer',   status: 'good'    , infillSpecDepth: 38 } as any
+const PITCH_BASEBALL = { id: 'pitch-bb', name: 'Varsity Baseball Complex',   type: 'baseball', status: 'good'    , infillSpecDepth: 38 } as any
 
 // Custom test data for pitch — tells a story: mostly good, critical cluster in south end zone
 const PITCH_FOOTBALL_DATA = {
@@ -188,7 +188,7 @@ function DashboardMockup() {
     { name: 'Middle School Football', type: 'Football', score: 57, status: 'MONITOR', last: 'Nov 18, 2024' },
     { name: 'Junior HS Lacrosse Field', type: 'Multi-Use', score: 68, status: 'GOOD', last: 'Nov 28, 2024' },
     { name: 'North HS Varsity Football', type: 'Football', score: 76, status: 'GOOD', last: 'Dec 1, 2024' },
-    { name: 'District Soccer Complex', type: 'Soccer', score: 91, status: 'EXCELLENT', last: 'Dec 4, 2024' },
+    { name: 'Soccer Practice Field', type: 'Soccer', score: 91, status: 'EXCELLENT', last: 'Dec 4, 2024' },
   ]
   return (
     <AppShell page="Dashboard">
@@ -594,7 +594,7 @@ function Platform2Slide() {
   return (
     <div className="flex h-full px-16 gap-8 items-center">
       {/* Left: diagram */}
-      <div className="w-56 flex-shrink-0">
+      <div className="w-80 flex-shrink-0">
         <FieldDiagram
           field={PITCH_FOOTBALL}
           testingData={PITCH_FOOTBALL_DATA}

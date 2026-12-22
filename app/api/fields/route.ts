@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { FieldStatus, FieldType, UserRole } from '@prisma/client'
+import { parseInfillSpec } from '@/lib/grading'
 
 // Status sort order — CRITICAL surfaces first
 const STATUS_ORDER: Record<FieldStatus, number> = {
@@ -79,6 +80,7 @@ export async function POST(req: NextRequest) {
       manufacturer,
       surface,
       infillType,
+      infillSpecDepth,
       length,
       width,
       replacementCost,
@@ -93,6 +95,11 @@ export async function POST(req: NextRequest) {
         { error: `Field type is required and must be one of: ${Object.values(FieldType).join(', ')}` },
         { status: 400 }
       )
+    }
+
+    const spec = parseInfillSpec(infillSpecDepth)
+    if ('error' in spec) {
+      return NextResponse.json({ error: spec.error }, { status: 400 })
     }
 
     // Resolve userId from DB to use as createdBy/updatedBy
@@ -114,6 +121,7 @@ export async function POST(req: NextRequest) {
         manufacturer: manufacturer ?? undefined,
         surface: surface ?? undefined,
         infillType: infillType ?? undefined,
+        infillSpecDepth: spec.value,
         length: length !== undefined ? Number(length) : undefined,
         width: width !== undefined ? Number(width) : undefined,
         replacementCost:

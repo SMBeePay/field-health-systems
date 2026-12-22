@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import { Field, TestingData } from '@/lib/schemas'
+import { gradeGmax, gradeInfill, gradeShear, gradeTextColor, highestGmax } from '@/lib/grading'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -16,7 +17,8 @@ interface TestPoint {
   position: { x: number; y: number }
   gmax: number
   shear: number
-  infill: number // inches
+  infill: number // mm
+  infillSpec?: number | null // manufacturer spec for the field, mm
 }
 
 interface HoverState {
@@ -49,12 +51,10 @@ function markerColor(point: TestPoint, metric: Metric): string {
     if (v <= 50) return '#10b981'
     return '#ef4444'
   }
-  // infill (mm — typical spec: 38–50mm)
-  const v = point.infill
-  if (v >= 44) return '#0ea5e9'
-  if (v >= 38) return '#10b981'
-  if (v >= 30) return '#f59e0b'
-  return '#ef4444'
+  // infill (mm), graded against the manufacturer's spec for this field
+  const grade = gradeInfill(point.infill, point.infillSpec)
+  if (grade === null) return '#64748b'
+  return grade === 'PASSED' ? '#10b981' : '#f59e0b'
 }
 
 function markerLabel(point: TestPoint, metric: Metric): string {
@@ -70,11 +70,6 @@ function statusFromGmax(v: number) {
   if (v < 165) return { label: 'GOOD', color: 'text-emerald-400' }
   if (v < 200) return { label: 'MONITOR', color: 'text-amber-400' }
   return { label: 'CRITICAL', color: 'text-red-400' }
-}
-
-function avgGmax(pts: TestPoint[]) {
-  if (!pts.length) return 0
-  return Math.round(pts.reduce((s, p) => s + p.gmax, 0) / pts.length)
 }
 
 // ─── Default test-point templates ────────────────────────────────────────────
@@ -582,7 +577,7 @@ function Tooltip({ hover, W, H }: { hover: HoverState; W: number; H: number }) {
 
 // ─── Legend ───────────────────────────────────────────────────────────────────
 
-function Legend({ metric }: { metric: Metric }) {
+function Legend({ metric, infillSpec }: { metric: Metric; infillSpec?: number | null }) {
   const bands: { color: string; label: string }[] = metric === 'gmax'
     ? [
         { color: '#0ea5e9', label: 'Excellent  < 120' },
@@ -596,12 +591,12 @@ function Legend({ metric }: { metric: Metric }) {
         { color: '#10b981', label: 'In range  25–50 Nm' },
         { color: '#ef4444', label: 'High  > 50 Nm' },
       ]
-    : [
-        { color: '#0ea5e9', label: 'Excellent  ≥ 44mm' },
-        { color: '#10b981', label: 'Good  38–43mm' },
-        { color: '#f59e0b', label: 'Monitor  30–37mm' },
-        { color: '#ef4444', label: 'Critical  < 30mm' },
+    : infillSpec
+    ? [
+        { color: '#10b981', label: `At or above ${infillSpec}mm spec` },
+        { color: '#f59e0b', label: `Below ${infillSpec}mm spec` },
       ]
+    : [{ color: '#64748b', label: 'Not graded, no manufacturer spec on file' }]
 
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-gray-600">
@@ -611,6 +606,68 @@ function Legend({ metric }: { metric: Metric }) {
           <span>{label}</span>
         </div>
       ))}
+    </div>
+  )
+}
+
+// ─── Readings without locations ──────────────────────────────────────────────
+
+function ReadingsTable({ field, testingData, className }: {
+  field: Field
+  testingData: TestingData
+  className: string
+}) {
+  const gmax = testingData.gmaxReadings ?? []
+  const shear = testingData.shearReadings ?? []
+  const infill = testingData.infillDepthReadings ?? []
+  const rows = Math.max(gmax.length, shear.length, infill.length)
+  const high = highestGmax(testingData)
+
+  return (
+    <div className={`bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden ${className}`}>
+      <div className="px-5 py-4 border-b border-gray-100 flex items-start justify-between gap-4">
+        <div>
+          <h3 className="text-base font-semibold text-gray-900">Readings by Point</h3>
+          <p className="text-xs text-gray-500 mt-1">
+            Tested {testingData.testingDate.toLocaleDateString()}. Point locations were not recorded, so
+            there is no map for this test.
+          </p>
+        </div>
+        <div className="text-right flex-shrink-0">
+          <div className="text-xs text-gray-400 mb-0.5">Highest GMAX</div>
+          <div className={`text-2xl font-black ${gradeTextColor(gradeGmax(high))}`}>{high}</div>
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-xs text-gray-500 bg-gray-50">
+              <th className="px-5 py-2 font-medium">Point</th>
+              <th className="px-5 py-2 font-medium">GMAX</th>
+              <th className="px-5 py-2 font-medium">Shear (Nm)</th>
+              <th className="px-5 py-2 font-medium">
+                Infill (mm){field.infillSpecDepth ? `, spec ${field.infillSpecDepth}` : ', not graded'}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            {Array.from({ length: rows }, (_, i) => (
+              <tr key={i}>
+                <td className="px-5 py-2 text-gray-500">{i + 1}</td>
+                <td className={`px-5 py-2 font-medium ${gmax[i] === undefined ? '' : gradeTextColor(gradeGmax(gmax[i]))}`}>
+                  {gmax[i] ?? '—'}
+                </td>
+                <td className={`px-5 py-2 font-medium ${shear[i] === undefined ? '' : gradeTextColor(gradeShear(shear[i]))}`}>
+                  {shear[i] ?? '—'}
+                </td>
+                <td className={`px-5 py-2 font-medium ${infill[i] === undefined ? '' : gradeTextColor(gradeInfill(infill[i], field.infillSpecDepth))}`}>
+                  {infill[i] ?? '—'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }
@@ -651,9 +708,18 @@ export function FieldDiagram({ field, testingData, className = '', maxDiagramHei
     }
   })()
 
-  const points = buildPoints(config.template, testingData)
-  const gmaxAvg = avgGmax(points)
-  const { label: statusLabel, color: statusColor } = statusFromGmax(gmaxAvg)
+  const points = buildPoints(config.template, testingData).map((p) => ({
+    ...p,
+    infillSpec: field.infillSpecDepth,
+  }))
+  // Graded on the highest reading: ASTM F1936 applies to every point
+  const gmaxHigh = Math.max(...points.map((p) => p.gmax))
+  const { label: statusLabel, color: statusColor } = statusFromGmax(gmaxHigh)
+
+  // A saved test without point locations must never fall back to the demo map
+  if (testingData && !testingData.testingLocations?.length) {
+    return <ReadingsTable field={field} testingData={testingData} className={className} />
+  }
 
   function handleHover(pt: TestPoint | null, svgX: number, svgY: number) {
     if (!pt) { setHover(null); return }
@@ -688,9 +754,9 @@ export function FieldDiagram({ field, testingData, className = '', maxDiagramHei
           </div>
         </div>
         <div className="text-right flex-shrink-0">
-          <div className="text-xs text-gray-400 mb-0.5">Avg GMAX</div>
-          <div className={`text-2xl font-black ${gmaxAvg >= 200 ? 'text-red-600' : gmaxAvg >= 165 ? 'text-amber-500' : gmaxAvg >= 120 ? 'text-emerald-600' : 'text-sky-600'}`}>
-            {gmaxAvg}
+          <div className="text-xs text-gray-400 mb-0.5">Highest GMAX</div>
+          <div className={`text-2xl font-black ${gmaxHigh >= 200 ? 'text-red-600' : gmaxHigh >= 165 ? 'text-amber-500' : gmaxHigh >= 120 ? 'text-emerald-600' : 'text-sky-600'}`}>
+            {gmaxHigh}
           </div>
           <div className={`text-xs font-bold mt-0.5 ${statusColor.replace('text-', 'text-')}`}>
             {statusLabel}
@@ -740,7 +806,7 @@ export function FieldDiagram({ field, testingData, className = '', maxDiagramHei
 
       {/* ── Legend ── */}
       <div className="px-5 py-3 bg-gray-50 border-t border-gray-100">
-        <Legend metric={metric} />
+        <Legend metric={metric} infillSpec={field.infillSpecDepth} />
       </div>
     </div>
   )

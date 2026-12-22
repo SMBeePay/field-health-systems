@@ -2,65 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { FieldStatus, TestingStatus, UserRole } from '@prisma/client'
-
-// ─── Status classification helpers ───────────────────────────────────────────
-
-function classifyGmax(avg: number): TestingStatus {
-  if (avg < 165) return TestingStatus.PASSED
-  if (avg < 200) return TestingStatus.MONITOR
-  return TestingStatus.CRITICAL
-}
-
-function classifyShear(avg: number): TestingStatus {
-  // Reference range 25–50 N·m (FIFA / Synthetic Turf Council). Shear can fail low or high.
-  if (avg >= 25 && avg <= 50) return TestingStatus.PASSED
-  if (avg >= 20 && avg <= 55) return TestingStatus.MONITOR
-  return TestingStatus.FAILED
-}
-
-function classifyInfillDepth(avg: number): TestingStatus {
-  if (avg >= 44) return TestingStatus.PASSED
-  if (avg >= 38) return TestingStatus.MONITOR
-  return TestingStatus.FAILED
-}
-
-const STATUS_SEVERITY: Record<TestingStatus, number> = {
-  PASSED: 0,
-  MONITOR: 1,
-  FAILED: 2,
-  CRITICAL: 3,
-}
-
-function worstStatus(...statuses: TestingStatus[]): TestingStatus {
-  return statuses.reduce((worst, current) =>
-    STATUS_SEVERITY[current] > STATUS_SEVERITY[worst] ? current : worst
-  )
-}
-
-/** Map a testing overall status to a FieldStatus.
- *  EXCELLENT requires all three metrics comfortably inside safe ranges. */
-function testingStatusToFieldStatus(
-  overall: TestingStatus,
-  gmaxAvg: number,
-  shearAvg: number,
-  infillAvg: number
-): FieldStatus {
-  switch (overall) {
-    case TestingStatus.CRITICAL:
-      return FieldStatus.CRITICAL
-    case TestingStatus.FAILED:
-      return FieldStatus.CRITICAL
-    case TestingStatus.MONITOR:
-      return FieldStatus.MONITOR
-    case TestingStatus.PASSED:
-      // EXCELLENT if all three are comfortably within safe bounds
-      if (gmaxAvg < 120 && shearAvg < 25 && infillAvg >= 44) {
-        return FieldStatus.EXCELLENT
-      }
-      return FieldStatus.GOOD
-  }
-}
+import { UserRole } from '@prisma/client'
+import { gradeColumns, gradeTest } from '@/lib/grading'
 
 function average(readings: number[]): number {
   if (!readings.length) return 0
@@ -126,7 +69,7 @@ export async function POST(
     // Verify field exists and belongs to the user's org
     const field = await prisma.field.findUnique({
       where: { id: fieldId },
-      select: { organizationId: true },
+      select: { organizationId: true, infillSpecDepth: true },
     })
 
     if (!field) {
@@ -154,6 +97,10 @@ export async function POST(
     if (!testingDate) {
       return NextResponse.json({ error: 'testingDate is required (ISO string)' }, { status: 400 })
     }
+    const testDate = new Date(testingDate)
+    if (Number.isNaN(testDate.getTime())) {
+      return NextResponse.json({ error: 'testingDate is not a valid date' }, { status: 400 })
+    }
     if (!testingTechnician || typeof testingTechnician !== 'string') {
       return NextResponse.json({ error: 'testingTechnician is required' }, { status: 400 })
     }
@@ -167,15 +114,27 @@ export async function POST(
       return NextResponse.json({ error: 'infillDepthReadings must be a non-empty array of numbers' }, { status: 400 })
     }
 
+    const allReadings = [...gmaxReadings, ...shearReadings, ...infillDepthReadings]
+    if (!allReadings.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0)) {
+      return NextResponse.json({ error: 'Every reading must be a number of 0 or more' }, { status: 400 })
+    }
+
     // ── Server-side calculations ─────────────────────────────────
     const gmaxAvg = average(gmaxReadings as number[])
     const shearAvg = average(shearReadings as number[])
     const infillAvg = average(infillDepthReadings as number[])
 
-    const gmaxStatus = classifyGmax(gmaxAvg)
-    const shearStatus = classifyShear(shearAvg)
-    const infillDepthStatus = classifyInfillDepth(infillAvg)
-    const overallStatus = worstStatus(gmaxStatus, shearStatus, infillDepthStatus)
+    const grades = gradeTest(
+      { gmaxReadings, gmaxAverage: gmaxAvg, shearAverage: shearAvg, infillDepthAverage: infillAvg },
+      field.infillSpecDepth
+    )
+
+    // An older test entered late (such as a prior vendor's report) must not
+    // replace the field's current status.
+    const newerTest = await prisma.testingData.findFirst({
+      where: { fieldId, testingDate: { gt: testDate } },
+      select: { id: true },
+    })
 
     // Resolve userId for conductedBy
     const dbUser = await prisma.user.findUnique({
@@ -188,20 +147,17 @@ export async function POST(
       prisma.testingData.create({
         data: {
           fieldId,
-          testingDate: new Date(testingDate),
+          testingDate: testDate,
           testingTechnician,
           weatherConditions: weatherConditions ?? undefined,
           temperature: temperature !== undefined ? Number(temperature) : undefined,
           gmaxReadings,
           gmaxAverage: gmaxAvg,
-          gmaxStatus,
           shearReadings,
           shearAverage: shearAvg,
-          shearStatus,
           infillDepthReadings,
           infillDepthAverage: infillAvg,
-          infillDepthStatus,
-          overallStatus,
+          ...gradeColumns(grades),
           notes: notes ?? undefined,
           testingLocations: testingLocations ?? undefined,
           conductedBy: dbUser?.id ?? undefined,
@@ -210,8 +166,7 @@ export async function POST(
       prisma.field.update({
         where: { id: fieldId },
         data: {
-          lastTestingDate: new Date(testingDate),
-          status: testingStatusToFieldStatus(overallStatus, gmaxAvg, shearAvg, infillAvg),
+          ...(newerTest ? {} : { lastTestingDate: testDate, status: grades.fieldStatus }),
           updatedBy: dbUser?.id ?? undefined,
         },
       }),

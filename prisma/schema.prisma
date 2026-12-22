@@ -192,6 +192,7 @@ model Field {
   manufacturer     String?
   surface          String?
   infillType       String?
+  infillSpecDepth  Float?   // Manufacturer's infill depth spec in mm; null = infill is not graded
   totalArea        Float?
   replacementCost  Float?   // Estimated replacement cost in today's dollars (capital planning)
   lastTestingDate  DateTime?

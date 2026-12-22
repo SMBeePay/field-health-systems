@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { FieldStatus } from '@prisma/client'
+import { highestGmax, infillGradeLabel } from '@/lib/grading'
 
 // ─── CSV helpers ──────────────────────────────────────────────────────────────
 
@@ -80,11 +81,13 @@ export async function GET(req: NextRequest) {
           latestTest: latest
             ? {
                 gmaxAverage: latest.gmaxAverage,
+                gmaxHighest: highestGmax(latest),
                 gmaxStatus: latest.gmaxStatus,
                 shearAverage: latest.shearAverage,
                 shearStatus: latest.shearStatus,
                 infillDepthAverage: latest.infillDepthAverage,
-                infillDepthStatus: latest.infillDepthStatus,
+                infillSpecDepth: field.infillSpecDepth,
+                infillDepthStatus: infillGradeLabel(latest.infillDepthAverage, field.infillSpecDepth),
                 overallStatus: latest.overallStatus,
                 testingTechnician: latest.testingTechnician,
               }
@@ -96,7 +99,7 @@ export async function GET(req: NextRequest) {
 
     // ── Build CSV ─────────────────────────────────────────────────
     const header =
-      'Field Name,Type,Status,Last Test Date,GMAX Avg,GMAX Status,Shear Avg,Shear Status,Infill Avg (mm),Infill Status,Overall Status,Technician'
+      'Field Name,Type,Status,Last Test Date,GMAX Avg,Highest GMAX,GMAX Status,Shear Avg,Shear Status,Infill Avg (mm),Infill Spec (mm),Infill Status,Overall Status,Technician'
 
     const dataRows = sorted.map((field) => {
       const latest = field.testingData[0] ?? null
@@ -106,11 +109,13 @@ export async function GET(req: NextRequest) {
         csvCell(field.status),
         csvCell(formatDate(field.lastTestingDate)),
         csvCell(latest ? latest.gmaxAverage.toFixed(2) : ''),
+        csvCell(latest ? highestGmax(latest).toFixed(2) : ''),
         csvCell(latest?.gmaxStatus ?? ''),
         csvCell(latest ? latest.shearAverage.toFixed(2) : ''),
         csvCell(latest?.shearStatus ?? ''),
         csvCell(latest ? latest.infillDepthAverage.toFixed(2) : ''),
-        csvCell(latest?.infillDepthStatus ?? ''),
+        csvCell(field.infillSpecDepth),
+        csvCell(latest ? infillGradeLabel(latest.infillDepthAverage, field.infillSpecDepth) : ''),
         csvCell(latest?.overallStatus ?? ''),
         csvCell(latest?.testingTechnician ?? ''),
       ].join(',')

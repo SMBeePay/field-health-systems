@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Header } from '@/components/layout/header'
 import { Sidebar } from '@/components/layout/sidebar'
 import { FieldDiagram } from '@/components/ui/field-diagram'
 import { PerformanceChart } from '@/components/ui/performance-chart'
 import { MaintenanceAlerts } from '@/components/ui/maintenance-alerts'
+import { InfillSpecEditor } from '@/components/ui/infill-spec-editor'
+import { gradeGmax, gradeInfill, gradeShear, gradeTextColor, highestGmax } from '@/lib/grading'
 import { CapitalForecastCard } from '@/components/ui/capital-forecast-card'
 import { designTokens } from '@/lib/design-tokens'
 import {
@@ -27,7 +29,39 @@ import {
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 
-function normaliseField(raw: Record<string, unknown>) {
+interface FieldRecord {
+  id: string
+  name: string
+  type: string
+  status: string
+  manufacturer?: string | null
+  surface?: string | null
+  infillType?: string | null
+  infillSpecDepth?: number | null
+  totalArea?: number | null
+  replacementCost?: number | null
+  latitude?: number | null
+  longitude?: number | null
+  length?: number | null
+  width?: number | null
+  installDate?: Date
+  lastTestingDate?: Date
+}
+
+interface TestRecord {
+  id: string
+  testingDate: Date
+  testingTechnician: string
+  weatherConditions?: string | null
+  temperature?: number | null
+  gmaxAverage: number
+  gmaxReadings?: unknown
+  shearAverage: number
+  infillDepthAverage: number
+  notes?: string | null
+}
+
+function normaliseField(raw: Record<string, unknown>): FieldRecord {
   return {
     ...raw,
     status: String(raw.status ?? '').toLowerCase(),
@@ -36,10 +70,10 @@ function normaliseField(raw: Record<string, unknown>) {
     lastTestingDate: raw.lastTestingDate ? new Date(raw.lastTestingDate as string) : undefined,
     createdAt: raw.createdAt ? new Date(raw.createdAt as string) : new Date(),
     updatedAt: raw.updatedAt ? new Date(raw.updatedAt as string) : new Date(),
-  }
+  } as unknown as FieldRecord
 }
 
-function normaliseTest(raw: Record<string, unknown>) {
+function normaliseTest(raw: Record<string, unknown>): TestRecord {
   return {
     ...raw,
     gmaxStatus: String(raw.gmaxStatus ?? '').toLowerCase(),
@@ -49,7 +83,7 @@ function normaliseTest(raw: Record<string, unknown>) {
     testingDate: raw.testingDate ? new Date(raw.testingDate as string) : new Date(),
     createdAt: raw.createdAt ? new Date(raw.createdAt as string) : new Date(),
     updatedAt: raw.updatedAt ? new Date(raw.updatedAt as string) : new Date(),
-  }
+  } as unknown as TestRecord
 }
 
 function getStatusColorClasses(status: string) {
@@ -65,13 +99,6 @@ function getStatusColorClasses(status: string) {
     default:
       return 'bg-gray-100 text-gray-800'
   }
-}
-
-function gmaxColor(avg: number) {
-  if (avg < 120) return 'text-green-600'
-  if (avg < 165) return 'text-yellow-600'
-  if (avg < 200) return 'text-orange-600'
-  return 'text-red-600'
 }
 
 const TABS = [
@@ -93,37 +120,49 @@ export default function FieldDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  const loadField = useCallback(async () => {
+    const res = await fetch(`/api/fields/${id}`)
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}))
+      throw new Error(data.error ?? `HTTP ${res.status}`)
+    }
+    const { field: raw } = await res.json()
+    // testingData is nested in the field response from GET /api/fields/[id]
+    const rawTests = (raw.testingData as Record<string, unknown>[]) ?? []
+    return { field: normaliseField(raw), tests: rawTests.map(normaliseTest) }
+  }, [id])
+
+  const refresh = useCallback(async () => {
+    const loaded = await loadField()
+    setField(loaded.field)
+    setTestingData(loaded.tests)
+  }, [loadField])
+
   useEffect(() => {
     if (!id) return
     let cancelled = false
-    async function loadField() {
-      try {
-        const res = await fetch(`/api/fields/${id}`)
-        if (!res.ok) {
-          const data = await res.json().catch(() => ({}))
-          throw new Error(data.error ?? `HTTP ${res.status}`)
-        }
-        const { field: raw } = await res.json()
-        if (!cancelled) {
-          const normalised = normaliseField(raw)
-          // testingData is nested in the field response from GET /api/fields/[id]
-          const rawTests = (raw.testingData as Record<string, unknown>[]) ?? []
-          setField(normalised)
-          setTestingData(rawTests.map(normaliseTest))
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Failed to load field')
-        }
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
     loadField()
+      .then((loaded) => {
+        if (cancelled) return
+        setField(loaded.field)
+        setTestingData(loaded.tests)
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load field')
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
     return () => { cancelled = true }
-  }, [id])
+  }, [id, loadField])
 
   const latestTest = testingData[0] ?? null
+  const firstTest = testingData.length > 1 ? testingData[testingData.length - 1] : null
+  const infillSpec = field?.infillSpecDepth
+  const infillChange =
+    latestTest && firstTest
+      ? latestTest.infillDepthAverage - firstTest.infillDepthAverage
+      : null
 
   if (loading) {
     return (
@@ -206,26 +245,26 @@ export default function FieldDetailPage() {
                   <h1 className={designTokens.typography.heading.h1}>{field.name as string}</h1>
                   <div className="flex items-center flex-wrap gap-4 mt-3">
                     <span
-                      className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium capitalize ${getStatusColorClasses(field.status as string)}`}
+                      className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium capitalize ${getStatusColorClasses(field.status)}`}
                     >
                       {field.status as string}
                     </span>
                     <div className="flex items-center text-sm text-gray-600">
                       <Building className="w-4 h-4 mr-1" />
-                      {(field.type as string).replace(/_/g, ' ').toUpperCase()}
+                      {field.type.replace(/_/g, ' ').toUpperCase()}
                     </div>
                     <div className="flex items-center text-sm text-gray-600">
                       <Calendar className="w-4 h-4 mr-1" />
                       Last tested:{' '}
                       {latestTest
-                        ? (latestTest.testingDate as Date).toLocaleDateString()
+                        ? latestTest.testingDate.toLocaleDateString()
                         : 'Never'}
                     </div>
                     {field.latitude && field.longitude && (
                       <div className="flex items-center text-sm text-gray-600">
                         <MapPin className="w-4 h-4 mr-1" />
-                        {(field.latitude as number).toFixed(4)},{' '}
-                        {(field.longitude as number).toFixed(4)}
+                        {field.latitude.toFixed(4)},{' '}
+                        {field.longitude.toFixed(4)}
                       </div>
                     )}
                   </div>
@@ -296,21 +335,22 @@ export default function FieldDetailPage() {
                       <div className="space-y-3">
                         <div>
                           <span className="text-sm text-gray-500">Manufacturer:</span>
-                          <p className="font-medium">{(field.manufacturer as string) || 'N/A'}</p>
+                          <p className="font-medium">{field.manufacturer || 'N/A'}</p>
                         </div>
                         <div>
                           <span className="text-sm text-gray-500">Surface:</span>
-                          <p className="font-medium">{(field.surface as string) || 'N/A'}</p>
+                          <p className="font-medium">{field.surface || 'N/A'}</p>
                         </div>
                         <div>
                           <span className="text-sm text-gray-500">Infill Type:</span>
-                          <p className="font-medium">{(field.infillType as string) || 'N/A'}</p>
+                          <p className="font-medium">{field.infillType || 'N/A'}</p>
                         </div>
+                        <InfillSpecEditor fieldId={id} spec={infillSpec ?? null} onSaved={refresh} />
                         <div>
                           <span className="text-sm text-gray-500">Install Date:</span>
                           <p className="font-medium">
                             {field.installDate
-                              ? (field.installDate as Date).toLocaleDateString()
+                              ? field.installDate.toLocaleDateString()
                               : 'N/A'}
                           </p>
                         </div>
@@ -318,7 +358,7 @@ export default function FieldDetailPage() {
                           <span className="text-sm text-gray-500">Total Area:</span>
                           <p className="font-medium">
                             {field.totalArea
-                              ? `${(field.totalArea as number).toLocaleString()} sq ft`
+                              ? `${field.totalArea.toLocaleString()} sq ft`
                               : 'N/A'}
                           </p>
                         </div>
@@ -333,38 +373,64 @@ export default function FieldDetailPage() {
                         </h3>
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-sm text-gray-500">GMAX Average:</span>
+                            <span className="text-sm text-gray-500">Highest GMAX:</span>
                             <span
-                              className={`text-xl font-bold ${gmaxColor(latestTest.gmaxAverage as number)}`}
+                              className={`text-xl font-bold ${gradeTextColor(gradeGmax(highestGmax(latestTest)))}`}
                             >
-                              {(latestTest.gmaxAverage as number).toFixed(1)}
+                              {highestGmax(latestTest).toFixed(1)}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-500">GMAX Average:</span>
+                            <span className="font-medium">
+                              {latestTest.gmaxAverage.toFixed(1)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
                             <span className="text-sm text-gray-500">Shear Average:</span>
-                            <span className="text-lg font-semibold">
-                              {(latestTest.shearAverage as number).toFixed(1)} N·m
+                            <span
+                              className={`text-lg font-semibold ${gradeTextColor(gradeShear(latestTest.shearAverage))}`}
+                            >
+                              {latestTest.shearAverage.toFixed(1)} N·m
                             </span>
                           </div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm text-gray-500">Infill Depth:</span>
-                            <span className="font-medium">
-                              {(latestTest.infillDepthAverage as number).toFixed(1)}mm
-                            </span>
+                          <div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-gray-500">Infill Depth:</span>
+                              <span
+                                className={`font-medium ${gradeTextColor(gradeInfill(latestTest.infillDepthAverage, infillSpec))}`}
+                              >
+                                {latestTest.infillDepthAverage.toFixed(1)}mm
+                              </span>
+                            </div>
+                            <p className="text-xs text-gray-500 text-right mt-0.5">
+                              {infillSpec
+                                ? gradeInfill(latestTest.infillDepthAverage, infillSpec) === 'PASSED'
+                                  ? `Meets ${infillSpec}mm spec`
+                                  : `${(infillSpec - latestTest.infillDepthAverage).toFixed(1)}mm below ${infillSpec}mm spec`
+                                : 'Not graded, no manufacturer spec on file'}
+                              {infillChange !== null && firstTest && (
+                                <span className="block">
+                                  {infillChange > 0 ? '+' : ''}
+                                  {infillChange.toFixed(1)}mm since first test (
+                                  {firstTest.testingDate.toLocaleDateString()})
+                                </span>
+                              )}
+                            </p>
                           </div>
                           {latestTest.temperature && (
                             <div className="flex items-center justify-between">
                               <span className="text-sm text-gray-500">Temperature:</span>
                               <span className="font-medium flex items-center">
                                 <Thermometer className="w-4 h-4 mr-1" />
-                                {latestTest.temperature as number}°F
+                                {latestTest.temperature}°F
                               </span>
                             </div>
                           )}
                           <div className="flex items-center justify-between">
                             <span className="text-sm text-gray-500">Technician:</span>
                             <span className="font-medium text-sm">
-                              {latestTest.testingTechnician as string}
+                              {latestTest.testingTechnician}
                             </span>
                           </div>
                         </div>
@@ -394,21 +460,21 @@ export default function FieldDetailPage() {
                   <CapitalForecastCard
                     fieldId={id}
                     installDate={(field.installDate as Date | undefined) ?? null}
-                    replacementCost={((field as Record<string, unknown>).replacementCost as number | null) ?? null}
-                    totalArea={((field as Record<string, unknown>).totalArea as number | null) ?? null}
-                    length={((field as Record<string, unknown>).length as number | null) ?? null}
-                    width={((field as Record<string, unknown>).width as number | null) ?? null}
+                    replacementCost={field.replacementCost ?? null}
+                    totalArea={field.totalArea ?? null}
+                    length={field.length ?? null}
+                    width={field.width ?? null}
                     tests={testingData.map((t) => ({
                       testingDate: t.testingDate as Date,
-                      gmaxAverage: (t as Record<string, unknown>).gmaxAverage as number,
+                      gmaxAverage: t.gmaxAverage,
                     }))}
                     onSaved={(updated) => setField((prev) => (prev ? { ...prev, ...normaliseField(updated) } : prev))}
                   />
 
                   {/* Field Diagram */}
                   <FieldDiagram
-                    field={field as Parameters<typeof FieldDiagram>[0]['field']}
-                    testingData={latestTest as Parameters<typeof FieldDiagram>[0]['testingData']}
+                    field={field as unknown as Parameters<typeof FieldDiagram>[0]['field']}
+                    testingData={(latestTest ?? undefined) as unknown as Parameters<typeof FieldDiagram>[0]['testingData']}
                   />
 
                   {/* Performance Chart */}
@@ -435,8 +501,8 @@ export default function FieldDetailPage() {
                   </div>
 
                   <FieldDiagram
-                    field={field as Parameters<typeof FieldDiagram>[0]['field']}
-                    testingData={latestTest as Parameters<typeof FieldDiagram>[0]['testingData']}
+                    field={field as unknown as Parameters<typeof FieldDiagram>[0]['field']}
+                    testingData={(latestTest ?? undefined) as unknown as Parameters<typeof FieldDiagram>[0]['testingData']}
                   />
 
                   {/* Testing History */}
@@ -462,47 +528,51 @@ export default function FieldDetailPage() {
                     ) : (
                       <div className="divide-y divide-gray-200">
                         {testingData.map((test) => (
-                          <div key={test.id as string} className="px-6 py-4">
+                          <div key={test.id} className="px-6 py-4">
                             <div className="flex items-center justify-between">
                               <div>
                                 <h4 className="font-medium text-gray-900">
-                                  {(test.testingDate as Date).toLocaleDateString()}
+                                  {test.testingDate.toLocaleDateString()}
                                 </h4>
                                 <p className="text-sm text-gray-600">
-                                  {test.testingTechnician as string}
+                                  {test.testingTechnician}
                                 </p>
                                 {test.weatherConditions && (
                                   <p className="text-xs text-gray-400 mt-0.5">
-                                    {test.weatherConditions as string}
+                                    {test.weatherConditions}
                                   </p>
                                 )}
                               </div>
                               <div className="grid grid-cols-3 gap-6 text-sm text-right">
                                 <div>
-                                  <span className="block text-gray-500">GMAX</span>
+                                  <span className="block text-gray-500">Highest GMAX</span>
                                   <span
-                                    className={`font-medium ${gmaxColor(test.gmaxAverage as number)}`}
+                                    className={`font-medium ${gradeTextColor(gradeGmax(highestGmax(test)))}`}
                                   >
-                                    {(test.gmaxAverage as number).toFixed(1)}
+                                    {highestGmax(test).toFixed(1)}
                                   </span>
                                 </div>
                                 <div>
                                   <span className="block text-gray-500">Shear</span>
-                                  <span className="font-medium">
-                                    {(test.shearAverage as number).toFixed(1)}
+                                  <span
+                                    className={`font-medium ${gradeTextColor(gradeShear(test.shearAverage))}`}
+                                  >
+                                    {test.shearAverage.toFixed(1)}
                                   </span>
                                 </div>
                                 <div>
                                   <span className="block text-gray-500">Infill</span>
-                                  <span className="font-medium">
-                                    {(test.infillDepthAverage as number).toFixed(1)}mm
+                                  <span
+                                    className={`font-medium ${gradeTextColor(gradeInfill(test.infillDepthAverage, infillSpec))}`}
+                                  >
+                                    {test.infillDepthAverage.toFixed(1)}mm
                                   </span>
                                 </div>
                               </div>
                             </div>
                             {test.notes && (
                               <p className="text-sm text-gray-600 mt-2 italic">
-                                {test.notes as string}
+                                {test.notes}
                               </p>
                             )}
                           </div>

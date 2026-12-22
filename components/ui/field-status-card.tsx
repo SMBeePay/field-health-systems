@@ -5,11 +5,13 @@ import { MapPin, Calendar, AlertTriangle, CheckCircle, Clock, XCircle } from 'lu
 import { Field } from '@/lib/schemas'
 import { designTokens } from '@/lib/design-tokens'
 import { getStatusColor, formatDate } from '@/lib/utils'
+import { gradeInfill, gradeTextColor, highestGmax } from '@/lib/grading'
 
 // The card accepts an optional latestTest prop.  When omitted the metrics section
 // is simply hidden — no mock-data import needed.
 interface LatestTest {
   gmaxAverage: number
+  gmaxReadings?: unknown
   gmaxStatus: string
   shearAverage: number
   shearStatus: string
@@ -90,9 +92,9 @@ export function FieldStatusCard({ field, latestTest, onClick }: FieldStatusCardP
         <div className="grid grid-cols-3 gap-4 mb-4">
           <div className="text-center">
             <div className={`text-lg font-semibold ${metricColor(latestTest.gmaxStatus)}`}>
-              {latestTest.gmaxAverage.toFixed(1)}
+              {highestGmax(latestTest).toFixed(1)}
             </div>
-            <div className={designTokens.typography.body.xs + ' text-gray-500'}>GMAX</div>
+            <div className={designTokens.typography.body.xs + ' text-gray-500'}>Highest GMAX</div>
           </div>
           <div className="text-center">
             <div className={`text-lg font-semibold ${metricColor(latestTest.shearStatus)}`}>
@@ -101,7 +103,7 @@ export function FieldStatusCard({ field, latestTest, onClick }: FieldStatusCardP
             <div className={designTokens.typography.body.xs + ' text-gray-500'}>Shear</div>
           </div>
           <div className="text-center">
-            <div className={`text-lg font-semibold ${metricColor(latestTest.infillDepthStatus)}`}>
+            <div className={`text-lg font-semibold ${gradeTextColor(gradeInfill(latestTest.infillDepthAverage, field.infillSpecDepth))}`}>
               {latestTest.infillDepthAverage.toFixed(1)}mm
             </div>
             <div className={designTokens.typography.body.xs + ' text-gray-500'}>Infill Depth</div>

@@ -32,6 +32,7 @@ export default function NewFieldPage() {
     surface: '',
     manufacturer: '',
     infillType: '',
+    infillSpecDepth: '',
     installDate: '',
     replacementCost: '',
     length: '',
@@ -58,6 +59,7 @@ export default function NewFieldPage() {
       if (form.surface.trim()) payload.surface = form.surface.trim()
       if (form.manufacturer.trim()) payload.manufacturer = form.manufacturer.trim()
       if (form.infillType.trim()) payload.infillType = form.infillType.trim()
+      if (form.infillSpecDepth.trim()) payload.infillSpecDepth = form.infillSpecDepth.trim()
       if (form.installDate) payload.installDate = form.installDate
       const cost = Number(form.replacementCost.replace(/[$,\s]/g, ''))
       if (form.replacementCost.trim() && Number.isFinite(cost) && cost > 0) payload.replacementCost = cost
@@ -236,6 +238,26 @@ export default function NewFieldPage() {
                         onChange={handleChange}
                         className={inputClass}
                       />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label htmlFor="infillSpecDepth" className={labelClass}>
+                        Manufacturer Infill Depth Spec, mm (optional)
+                      </label>
+                      <input
+                        id="infillSpecDepth"
+                        name="infillSpecDepth"
+                        type="text"
+                        inputMode="decimal"
+                        placeholder="e.g. 38"
+                        value={form.infillSpecDepth}
+                        onChange={handleChange}
+                        className={inputClass}
+                      />
+                      <p className="text-xs text-slate-500 mt-1">
+                        Infill readings are graded against this. 1 inch is 25.4 mm. If left blank,
+                        infill is tracked but not graded.
+                      </p>
                     </div>
                   </div>
                 </section>
