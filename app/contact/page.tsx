@@ -1,17 +1,15 @@
 import Link from 'next/link'
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
+import { MarketingFooter } from '@/components/marketing/footer'
 import { Mail, Phone, MapPin, Clock } from 'lucide-react'
 import ContactForm from '@/components/forms/ContactForm'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 
-export const metadata: Metadata = {
-  title: "Contact Field Health Systems | Professional Field Testing & Consultation",
-  description: "Contact our field testing experts for professional GMAX testing, maintenance consultation, and artificial turf safety assessments. Get expert help for your athletic fields.",
-  keywords: "contact field health systems, field testing consultation, GMAX testing services, artificial turf experts, athletic field assessment contact",
-  alternates: {
-    canonical: "https://www.fieldhealthsystems.com/contact"
-  }
-}
+export const metadata = pageMeta({
+  title: 'Contact Field Health Systems | Turf Field Testing in Texas',
+  description: 'Email Andrew Neal at Field Health Systems about GMAX, shear and infill depth testing for your turf fields. We reply within one business day.',
+  path: '/contact',
+})
 
 // Set NEXT_PUBLIC_CONTACT_PHONE (e.g. "(512) 555-0100") in Vercel to show a phone number
 const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE
@@ -154,8 +152,8 @@ export default function ContactPage() {
             <div className="bg-white border border-gray-200 rounded-lg p-6">
               <h3 className="font-semibold text-gray-900 mb-3">Do you provide consultation services?</h3>
               <p className="text-gray-600 text-sm">
-                Yes, we offer comprehensive consultation services including maintenance planning,
-                cost analysis, compliance guidance, and staff training programs.
+                Yes. We will walk your staff or your maintenance vendor through the results and what to do
+                about each reading. We do not do the repair work ourselves.
               </p>
             </div>
             <div className="bg-white border border-gray-200 rounded-lg p-6">
@@ -169,6 +167,7 @@ export default function ContactPage() {
         </section>
       </div>
       </div>
+      <MarketingFooter />
     </div>
   )
 }

@@ -1,11 +1,21 @@
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { Calendar, Clock, ArrowLeft, ArrowRight, AlertTriangle } from 'lucide-react'
+import { pageMeta } from '@/lib/seo'
+import { ArticleSchema, BreadcrumbSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'Artificial Turf Problems: How to Spot Them Early',
+  description: 'Hard spots, infill loss, traction changes, seams and drainage: the turf field problems you can see, the ones you cannot, and when to have a field tested.',
+  path: '/blog/artificial-turf-problems',
+})
 
 export default function ArtificialTurfProblemsPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav activePath="/blog" />
+      <BreadcrumbSchema crumbs={[{ name: 'Blog', path: '/blog' }, { name: 'Artificial Turf Problems', path: '/blog/artificial-turf-problems' }]} />
+      <ArticleSchema headline="Artificial Turf Problems: How to Spot Field Issues Before They Become Injuries" description="Hard spots, infill loss, traction changes, seams and drainage: the turf field problems you can see, the ones you cannot, and when to have a field tested." path="/blog/artificial-turf-problems" published="2026-05-22" updated="2026-12-22" />
 
       {/* Hero */}
       <div className="bg-[#12324A] py-14 px-6">

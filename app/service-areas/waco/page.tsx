@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Waco, TX',
+  description: 'Independent GMAX, shear and infill testing for turf fields in Waco, Midway, Robinson and McLennan County schools and universities.',
+  path: '/service-areas/waco',
+})
 
 const DISTRICTS = [
   'Waco ISD',
@@ -27,6 +34,8 @@ export default function WacoPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Waco', path: '/service-areas/waco' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill testing for turf fields in Waco, Midway, Robinson and McLennan County schools and universities." path="/service-areas/waco" area="Waco, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -160,6 +169,7 @@ export default function WacoPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

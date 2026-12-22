@@ -1,11 +1,21 @@
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { Calendar, Clock, ArrowLeft, ArrowRight } from 'lucide-react'
+import { pageMeta } from '@/lib/seo'
+import { ArticleSchema, BreadcrumbSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'What Is GMAX Testing? A Plain-English Explanation',
+  description: 'GMAX measures how hard a turf field is when an athlete falls on it. What the test does, what 165 and 200 mean, and how often a school should test.',
+  path: '/blog/what-is-gmax-testing',
+})
 
 export default function WhatIsGmaxTestingPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav activePath="/blog" />
+      <BreadcrumbSchema crumbs={[{ name: 'Blog', path: '/blog' }, { name: 'What Is GMAX Testing', path: '/blog/what-is-gmax-testing' }]} />
+      <ArticleSchema headline="What is GMAX Testing? A Plain-English Explanation for Athletic Directors" description="GMAX measures how hard a turf field is when an athlete falls on it. What the test does, what 165 and 200 mean, and how often a school should test." path="/blog/what-is-gmax-testing" published="2026-05-22" updated="2026-12-22" />
 
       {/* Hero */}
       <div className="bg-[#12324A] py-14 px-6">

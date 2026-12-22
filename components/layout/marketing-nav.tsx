@@ -11,11 +11,12 @@ interface MarketingNavProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Services',     href: '/services/turf-testing' },
-  { label: 'Solutions',    href: '/#solutions' },
+  { label: 'GMAX Testing', href: '/services/gmax-testing' },
+  { label: 'All Services', href: '/services/turf-testing' },
+  { label: 'Who We Serve', href: '/who-we-serve' },
+  { label: 'Pricing',      href: '/resources/gmax-testing-cost' },
   { label: 'Resources',    href: '/resources' },
-  { label: 'Athlete Safety', href: '/athlete-safety' },
-  { label: 'Partnerships', href: '/partnerships' },
+  { label: 'About',        href: '/about' },
   { label: 'Contact',      href: '/contact' },
 ]
 
@@ -83,7 +84,7 @@ export function MarketingNav({ activePath }: MarketingNavProps) {
                 className="inline-block text-sm font-semibold text-white px-5 py-2.5 rounded-lg transition-all shadow-md hover:shadow-lg whitespace-nowrap"
                 style={{ background: '#1E88E5' }}
               >
-                Get Free Quote
+                Get a Quote
               </Link>
             </motion.div>
           </div>
@@ -153,7 +154,7 @@ export function MarketingNav({ activePath }: MarketingNavProps) {
                   className="block text-center text-base font-semibold text-white px-5 py-3 rounded-lg"
                   style={{ background: '#1E88E5' }}
                 >
-                  Get Free Quote
+                  Get a Quote
                 </Link>
               </div>
             </nav>

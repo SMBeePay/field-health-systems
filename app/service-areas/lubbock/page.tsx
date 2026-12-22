@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Lubbock, TX',
+  description: 'Independent GMAX, shear and infill testing for Lubbock and South Plains turf fields, where steady wind can move infill from one side of a field to the other.',
+  path: '/service-areas/lubbock',
+})
 
 const DISTRICTS = [
   'Lubbock ISD',
@@ -25,6 +32,8 @@ export default function LubbockPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Lubbock', path: '/service-areas/lubbock' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill testing for Lubbock and South Plains turf fields, where steady wind can move infill from one side of a field to the other." path="/service-areas/lubbock" area="Lubbock, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -170,6 +179,7 @@ export default function LubbockPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

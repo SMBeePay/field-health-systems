@@ -1,22 +1,9 @@
+# Search engines and AI assistants are welcome to read the public site.
+# /pitch, /mockup, /wireframes, /team, /maintenance and /app send a noindex
+# header instead (next.config.ts). Blocking them here would stop crawlers from
+# seeing that header.
 User-agent: *
 Allow: /
-
-# Block internal application and API
-Disallow: /app/
 Disallow: /api/
-Disallow: /_next/
 
-# Block internal demo and design pages
-Disallow: /wireframes
-Disallow: /mockup
-Disallow: /pitch
-Disallow: /marketing
-Disallow: /team
-
-# Allow important marketing pages
-Allow: /contact
-Allow: /resources/
-Allow: /maintenance
-
-# Sitemap location
 Sitemap: https://www.fieldhealthsystems.com/sitemap.xml

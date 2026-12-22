@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Beaumont, TX',
+  description: 'Independent GMAX, shear and infill testing for turf fields in Beaumont, Port Arthur and the Golden Triangle, where heavy rain tests drainage.',
+  path: '/service-areas/beaumont-southeast-texas',
+})
 
 const DISTRICTS = [
   'Beaumont ISD',
@@ -29,6 +36,8 @@ export default function BeaumontSoutheastTexasPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Beaumont', path: '/service-areas/beaumont-southeast-texas' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill testing for turf fields in Beaumont, Port Arthur and the Golden Triangle, where heavy rain tests drainage." path="/service-areas/beaumont-southeast-texas" area="Beaumont, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -179,6 +188,7 @@ export default function BeaumontSoutheastTexasPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

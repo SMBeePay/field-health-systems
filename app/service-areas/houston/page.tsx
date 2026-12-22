@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Houston, TX',
+  description: 'Independent GMAX, shear and infill depth testing for Houston-area turf fields, where heat, humidity and flooding all change how infill behaves.',
+  path: '/service-areas/houston',
+})
 
 const DISTRICTS = [
   'Cypress-Fairbanks ISD',
@@ -34,6 +41,8 @@ export default function HoustonPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Houston', path: '/service-areas/houston' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill depth testing for Houston-area turf fields, where heat, humidity and flooding all change how infill behaves." path="/service-areas/houston" area="Houston, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -177,6 +186,7 @@ export default function HoustonPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

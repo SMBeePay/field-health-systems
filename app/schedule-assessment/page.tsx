@@ -180,7 +180,7 @@ export default function ScheduleAssessmentPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-black/40" />
         <div className="relative z-10 h-full flex items-center justify-center text-center px-6">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Schedule Your Field Assessment</h1>
+            <h1 className="text-3xl font-bold text-white mb-2">Get a Quote for Turf Field Testing</h1>
             <p className="text-gray-300 text-lg">Professional testing for every turf field across your district</p>
           </div>
         </div>
@@ -202,9 +202,9 @@ export default function ScheduleAssessmentPage() {
                 </span>
               </div>
 
-              <h1 className="text-4xl font-bold text-gray-900 mb-6">
-                Schedule Your Professional Field Assessment
-              </h1>
+              <h2 className="text-4xl font-bold text-gray-900 mb-6">
+                What you get from a visit
+              </h2>
 
               <p className="text-xl text-gray-600 mb-8">
                 Discover hidden issues before they become expensive problems. We will evaluate your field&apos;s safety, performance, and compliance in a comprehensive 60-90 minute assessment.
@@ -251,32 +251,14 @@ export default function ScheduleAssessmentPage() {
               <div className="bg-red-50 p-6 rounded-2xl border border-red-200 mb-8">
                 <div className="flex items-center space-x-3 mb-4">
                   <AlertTriangle className="w-6 h-6 text-red-500" />
-                  <h3 className="text-lg font-semibold text-red-800">Why Act Now?</h3>
+                  <h3 className="text-lg font-semibold text-red-800">Why test now?</h3>
                 </div>
                 <ul className="space-y-2 text-sm text-red-700">
-                  <li>• Undetected field issues can lead to $25K-$75K emergency repairs</li>
-                  <li>• Athletic injuries on poorly maintained fields create liability exposure</li>
-                  <li>• Insurance may deny claims without proper field maintenance documentation</li>
-                  <li>• Early detection extends field life by 2-4 years on average</li>
+                  <li>• A field can fail at one point and still look fine on average</li>
+                  <li>• Warranty problems are easier to raise while the warranty is active</li>
+                  <li>• A dated baseline makes every later test more useful</li>
+                  <li>• Low infill is cheaper to correct before the fibers wear</li>
                 </ul>
-              </div>
-
-              {/* Industry Research */}
-              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-lg">
-                <div className="flex items-center space-x-4 mb-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                    <FileText className="w-6 h-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-gray-900">Industry Research Shows</div>
-                    <div className="text-sm text-gray-600">Proactive field monitoring prevents costly issues</div>
-                  </div>
-                </div>
-
-                <blockquote className="text-gray-700 italic">
-                  &quot;Facilities that conduct regular GMAX testing report 60-75% fewer emergency repairs and significantly lower liability exposure than those using reactive maintenance approaches.&quot;
-                </blockquote>
-                <cite className="text-sm text-gray-600 mt-2 block">- Sports Surface Research Institute</cite>
               </div>
             </div>
           </motion.div>

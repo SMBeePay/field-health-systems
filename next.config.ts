@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
   // Security headers
   async headers() {
     return [
+      // Internal pages stay reachable by link but out of search results
+      ...['/pitch', '/mockup', '/wireframes', '/team', '/maintenance', '/app/:path*'].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      })),
       {
         source: '/(.*)',
         headers: [
@@ -67,28 +72,17 @@ const nextConfig: NextConfig = {
     NEXTAUTH_URL: process.env.NEXTAUTH_URL,
   },
 
-  // Generate sitemap and robots.txt
-  async rewrites() {
-    return [
-      {
-        source: '/sitemap.xml',
-        destination: '/api/sitemap',
-      },
-      {
-        source: '/robots.txt',
-        destination: '/api/robots',
-      },
-    ]
-  },
-
   // Redirect old URLs
   async redirects() {
     return [
-      {
-        source: '/services/gmax-testing',
-        destination: '/services/turf-testing',
-        permanent: true,
-      },
+      // Thin resource hubs that linked to pages which were never written
+      { source: '/resources/testing/:path*', destination: '/resources', permanent: true },
+      { source: '/resources/maintenance/:path+', destination: '/blog/artificial-turf-maintenance-guide', permanent: true },
+      { source: '/resources/maintenance', destination: '/blog/artificial-turf-maintenance-guide', permanent: true },
+      { source: '/resources/cost-analysis/:path*', destination: '/resources/gmax-testing-cost', permanent: true },
+      { source: '/resources/industry-insights/:path*', destination: '/resources', permanent: true },
+      { source: '/service-areas', destination: '/service-areas/texas', permanent: true },
+      { source: '/services', destination: '/services/turf-testing', permanent: true },
       { source: '/app/admin/users', destination: '/app/admin/organizations', permanent: false },
       { source: '/app/admin/settings', destination: '/app/admin', permanent: false },
       // Older sign-in and dashboard addresses, including links in sent emails

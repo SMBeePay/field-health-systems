@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in the Rio Grande Valley',
+  description: 'Independent GMAX, shear and infill testing for turf fields in McAllen, Edinburg, Pharr and Brownsville, built around extreme South Texas heat.',
+  path: '/service-areas/rio-grande-valley',
+})
 
 const DISTRICTS = [
   'McAllen ISD',
@@ -29,6 +36,8 @@ export default function RioGrandeValleyPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Rio Grande Valley', path: '/service-areas/rio-grande-valley' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill testing for turf fields in McAllen, Edinburg, Pharr and Brownsville, built around extreme South Texas heat." path="/service-areas/rio-grande-valley" area="Rio Grande Valley, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -179,6 +188,7 @@ export default function RioGrandeValleyPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

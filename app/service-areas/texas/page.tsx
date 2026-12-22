@@ -1,11 +1,20 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, Phone, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'Turf Field and GMAX Testing Across Texas | Service Areas',
+  description: 'Independent GMAX, shear and infill depth testing for turf fields across Texas. Find your area, from Dallas-Fort Worth and Houston to El Paso and the Valley.',
+  path: '/service-areas/texas',
+})
 
 const SERVICE_AREAS = [
   { label: 'Dallas-Fort Worth', href: '/service-areas/dallas-fort-worth', note: 'Largest metro, Andrew\'s home base' },
+  { label: 'Collin County', href: '/service-areas/collin-county', note: 'Plano, Frisco, McKinney, Allen, Prosper' },
+  { label: 'Rockwall County / East DFW', href: '/service-areas/rockwall-county', note: 'Rockwall, Heath, Royse City, Forney' },
   { label: 'Houston', href: '/service-areas/houston', note: 'Harris County + surrounding districts' },
   { label: 'San Antonio', href: '/service-areas/san-antonio', note: 'Bexar County + Hill Country fringe' },
   { label: 'Austin', href: '/service-areas/austin', note: 'Fastest-growing metro in Texas' },
@@ -15,7 +24,7 @@ const SERVICE_AREAS = [
   { label: 'El Paso', href: '/service-areas/el-paso', note: 'Far West Texas, high desert' },
   { label: 'Tyler / East Texas', href: '/service-areas/east-texas', note: 'Piney Woods, oil country' },
   { label: 'Waco', href: '/service-areas/waco', note: 'Heart of Texas, Baylor country' },
-  { label: 'Killeen / Temple', href: '/service-areas/killeen-temple', note: 'Fort Cavazos corridor' },
+  { label: 'Killeen / Temple', href: '/service-areas/killeen-temple', note: 'Fort Hood corridor' },
   { label: 'McAllen / Rio Grande Valley', href: '/service-areas/rio-grande-valley', note: 'Extreme South Texas heat' },
   { label: 'Beaumont / Southeast Texas', href: '/service-areas/beaumont-southeast-texas', note: 'Gulf Coast, petrochemical region' },
   { label: 'Midland / Odessa', href: '/service-areas/midland-odessa', note: 'Permian Basin, Friday Night Lights' },
@@ -34,6 +43,8 @@ export default function TexasPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill depth testing for turf fields across Texas. Find your area, from Dallas-Fort Worth and Houston to El Paso and the Valley." path="/service-areas/texas" area="Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -169,6 +180,7 @@ export default function TexasPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

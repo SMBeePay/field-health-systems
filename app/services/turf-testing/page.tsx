@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { Shield, CheckCircle, BarChart3, Bell, FileText, Layers, Activity, Gauge, ArrowRight, Monitor } from 'lucide-react'
 import { MarketingNav } from '@/components/layout/marketing-nav'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'Turf Field Testing: What Every Visit Includes | FHS',
+  description: 'One visit covers GMAX, shear factor, infill depth and a visual inspection of your turf field, with a written report and an online history. Serving all of Texas.',
+  path: '/services/turf-testing',
+})
 
 const testingServices = [
   {
@@ -68,13 +75,13 @@ const softwareFeatures = [
   },
   {
     icon: <Bell className="w-6 h-6" />,
-    title: 'Maintenance Alerts',
-    desc: 'Automated alerts when a field metric approaches a threshold so you can act before it becomes a safety issue or an emergency repair.',
+    title: 'Status Against the Limits',
+    desc: 'Clear status against the ASTM limit and the Synthetic Turf Council guideline, so you can act before a field reaches the limit.',
   },
   {
     icon: <FileText className="w-6 h-6" />,
     title: 'Compliance Documentation',
-    desc: 'Insurer-ready reports available any time. If a carrier or a plaintiff\'s attorney asks for your testing history, you have it.',
+    desc: 'Written reports available any time. If an insurer, a parent or your board asks for the testing history, you have it.',
   },
   {
     icon: <Monitor className="w-6 h-6" />,
@@ -118,7 +125,7 @@ function LaptopMockup() {
               ))}
               <div className="mt-auto">
                 <div className="px-3 py-1.5 bg-green-500/10 rounded-md">
-                  <div className="text-green-400 text-xs font-medium">Katy ISD</div>
+                  <div className="text-green-400 text-xs font-medium">Sample District</div>
                   <div className="text-gray-500 text-xs">Pro Plan</div>
                 </div>
               </div>
@@ -201,7 +208,9 @@ function LaptopMockup() {
 export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-white">
-      <MarketingNav activePath="/services/gmax-testing" />
+      <MarketingNav activePath="/services/turf-testing" />
+      <BreadcrumbSchema crumbs={[{ name: 'Turf Field Testing', path: '/services/turf-testing' }]} />
+      <ServiceSchema name="Turf Field Testing" description="One visit covers GMAX, shear factor, infill depth and a visual inspection of your turf field, with a written report and an online history. Serving all of Texas." path="/services/turf-testing" />
 
       {/* Hero */}
       <section className="relative py-24 overflow-hidden">
@@ -217,8 +226,8 @@ export default function ServicesPage() {
             Independent Third-Party Field Testing + Software Platform
           </span>
           <h1 className="text-5xl font-bold text-white mb-6 leading-tight">
-            Everything Your Fields Need.<br />
-            <span className="text-green-400">In One Place.</span>
+            Turf Field Testing:{' '}<br />
+            <span className="text-green-400">What Every Visit Includes</span>
           </h1>
           <p className="text-xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
             On-site GMAX, shear factor, infill depth, and field condition testing, combined with a software platform that tracks every result over time.
@@ -381,6 +390,7 @@ export default function ServicesPage() {
           </Link>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

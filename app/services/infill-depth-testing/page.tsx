@@ -1,13 +1,22 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { CheckCircle, AlertTriangle, BarChart2, ClipboardList, ArrowRight, Shield, Layers } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'Turf Infill Depth Testing | Texas Schools and Cities',
+  description: 'Infill depth readings across your whole turf field, compared with the manufacturer’s specification, so you know where to add infill and how much is missing.',
+  path: '/services/infill-depth-testing',
+})
 
 export default function InfillDepthTestingPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav activePath="/services/infill-depth-testing" />
+      <BreadcrumbSchema crumbs={[{ name: 'Infill Depth Testing', path: '/services/infill-depth-testing' }]} />
+      <ServiceSchema name="Infill Depth Testing" description="Infill depth readings across your whole turf field, compared with the manufacturer’s specification, so you know where to add infill and how much is missing." path="/services/infill-depth-testing" />
 
       {/* Hero */}
       <section className="relative py-28 overflow-hidden">
@@ -24,7 +33,7 @@ export default function InfillDepthTestingPage() {
               Manufacturer Specification Compliance
             </span>
             <h1 className="text-5xl font-bold text-white mb-6 leading-tight">
-              Infill Depth Testing<br />
+              Infill Depth Testing{' '}<br />
               <span className="text-green-400">for Artificial Turf</span>
             </h1>
             <p className="text-xl text-gray-200 mb-8 leading-relaxed">
@@ -139,9 +148,9 @@ export default function InfillDepthTestingPage() {
             <div className="flex items-start space-x-3">
               <AlertTriangle className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-bold text-gray-900 mb-2">Industry Data on Infill Loss</h3>
+                <h3 className="font-bold text-gray-900 mb-2">Why infill loss goes unnoticed</h3>
                 <p className="text-gray-700 leading-relaxed">
-                  Research and field data from the turf industry indicates that fields can lose 20 to 30 percent of their original infill volume within the first three to five years of service without an active infill replenishment program. On a high-use field seeing 200 or more events per year, this timeline can be shorter. Infill loss in this range is not a worst-case scenario -- it is the expected trajectory for a field that is not actively managed.
+                  Infill leaves a field a little at a time, on shoes and equipment, in heavy rain and during cleaning. The loss is rarely visible from the sideline, which is why depth has to be measured.
                 </p>
               </div>
             </div>
@@ -240,7 +249,7 @@ export default function InfillDepthTestingPage() {
               'We test at a minimum grid density that captures the spatial distribution of infill across all playing zones, including goal mouths, midfield, hash mark areas, and sideline zones.',
               'We record the manufacturer specified depth for the field and express each reading as both an absolute depth and a percentage of specification.',
               'We identify and flag any zones where infill depth falls below a threshold that warrants replenishment.',
-              'All test points are geo-referenced so the results can be mapped and compared against the same locations on future visits.',
+              'Test points are recorded by location so later visits can measure the same places.',
               'Infill depth data is compared with GMAX and shear factor readings from the same visit, allowing direct analysis of how infill condition is affecting performance metrics.',
             ].map((point) => (
               <div key={point} className="flex items-start space-x-3">
@@ -294,6 +303,7 @@ export default function InfillDepthTestingPage() {
           </Link>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

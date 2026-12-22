@@ -113,13 +113,13 @@ export default function PartnershipsPage() {
   const partnershipBenefits = [
     {
       icon: <TrendingDown className="w-6 h-6 text-green-600" />,
-      title: "Significant Claims Reduction Potential",
-      description: "Industry data shows significantly fewer emergency field repairs when facilities use proactive monitoring vs reactive maintenance approaches."
+      title: "Fewer Surprises",
+      description: "Regular testing shows members which fields are drifting toward the limit while there is still time to act."
     },
     {
       icon: <AlertTriangle className="w-6 h-6 text-yellow-600" />,
       title: "Early Risk Detection",
-      description: "GMAX testing identifies safety issues before they cause athlete injuries, preventing liability claims and costly litigation."
+      description: "GMAX, shear and infill readings can show a problem before anyone is hurt on it."
     },
     {
       icon: <FileText className="w-6 h-6 text-blue-600" />,
@@ -128,8 +128,8 @@ export default function PartnershipsPage() {
     },
     {
       icon: <Calculator className="w-6 h-6 text-purple-600" />,
-      title: "Actuarial Advantages",
-      description: "Schools with documented monitoring programs would present measurably lower risk profiles, supporting potential premium adjustments."
+      title: "Comparable Data",
+      description: "The same measurements on every field let you compare condition across your membership."
     },
     {
       icon: <Building className="w-6 h-6 text-indigo-600" />,
@@ -145,7 +145,7 @@ export default function PartnershipsPage() {
 
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen overflow-x-clip bg-white">
       <MarketingNav activePath="/partnerships" />
 
       {/* Hero Section */}
@@ -162,13 +162,13 @@ export default function PartnershipsPage() {
             </div>
 
             <h1 className="text-5xl font-bold text-gray-900 mb-6">
-              Reduce Field-Related Claims<br />
-              <span style={{ color: '#4CAF50' }}>Through Partnership</span>
+              Turf Field Testing for School Insurers{' '}<br />
+              <span style={{ color: '#4CAF50' }}>and Risk Pools</span>
             </h1>
 
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Partner with us to offer comprehensive field safety monitoring to your education sector clients.
-              Our monitoring technology helps prevent costly emergency repairs and reduce liability exposure while strengthening member relationships.
+              Offer your member schools independent turf field testing.
+              Independent, comparable test records for the turf fields your members own.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -192,8 +192,8 @@ export default function PartnershipsPage() {
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
                   <TrendingDown className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2 text-center">Reduce Claims</h3>
-                <p className="text-gray-600 text-center text-sm">Fewer emergency field repairs through proactive monitoring</p>
+                <h3 className="text-lg font-bold text-gray-900 mb-2 text-center">Know the Condition</h3>
+                <p className="text-gray-600 text-center text-sm">See which member fields are close to the limit</p>
               </div>
 
               <div className="bg-white p-6 rounded-2xl shadow-lg border-2 border-blue-200">
@@ -208,8 +208,8 @@ export default function PartnershipsPage() {
                 <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
                   <Award className="w-6 h-6 text-purple-600" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2 text-center">Market Leadership</h3>
-                <p className="text-gray-600 text-center text-sm">Innovative field safety partnerships for competitive advantage</p>
+                <h3 className="text-lg font-bold text-gray-900 mb-2 text-center">One Standard</h3>
+                <p className="text-gray-600 text-center text-sm">The same measurements on every field, reported the same way</p>
               </div>
             </div>
           </motion.div>
@@ -225,7 +225,7 @@ export default function PartnershipsPage() {
               Why Choose Field Health Systems as Your Partner?
             </h2>
             <p className="text-xl text-gray-600">
-              Introducing the first comprehensive field safety partnership program designed specifically for insurance carriers
+              A field testing program for insurers and risk pools that cover schools
             </p>
           </div>
 

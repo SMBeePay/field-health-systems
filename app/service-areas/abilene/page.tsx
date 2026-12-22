@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Abilene, TX',
+  description: 'Independent GMAX, shear and infill testing for turf fields at Abilene-area schools and universities across the Big Country.',
+  path: '/service-areas/abilene',
+})
 
 const DISTRICTS = [
   'Abilene ISD',
@@ -25,6 +32,8 @@ export default function AbilenePage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Abilene', path: '/service-areas/abilene' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill testing for turf fields at Abilene-area schools and universities across the Big Country." path="/service-areas/abilene" area="Abilene, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -61,8 +70,8 @@ export default function AbilenePage() {
               within its boundaries: Abilene Christian University (ACU), McMurry University, and
               Hardin-Simmons University (HSU). All three operate athletic programs with outdoor facilities,
               and ACU in particular has invested in its athletic infrastructure as part of its transition
-              to NCAA Division I competition. University athletic programs in the Southland Conference
-              and similar mid-major conferences face the same field safety and documentation requirements
+              to NCAA Division I competition. University athletic programs at every level
+              face the same field safety and documentation requirements
               as programs in larger conferences.
             </p>
             <p>
@@ -157,6 +166,7 @@ export default function AbilenePage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

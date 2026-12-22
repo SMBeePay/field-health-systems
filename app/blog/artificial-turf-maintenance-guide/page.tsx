@@ -1,16 +1,22 @@
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { Calendar, Clock, ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react'
+import { pageMeta } from '@/lib/seo'
+import { ArticleSchema, BreadcrumbSchema } from '@/components/marketing/schema'
 
-export const metadata = {
-  title: 'Artificial Turf Maintenance: A Guide for Athletic Directors | Field Health Systems',
-  description: 'Learn what artificial turf maintenance actually involves, what to expect from your maintenance provider, and how regular testing protects your field investment.',
-}
+export const metadata = pageMeta({
+  title: 'Turf Field Maintenance: A Guide for Athletic Directors',
+  description: 'What turf field maintenance involves, how often it should happen, and what to ask your maintenance company, with a yearly schedule for a Texas school field.',
+  path: '/blog/artificial-turf-maintenance-guide',
+})
+
 
 export default function ArtificialTurfMaintenanceGuidePage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav activePath="/blog" />
+      <BreadcrumbSchema crumbs={[{ name: 'Blog', path: '/blog' }, { name: 'Turf Field Maintenance', path: '/blog/artificial-turf-maintenance-guide' }]} />
+      <ArticleSchema headline="Artificial Turf Maintenance: A Practical Guide for Athletic Directors" description="What turf field maintenance involves, how often it should happen, and what to ask your maintenance company, with a yearly schedule for a Texas school field." path="/blog/artificial-turf-maintenance-guide" published="2026-05-22" updated="2026-12-22" />
 
       {/* Hero */}
       <div className="bg-[#12324A] py-14 px-6">

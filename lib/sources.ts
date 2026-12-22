@@ -1,0 +1,20 @@
+/** Outside sources cited on public pages, so wording and links stay consistent. */
+export const SRC = {
+  dmn: { label: 'Dallas Morning News: Most area schools not regularly testing safety of sports fields (Nov. 12, 2010)', url: 'https://sportsday.dallasnews.com/high-school/highschoolheadlines/2010/11/12/20101111-Turf-issue-Most-area-schools-7794' },
+  cbs: { label: 'CBS Texas I-Team: Is Your Child Playing On A Safe Field? (Jan. 25, 2017)', url: 'https://www.cbsnews.com/texas/news/i-team-is-your-child-playing-on-a-safe-field/' },
+  astm: { label: 'ASTM F1936: Specification for Impact Attenuation of Turf Playing Systems as Measured in the Field', url: 'https://store.astm.org/f1936-19.html' },
+  astmNews: { label: 'ASTM: on the 200 g-max maximum and the 165 level used by the Synthetic Turf Council', url: 'https://www.astm.org/news/safety-goal-so20' },
+  stc: { label: 'Athletic Business: Synthetic Turf Council performance guidelines and GMAX', url: 'https://www.athleticbusiness.com/operations/safety-security/article/15152984/accurately-measuring-gmax-for-safer-sports-surfaces' },
+  psu: { label: 'Penn State Center for Sports Surface Research: Surface Hardness (GMax)', url: 'https://plantscience.psu.edu/research/centers/ssrc/research/infill/surface-hardness-gmax' },
+  psuGuide: { label: 'Penn State: GMAX testing guidance for synthetic turf (PDF)', url: 'https://plantscience.psu.edu/research/centers/ssrc/documents/gmaxsynthetic.pdf' },
+  pgisd: { label: 'Texas Commercial Litigator: FieldTurf v. Pleasant Grove ISD, Texas Supreme Court (2022)', url: 'https://www.texascommerciallitigator.blog/2022/06/the-supreme-court-of-texas-upholds-trial-courts-summary-judgment-in-favor-of-contractor-sued-by-school-district-for-installation-of-defective-artificial-turf.html' },
+  coop: { label: 'Resource Training & Solutions (Minnesota): member GMAX rate', url: 'https://www.resourcecoop-mn.gov/programs-services/gmax-testing-and-field-safety' },
+  safeplay: { label: 'SafePlay Pro (Utah): GMAX testing cost', url: 'http://safeplaypro.com/gmax-testing-utah.html' },
+  texastuff: { label: 'Texas Tuff: turf football field cost guide', url: 'https://texas-tuff.com/blog/artificial-turf-football-field-cost/' },
+  firefly: { label: 'Firefly Sports Testing: lab accreditation', url: 'https://www.fireflysportstesting.com/lab-accreditation' },
+  thomas: { label: 'Thomas Testing Inc.', url: 'http://www.thomastesting.com/' },
+  tsd: { label: 'Turf & Soil Diagnostics: turf testing', url: 'https://www.turfdiag.com/turf-diagnostics/' },
+  meyers: { label: 'News-Medical: infill weight and high school football injuries (2016)', url: 'https://www.news-medical.net/news/20160708/Study-shows-how-infill-weight-of-artificial-turf-surfaces-can-affect-incidence-of-football-injuries.aspx' },
+  acl: { label: 'Systematic review: ACL injury risk on synthetic playing surfaces', url: 'https://pubmed.ncbi.nlm.nih.gov/25164575/' },
+  nfl: { label: 'American Journal of Sports Medicine: NFL lower extremity injuries by surface', url: 'https://journals.sagepub.com/doi/10.1177/0363546518808499' },
+}

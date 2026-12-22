@@ -1,8 +1,16 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { SRC } from '@/lib/sources'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Dallas-Fort Worth, TX',
+  description: 'DFW-based independent GMAX, shear and infill testing for school and city turf fields, from Prosper to Mansfield. See what past DFW test results have shown.',
+  path: '/service-areas/dallas-fort-worth',
+})
 
 const DISTRICTS = [
   'Frisco ISD',
@@ -39,6 +47,8 @@ export default function DallasFortWorthPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Dallas-Fort Worth', path: '/service-areas/dallas-fort-worth' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="DFW-based independent GMAX, shear and infill testing for school and city turf fields, from Prosper to Mansfield. See what past DFW test results have shown." path="/service-areas/dallas-fort-worth" area="Dallas-Fort Worth, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -81,7 +91,7 @@ export default function DallasFortWorthPage() {
             <p>
               What many athletic directors in DFW know, but don't always act on, is that synthetic turf fields
               require independent verification of safety. District-owned fields are not self-reporting. A field
-              that tested within safe GMAX limits at installation can drift out of compliance as infill compacts
+              that tested within safe GMAX limits at installation can go over the limit as infill compacts
               over time, especially on heavily used fields where football, soccer, marching band, and physical
               education all share the same surface. Fields at middle school campuses in districts like Richardson
               ISD, Garland ISD, and Carrollton-Farmers Branch ISD often see heavier combined use per square yard
@@ -96,8 +106,32 @@ export default function DallasFortWorthPage() {
               North Texas summers push surface temperatures on synthetic turf past 160 degrees Fahrenheit on
               peak July and August days. That heat accelerates the breakdown of crumb rubber and alternative
               infill materials, changing the cushioning properties of the field faster than the calendar age
-              alone would suggest. Annual or biennial testing gives DFW athletic programs the documented
+              alone would suggest. Testing twice a year gives DFW athletic programs the documented
               evidence they need to make data-driven decisions about field maintenance and replacement timing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Published test history */}
+      <section className="py-16 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-bold mb-6" style={{ color: '#12324A' }}>What Past DFW Test Results Show</h2>
+          <div className="text-lg text-gray-700 space-y-4">
+            <p>
+              Most DFW fields have no public testing record. Of 63 North Texas high school fields checked by{' '}
+              <a href={SRC.cbs.url} className="text-[#1565C0] underline">CBS Texas in 2017</a>, 17 had been tested in the previous two years.
+              In 2010, the <a href={SRC.dmn.url} className="text-[#1565C0] underline">Dallas Morning News</a> found that 3 of 34 area districts
+              (Waxahachie, Cedar Hill and Denton) tested every year.
+            </p>
+            <p>
+              The same 2010 report shows why every point matters. At Frisco&apos;s Memorial Stadium, a 2008 test averaged 197.8,
+              just under the ASTM limit of 200, while three of the six areas tested were over it. The turf was replaced the next year.
+            </p>
+            <p>
+              These are historical results and do not describe any field today. Local pages:{' '}
+              <Link href="/service-areas/collin-county" className="text-[#1565C0] underline">Collin County</Link> and{' '}
+              <Link href="/service-areas/rockwall-county" className="text-[#1565C0] underline">Rockwall County and East DFW</Link>.
             </p>
           </div>
         </div>
@@ -175,6 +209,7 @@ export default function DallasFortWorthPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Tyler and East Texas',
+  description: 'Independent GMAX, shear and infill testing for turf fields in Tyler, Longview, Lufkin and Nacogdoches, where rain and pine debris affect infill.',
+  path: '/service-areas/east-texas',
+})
 
 const DISTRICTS = [
   'Tyler ISD',
@@ -29,6 +36,8 @@ export default function EastTexasPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'East Texas', path: '/service-areas/east-texas' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill testing for turf fields in Tyler, Longview, Lufkin and Nacogdoches, where rain and pine debris affect infill." path="/service-areas/east-texas" area="East Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -78,7 +87,7 @@ export default function EastTexasPage() {
             </p>
             <p>
               Tyler ISD serves the largest student population in the region with several high school campuses
-              including Tyler High and Robert E. Lee High, both with significant athletic programs and turf
+              including Tyler High and Tyler Legacy High, both with significant athletic programs and turf
               field installations. Whitehouse ISD and Pine Tree ISD serve growing suburban communities
               outside Tyler with newer facilities. Longview ISD and Kilgore ISD represent the Gregg County
               part of the region, where oil and gas wealth has historically supported strong athletic programs.
@@ -159,6 +168,7 @@ export default function EastTexasPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

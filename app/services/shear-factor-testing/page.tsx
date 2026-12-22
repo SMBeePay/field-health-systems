@@ -1,13 +1,22 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { CheckCircle, AlertTriangle, BarChart2, ClipboardList, ArrowRight, Shield } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'Shear Factor and Rotational Traction Testing for Turf | Texas',
+  description: 'Shear factor testing measures how much a turf field grips a turning cleat. Learn what the numbers mean and how traction relates to knee and ankle injuries.',
+  path: '/services/shear-factor-testing',
+})
 
 export default function ShearFactorTestingPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav activePath="/services/shear-factor-testing" />
+      <BreadcrumbSchema crumbs={[{ name: 'Shear Factor Testing', path: '/services/shear-factor-testing' }]} />
+      <ServiceSchema name="Shear Factor Testing" description="Shear factor testing measures how much a turf field grips a turning cleat. Learn what the numbers mean and how traction relates to knee and ankle injuries." path="/services/shear-factor-testing" />
 
       {/* Hero */}
       <section className="relative py-28 overflow-hidden">
@@ -24,7 +33,7 @@ export default function ShearFactorTestingPage() {
               Included in Every Assessment
             </span>
             <h1 className="text-5xl font-bold text-white mb-6 leading-tight">
-              Shear Factor Testing<br />
+              Shear Factor Testing{' '}<br />
               <span className="text-green-400">for Turf Fields</span>
             </h1>
             <p className="text-xl text-gray-200 mb-8 leading-relaxed">
@@ -224,6 +233,7 @@ export default function ShearFactorTestingPage() {
           </Link>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

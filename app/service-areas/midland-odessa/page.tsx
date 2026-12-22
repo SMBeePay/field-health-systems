@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Midland and Odessa, TX',
+  description: 'Independent GMAX, shear and infill testing for Permian Basin turf fields, where heat and blowing dust pack infill and make fields harder.',
+  path: '/service-areas/midland-odessa',
+})
 
 const DISTRICTS = [
   'Midland ISD',
@@ -24,6 +31,8 @@ export default function MidlandOdessaPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Midland and Odessa', path: '/service-areas/midland-odessa' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill testing for Permian Basin turf fields, where heat and blowing dust pack infill and make fields harder." path="/service-areas/midland-odessa" area="Midland and Odessa, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -57,7 +66,7 @@ export default function MidlandOdessaPage() {
           </h2>
           <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
             <p>
-              Odessa Permian High School and Midland Lee High School represent one of the most famous
+              Odessa Permian High School and Midland Legacy High School represent one of the most famous
               athletic rivalries in Texas high school sports. The Friday Night Lights story -- Buzz
               Bissinger's book about the 1988 Permian Panthers season -- put this region on the national
               map, and the communities here have continued to invest in their athletic programs at a
@@ -82,7 +91,7 @@ export default function MidlandOdessaPage() {
               specifications from more temperate test environments.
             </p>
             <p>
-              Greenwood ISD, serving communities west of Midland in Ector County, has a strong athletic
+              Greenwood ISD, serving communities east of Midland in Midland County, has a strong athletic
               program and facilities that reflect its community's commitment. The private school market
               in Midland, including Midland Christian School, also maintains synthetic turf athletic
               facilities that carry the same field safety obligations as public school installations.
@@ -171,6 +180,7 @@ export default function MidlandOdessaPage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

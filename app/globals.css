@@ -142,3 +142,18 @@ button:focus-visible {
     background-position: -200% 0;
   }
 }
+
+/* Long-form text on answer pages (components/marketing/answer-page.tsx) */
+.answer-body > h2 { font-size: 1.6rem; line-height: 1.25; font-weight: 700; color: #12324a; margin: 2.75rem 0 1rem; }
+.answer-body > h2:first-child { margin-top: 0; }
+.answer-body > h3 { font-size: 1.2rem; font-weight: 600; color: #111827; margin: 1.75rem 0 0.5rem; }
+.answer-body > p { color: #374151; line-height: 1.75; margin-bottom: 1rem; }
+.answer-body > ul, .answer-body > ol { color: #374151; line-height: 1.7; margin: 0 0 1.25rem 1.25rem; }
+.answer-body > ul { list-style: disc; }
+.answer-body > ol { list-style: decimal; }
+.answer-body > ul > li, .answer-body > ol > li { margin-bottom: 0.5rem; }
+.answer-body > p a, .answer-body li a, .answer-body td a { color: #1565c0; text-decoration: underline; }
+.answer-body .table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+.answer-body table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.answer-body th { text-align: left; background: #f3f6f9; color: #12324a; }
+.answer-body th, .answer-body td { padding: 0.75rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }

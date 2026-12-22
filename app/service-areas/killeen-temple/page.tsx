@@ -1,8 +1,15 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { MapPin, CheckCircle, ArrowRight } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'GMAX and Turf Field Testing in Killeen and Temple, TX',
+  description: 'Independent GMAX, shear and infill testing for turf fields in Killeen, Temple, Belton and Copperas Cove, with records that survive staff changes.',
+  path: '/service-areas/killeen-temple',
+})
 
 const DISTRICTS = [
   'Killeen ISD',
@@ -26,6 +33,8 @@ export default function KilleenTemplePage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav />
+      <BreadcrumbSchema crumbs={[{ name: 'Service Areas', path: '/service-areas/texas' }, { name: 'Killeen and Temple', path: '/service-areas/killeen-temple' }]} />
+      <ServiceSchema name="GMAX and Turf Field Testing" description="Independent GMAX, shear and infill testing for turf fields in Killeen, Temple, Belton and Copperas Cove, with records that survive staff changes." path="/service-areas/killeen-temple" area="Killeen and Temple, Texas" />
 
       {/* Hero */}
       <section style={{ background: '#12324A' }} className="py-20 px-6">
@@ -38,7 +47,7 @@ export default function KilleenTemplePage() {
             Artificial Turf Testing in Killeen and Temple
           </h1>
           <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            The Fort Cavazos corridor anchored by Killeen and Temple has a large military population
+            The Fort Hood corridor anchored by Killeen and Temple has a large military population
             and strong demand for youth sports facilities. Field Health Systems provides independent
             turf field testing for school districts and athletic facilities throughout the region.
           </p>
@@ -58,8 +67,8 @@ export default function KilleenTemplePage() {
           </h2>
           <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
             <p>
-              The Killeen-Temple-Fort Cavazos corridor in Bell County is defined by its military presence.
-              Fort Cavazos, formerly known as Fort Hood, is one of the largest military installations
+              The Killeen-Temple-Fort Hood corridor in Bell County is defined by its military presence.
+              Fort Hood, known as Fort Cavazos from 2023 to 2025, is one of the largest military installations
               in the world and the anchor of the region's economy and community life. Military families
               cycle in and out on two to three year rotation schedules, which creates a community dynamic
               where institutional knowledge does not accumulate the same way it does in stable civilian
@@ -75,13 +84,13 @@ export default function KilleenTemplePage() {
             </p>
             <p>
               Killeen ISD is the largest district in Bell County, serving a student population that is
-              directly tied to the Fort Cavazos mission and the surrounding community. The district operates
+              directly tied to the Fort Hood mission and the surrounding community. The district operates
               multiple high school campuses with synthetic turf athletic facilities. Copperas Cove ISD,
               serving a city on the Coryell County side of the fort, has a similarly military-connected
               student population and comparable athletic facilities.
             </p>
             <p>
-              Temple ISD and Belton ISD serve communities to the east and southeast of Fort Cavazos
+              Temple ISD and Belton ISD serve communities to the east and southeast of Fort Hood
               with more civilian-focused demographics, but both participate in the same regional athletic
               ecosystem. Belton in particular has seen enrollment growth and investment in its athletic
               program. The Temple-Belton corridor along I-35 is developing rapidly, with new construction
@@ -95,9 +104,9 @@ export default function KilleenTemplePage() {
       <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
-            <h3 className="text-lg font-bold text-blue-900 mb-2">Fort Cavazos On-Post Facilities</h3>
+            <h3 className="text-lg font-bold text-blue-900 mb-2">Fort Hood On-Post Facilities</h3>
             <p className="text-blue-800 text-sm leading-relaxed">
-              Field Health Systems can coordinate with Fort Cavazos athletic and recreational facilities
+              Field Health Systems can coordinate with Fort Hood athletic and recreational facilities
               managers for on-post field testing. Military installation facilities serving service members
               and their families carry the same field safety obligations as civilian school district
               facilities, and independent testing supports the documentation requirements of Army
@@ -120,7 +129,7 @@ export default function KilleenTemplePage() {
             ))}
           </div>
           <p className="text-sm text-gray-500 mt-4">
-            <Link href="/contact" className="text-green-600 hover:underline">Contact us</Link> for Fort Cavazos and municipal facility scheduling.
+            <Link href="/contact" className="text-green-600 hover:underline">Contact us</Link> for Fort Hood and municipal facility scheduling.
           </p>
         </div>
       </section>
@@ -170,6 +179,7 @@ export default function KilleenTemplePage() {
           </div>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

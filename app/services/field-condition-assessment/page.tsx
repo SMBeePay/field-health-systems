@@ -1,13 +1,22 @@
-'use client'
-
 import Link from 'next/link'
 import { MarketingNav } from '@/components/layout/marketing-nav'
 import { CheckCircle, AlertTriangle, BarChart2, ClipboardList, ArrowRight, Shield, Eye } from 'lucide-react'
+import { MarketingFooter } from '@/components/marketing/footer'
+import { pageMeta } from '@/lib/seo'
+import { BreadcrumbSchema, ServiceSchema } from '@/components/marketing/schema'
+
+export const metadata = pageMeta({
+  title: 'Turf Field Condition Assessment and Inspection | Texas',
+  description: 'A documented inspection of seams, fiber wear, drainage and edges on your turf field, with photos and a prioritized list of what to fix. Done with every test.',
+  path: '/services/field-condition-assessment',
+})
 
 export default function FieldConditionAssessmentPage() {
   return (
     <div className="min-h-screen bg-white">
       <MarketingNav activePath="/services/field-condition-assessment" />
+      <BreadcrumbSchema crumbs={[{ name: 'Field Condition Assessment', path: '/services/field-condition-assessment' }]} />
+      <ServiceSchema name="Field Condition Assessment" description="A documented inspection of seams, fiber wear, drainage and edges on your turf field, with photos and a prioritized list of what to fix. Done with every test." path="/services/field-condition-assessment" />
 
       {/* Hero */}
       <section className="relative py-28 overflow-hidden">
@@ -24,7 +33,7 @@ export default function FieldConditionAssessmentPage() {
               Visual + Physical Field Inspection
             </span>
             <h1 className="text-5xl font-bold text-white mb-6 leading-tight">
-              Field Condition<br />
+              Field Condition{' '}<br />
               <span className="text-green-400">Assessment</span>
             </h1>
             <p className="text-xl text-gray-200 mb-8 leading-relaxed">
@@ -48,7 +57,7 @@ export default function FieldConditionAssessmentPage() {
             {[
               { stat: '8+ Components', label: 'inspected across every field' },
               { stat: 'Photo Documented', label: 'every finding recorded with images' },
-              { stat: 'Annual', label: 'recommended alongside GMAX testing' },
+              { stat: 'Every visit', label: 'included with GMAX testing' },
             ].map(({ stat, label }) => (
               <div key={stat} className="border border-white/10 rounded-xl py-6 px-4">
                 <div className="text-3xl font-bold text-green-400 mb-1">{stat}</div>
@@ -214,7 +223,7 @@ export default function FieldConditionAssessmentPage() {
             {[
               'The inspector walks the entire field in a systematic pattern, covering every zone of the playing surface plus all seams, edges, drains, and border areas.',
               'Each inspected element receives a condition rating on a defined scale, allowing direct comparison between visits and between fields.',
-              'Every finding -- any seam issue, drainage concern, wear pattern, or structural observation -- is photographically documented with a geo-referenced location marker.',
+              'Every finding -- any seam issue, drainage concern, wear pattern, or structural observation -- is photographically documented with a note of where it was found.',
               'Fiber pile height is measured at multiple representative points across the field and compared against available installation specifications.',
               'Observations are correlated with quantitative test data from the same visit: if a zone has elevated GMAX and the condition assessment shows heavily worn fiber, that correlation is documented and explained.',
               'The report identifies any conditions requiring immediate attention versus conditions to monitor, with a clear recommended action for each finding.',
@@ -258,7 +267,7 @@ export default function FieldConditionAssessmentPage() {
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Recommended Assessment Frequency</h2>
           <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-            A field condition assessment should be conducted annually at minimum, timed to coincide with GMAX testing and infill depth measurement. Combining all three visits into a single annual site visit is the most efficient and cost-effective approach -- one mobilization covers all four assessment components.
+            The condition assessment is included in every testing visit, along with GMAX, shear and infill depth. Agreements include two visits a year, so changes in seams, drainage and wear show up between visits.
           </p>
           <p className="text-lg text-gray-600 mb-6 leading-relaxed">
             For high-use fields hosting 200 or more events per year, a mid-season inspection focused on seam integrity and drainage -- particularly following any significant weather events -- is a worthwhile addition to the annual full assessment.
@@ -286,6 +295,7 @@ export default function FieldConditionAssessmentPage() {
           </Link>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   )
 }

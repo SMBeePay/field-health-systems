@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import AuthSessionProvider from "@/components/providers/SessionProvider";
 
@@ -20,13 +21,12 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.fieldhealthsystems.com"),
-  title: "Field Health Systems - Artificial Turf Field Maintenance & Testing | Professional Sports Field Analytics",
-  description: "Professional artificial turf field maintenance monitoring and testing services. Expert GMAX testing, infill depth analysis, and predictive maintenance planning for synthetic sports fields. Independent ASTM F1936 testing for school, college, and municipal fields.",
-  keywords: "artificial turf maintenance, synthetic field testing, turf field monitoring, artificial grass maintenance, sports field maintenance, turf field inspection, synthetic turf care, field safety testing, GMAX testing, infill depth measurement, artificial field repair, turf maintenance services, sports surface testing, field health monitoring, synthetic sports fields, turf field management, artificial turf testing equipment, field maintenance planning, sports facility management, turf field safety",
-  authors: [{ name: "Field Health Systems" }],
-  creator: "Field Health Systems",
-  publisher: "Field Health Systems",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description:
+    "Independent GMAX, shear factor and infill depth testing for synthetic turf fields at Texas schools, cities and universities.",
+  authors: [{ name: "Andrew Neal", url: `${SITE_URL}/about` }],
+  publisher: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -38,218 +38,81 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://www.fieldhealthsystems.com",
-    title: "Professional Artificial Turf Field Maintenance & Testing Services",
-    description: "Expert monitoring and maintenance planning for synthetic sports fields. Independent GMAX testing, infill depth analysis, and written reports administrators can act on.",
-    siteName: "Field Health Systems",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Professional Artificial Turf Field Maintenance & Testing Services",
-    description: "Expert monitoring and maintenance planning for synthetic sports fields. Independent GMAX and infill testing with written reports administrators can act on.",
-  },
-  alternates: {
-    canonical: "https://www.fieldhealthsystems.com"
-  },
-  other: {
-    "geo.region": "US",
-    "geo.placename": "United States",
-    "business.contact_data.locality": "United States",
-    "business.contact_data.country_name": "United States"
-  }
+  // No canonical here: a canonical on the root layout is inherited by every
+  // page and tells Google they are all copies of the homepage. See lib/seo.ts.
 };
+
+const offer = (name: string, description: string, price: string, unitText: string) => ({
+  "@type": "Offer",
+  itemOffered: { "@type": "Service", name, description },
+  priceSpecification: {
+    "@type": "UnitPriceSpecification",
+    price,
+    priceCurrency: "USD",
+    unitText,
+  },
+});
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["LocalBusiness", "Organization"],
-      "@id": "https://www.fieldhealthsystems.com/#organization",
-      "name": "Field Health Systems",
-      "alternateName": "Field Health Systems - Artificial Turf Maintenance",
-      "url": "https://www.fieldhealthsystems.com",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.fieldhealthsystems.com/logo.svg",
-        "width": 400,
-        "height": 400
-      },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://www.fieldhealthsystems.com/opengraph-image",
-        "width": 1200,
-        "height": 630
-      },
-      "description": "Professional artificial turf field maintenance monitoring and testing services. Expert GMAX testing, safety compliance, and predictive maintenance for synthetic sports fields.",
-      "foundingDate": "2024",
-      "slogan": "Professional Field Health Assessments - Protecting Athletes, Preserving Fields",
-      "knowsAbout": [
-        "Artificial Turf Maintenance",
-        "GMAX Testing",
-        "Sports Field Safety",
-        "Synthetic Turf Management",
-        "Field Testing Equipment",
-        "Athletic Field Compliance"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "andrew@fieldhealthsystems.com",
-        "contactType": "Customer Service",
-        "availableLanguage": ["English"],
-        "hoursAvailable": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "08:00",
-            "closes": "18:00"
-          }
-        ]
-      },
-      "areaServed": [
-        {
-          "@type": "State",
-          "name": "Texas"
-        },
-        {
-          "@type": "State", 
-          "name": "Oklahoma"
-        },
-        {
-          "@type": "State",
-          "name": "Arkansas"
-        },
-        {
-          "@type": "State",
-          "name": "Louisiana"
-        }
-      ],
-      "serviceArea": {
-        "@type": "GeoCircle",
-        "geoMidpoint": {
-          "@type": "GeoCoordinates",
-          "latitude": 32.7767,
-          "longitude": -96.7970
-        },
-        "geoRadius": "500 miles"
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Field Testing Services",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Multi-Field Monitoring Agreement",
-              "description": "2 on-site assessments per year with GMAX, shear factor, and infill depth testing, written reports, platform access, and historical trend tracking"
-            },
-            "price": "2500",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "2500",
-              "priceCurrency": "USD",
-              "unitText": "per field per year, multi-field agreement"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "One-Time Field Test",
-              "description": "Single on-site assessment with GMAX, shear factor, and infill depth testing and an independent written report"
-            },
-            "price": "3500",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "3500",
-              "priceCurrency": "USD",
-              "unitText": "per field, single visit"
-            }
-          }
-        ]
-      }
-    },
-    {
       "@type": "ProfessionalService",
-      "@id": "https://www.fieldhealthsystems.com/#service",
-      "name": "Artificial Turf Field Maintenance & Testing",
-      "description": "Twice-yearly field monitoring and testing services including GMAX testing, infill depth analysis, and predictive maintenance planning for synthetic sports fields.",
-      "provider": {
-        "@id": "https://www.fieldhealthsystems.com/#organization"
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.svg`,
+      image: `${SITE_URL}/opengraph-image`,
+      description:
+        "Independent testing company for synthetic turf fields. Measures GMAX, shear factor and infill depth for schools, cities and universities in Texas. Does not install, clean or repair turf.",
+      email: "andrew@fieldhealthsystems.com",
+      founder: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/about#andrew-neal`,
+        name: "Andrew Neal",
+        jobTitle: "Founder",
+        url: `${SITE_URL}/about`,
       },
-      "serviceType": "Sports Field Maintenance",
-      "category": "Athletic Field Services",
-      "areaServed": {
-        "@type": "Country",
-        "name": "United States"
-      },
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Schools, Sports Facilities, Municipal Recreation Departments"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "2500",
-        "priceCurrency": "USD",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "price": "2500",
-          "priceCurrency": "USD",
-          "unitText": "per field per year, multi-field agreement"
-        },
-        "availability": "InStock",
-        "validFrom": "2024-01-01"
-      },
-      "hasOfferCatalog": {
+      knowsAbout: [
+        "GMAX testing",
+        "ASTM F1936",
+        "ASTM F355",
+        "Synthetic turf field testing",
+        "Infill depth testing",
+        "Rotational traction testing",
+      ],
+      areaServed: [
+        { "@type": "State", name: "Texas" },
+        { "@type": "Place", name: "Dallas-Fort Worth, Texas" },
+      ],
+      hasOfferCatalog: {
         "@type": "OfferCatalog",
-        "name": "Professional Field Testing Services",
-        "itemListElement": [
-          {
-            "@type": "Service",
-            "name": "GMAX Safety Testing",
-            "description": "Shock absorption testing following ASTM F1936"
-          },
-          {
-            "@type": "Service", 
-            "name": "Shear Factor Analysis",
-            "description": "Rotational traction testing on every assessment"
-          },
-          {
-            "@type": "Service",
-            "name": "Infill Depth Measurement",
-            "description": "Precise infill depth analysis and maintenance recommendations"
-          }
-        ]
-      }
+        name: "Turf field testing",
+        itemListElement: [
+          offer(
+            "Multi-field testing agreement",
+            "Two visits a year with GMAX, shear factor and infill depth testing, a visual inspection, written reports and online history",
+            "2500",
+            "per field per year"
+          ),
+          offer(
+            "One-time field test",
+            "One visit with GMAX, shear factor and infill depth testing, a visual inspection and a written report",
+            "3500",
+            "per field, single visit"
+          ),
+        ],
+      },
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.fieldhealthsystems.com/#website",
-      "url": "https://www.fieldhealthsystems.com",
-      "name": "Field Health Systems",
-      "description": "Professional artificial turf field maintenance and testing services",
-      "publisher": {
-        "@id": "https://www.fieldhealthsystems.com/#organization"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://www.fieldhealthsystems.com/search?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      },
-      "mainEntity": {
-        "@id": "https://www.fieldhealthsystems.com/#organization"
-      }
-    }
-  ]
-}
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
