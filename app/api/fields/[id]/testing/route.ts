@@ -13,8 +13,9 @@ function classifyGmax(avg: number): TestingStatus {
 }
 
 function classifyShear(avg: number): TestingStatus {
-  if (avg < 31) return TestingStatus.PASSED
-  if (avg <= 40) return TestingStatus.MONITOR
+  // Reference range 25–50 N·m (FIFA / Synthetic Turf Council). Shear can fail low or high.
+  if (avg >= 25 && avg <= 50) return TestingStatus.PASSED
+  if (avg >= 20 && avg <= 55) return TestingStatus.MONITOR
   return TestingStatus.FAILED
 }
 

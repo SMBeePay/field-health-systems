@@ -94,7 +94,7 @@ function AppShellMockup({ children, activePage = 'Dashboard' }: { children: Reac
             style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}>
             <div className="w-5 h-5 rounded flex items-center justify-center text-xs font-bold"
               style={{ backgroundColor: B.teal, color: 'white' }}>P</div>
-            <span className="text-xs font-medium" style={{ color: 'rgba(255,255,255,0.8)' }}>Plano ISD</span>
+            <span className="text-xs font-medium" style={{ color: 'rgba(255,255,255,0.8)' }}>Example ISD</span>
             <span className="ml-auto" style={{ color: 'rgba(255,255,255,0.3)' }}>▾</span>
           </div>
         </div>
@@ -162,7 +162,7 @@ function AppShellMockup({ children, activePage = 'Dashboard' }: { children: Reac
 // ─── Dashboard content ────────────────────────────────────────────────────────
 function DashboardContent() {
   const stats = [
-    { label: 'Total Fields',   value: '8',  sub: 'Plano ISD',          icon: ICONS.fields, color: B.navy },
+    { label: 'Total Fields',   value: '8',  sub: 'Example ISD',         icon: ICONS.fields, color: B.navy },
     { label: 'Avg Health Score',value: '74', sub: 'Across all fields',  icon: ICONS.chart,  color: B.teal },
     { label: 'Next Test Due',  value: '3',  sub: 'Within 30 days',     icon: ICONS.test,   color: '#F59E0B' },
     { label: 'Action Required',value: '1',  sub: 'Critical field',     icon: ICONS.warning,color: '#EF4444' },
@@ -170,10 +170,10 @@ function DashboardContent() {
 
   const fields = [
     { name: 'Senior HS Varsity Football', type: 'Football',  score: 32, status: 'CRITICAL' as const, date: 'Nov 15' },
-    { name: 'Williams MS Football',        type: 'Football',  score: 57, status: 'MONITOR'  as const, date: 'Nov 18' },
+    { name: 'Middle School Football',      type: 'Football',  score: 57, status: 'MONITOR'  as const, date: 'Nov 18' },
     { name: 'Junior HS Lacrosse',          type: 'Lacrosse',  score: 68, status: 'GOOD'     as const, date: 'Nov 28' },
-    { name: 'Clark HS Varsity Football',   type: 'Football',  score: 76, status: 'GOOD'     as const, date: 'Dec 1' },
-    { name: 'Plano East Soccer Complex',   type: 'Soccer',    score: 91, status: 'EXCELLENT' as const,date: 'Dec 4' },
+    { name: 'North HS Varsity Football',   type: 'Football',  score: 76, status: 'GOOD'     as const, date: 'Dec 1' },
+    { name: 'District Soccer Complex',     type: 'Soccer',    score: 91, status: 'EXCELLENT' as const,date: 'Dec 4' },
   ]
 
   return (
@@ -199,7 +199,7 @@ function DashboardContent() {
       <div className="bg-white rounded-xl flex-1 overflow-hidden" style={{ border: '1px solid #E2E8F0' }}>
         <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor: '#E2E8F0' }}>
           <span className="text-sm font-semibold" style={{ color: B.navy }}>Fields — Sorted by Field Health Score</span>
-          <span className="text-xs" style={{ color: B.slateLight }}>Score = GMAX · HIC · Shear · Infill</span>
+          <span className="text-xs" style={{ color: B.slateLight }}>Score = GMAX · Shear · Infill</span>
         </div>
         {fields.map(({ name, type, score, status, date }, i) => (
           <div key={name} className="flex items-center gap-4 px-4 py-2.5 border-b last:border-0"
@@ -247,10 +247,10 @@ function FieldDetailContent() {
 
           <div className="grid grid-cols-2 gap-2">
             {[
-              { label: 'GMAX Avg',    value: '188', status: 'critical' },
-              { label: 'HIC Score',   value: '912', status: 'critical' },
-              { label: 'Shear Factor',value: '24 Nm',status: 'good' },
-              { label: 'Infill Depth',value: '23mm', status: 'critical' },
+              { label: 'Highest GMAX', value: '196', status: 'critical' },
+              { label: 'GMAX Avg',    value: '157', status: 'good' },
+              { label: 'Shear Avg',   value: '33 Nm',status: 'good' },
+              { label: 'Lowest Infill',value: '23mm', status: 'critical' },
             ].map(({ label, value, status }) => (
               <div key={label} className="rounded-lg p-2.5" style={{ backgroundColor: B.bg, border: '1px solid #E2E8F0' }}>
                 <div className="text-xs" style={{ color: B.slateLight }}>{label}</div>
@@ -268,7 +268,7 @@ function FieldDetailContent() {
             <span className="text-xs font-semibold" style={{ color: '#991B1B' }}>Maintenance Alert</span>
           </div>
           <p className="text-xs leading-relaxed" style={{ color: '#B91C1C' }}>
-            GMAX and HIC readings in south end zone near ASTM limits. Priority inspection before Dec 12 playoff.
+            Three GMAX readings on the south half are near the 200 g limit. Priority inspection before Dec 12 playoff.
           </p>
         </div>
 
@@ -276,12 +276,12 @@ function FieldDetailContent() {
         <div className="bg-white rounded-xl p-3" style={{ border: '1px solid #E2E8F0' }}>
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold" style={{ color: B.navy }}>ASTM F1936 — GMAX</span>
-            <span className="text-xs font-bold" style={{ color: '#EF4444' }}>188 / 200</span>
+            <span className="text-xs font-bold" style={{ color: '#EF4444' }}>196 / 200</span>
           </div>
           <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: '#E2E8F0' }}>
-            <div className="h-full rounded-full" style={{ width: '94%', background: `linear-gradient(to right, ${B.green}, #F59E0B, #EF4444)` }} />
+            <div className="h-full rounded-full" style={{ width: '98%', background: `linear-gradient(to right, ${B.green}, #F59E0B, #EF4444)` }} />
           </div>
-          <div className="text-xs mt-1.5" style={{ color: B.slateLight }}>12 G-units from failure threshold</div>
+          <div className="text-xs mt-1.5" style={{ color: B.slateLight }}>Highest reading is 4 g below the limit</div>
         </div>
       </div>
 
@@ -289,9 +289,9 @@ function FieldDetailContent() {
       <div className="col-span-3 space-y-3">
         <div className="bg-white rounded-xl p-4" style={{ border: '1px solid #E2E8F0', height: '280px' }}>
           <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-semibold" style={{ color: B.navy }}>GMAX Heat Map — 12-Point Grid</span>
+            <span className="text-sm font-semibold" style={{ color: B.navy }}>GMAX Heat Map — 10-Point Grid</span>
             <div className="flex gap-1">
-              {['GMAX', 'HIC', 'Shear', 'Infill'].map(m => (
+              {['GMAX', 'Shear', 'Infill'].map(m => (
                 <button key={m} className="px-2.5 py-1 rounded-full text-xs font-semibold"
                   style={m === 'GMAX'
                     ? { backgroundColor: B.navy, color: 'white' }
@@ -314,8 +314,8 @@ function FieldDetailContent() {
             {/* Test points */}
             {[
               [267, 100, 112, B.teal],   [177, 350, 178, '#F59E0B'],  [355, 350, 167, '#F59E0B'],
-              [267, 500, 105, B.teal],   [177, 600, 173, '#F59E0B'],  [267, 600, 95, B.green],
-              [355, 600, 88, B.green],   [267, 700, 188, '#EF4444'],  [177, 850, 192, '#EF4444'],
+              [177, 600, 173, '#F59E0B'],  [267, 600, 95, B.green],
+              [267, 700, 188, '#EF4444'],  [177, 850, 192, '#EF4444'],
               [355, 850, 196, '#EF4444'],[267, 1000, 162, '#F59E0B'], [267, 1100, 108, B.teal],
             ].map(([cx, cy, val, color], i) => (
               <g key={i}>
@@ -331,12 +331,12 @@ function FieldDetailContent() {
         {/* Testing history */}
         <div className="bg-white rounded-xl overflow-hidden" style={{ border: '1px solid #E2E8F0' }}>
           <div className="px-4 py-2.5 border-b" style={{ borderColor: '#E2E8F0' }}>
-            <span className="text-sm font-semibold" style={{ color: B.navy }}>Testing History</span>
+            <span className="text-sm font-semibold" style={{ color: B.navy }}>Testing History — Highest GMAX</span>
           </div>
           {[
-            { date: 'Nov 15, 2024', tech: 'S. Johnson', score: 32, gmax: 188, result: 'CRITICAL' as const },
-            { date: 'Aug 12, 2024', tech: 'M. Davis',   score: 58, gmax: 171, result: 'MONITOR'  as const },
-            { date: 'Apr 8,  2024', tech: 'S. Johnson', score: 79, gmax: 128, result: 'GOOD'     as const },
+            { date: 'Nov 15, 2024', tech: 'S. Johnson', score: 32, gmax: 196, result: 'CRITICAL' as const },
+            { date: 'Aug 12, 2024', tech: 'M. Davis',   score: 58, gmax: 178, result: 'MONITOR'  as const },
+            { date: 'Apr 8,  2024', tech: 'S. Johnson', score: 79, gmax: 154, result: 'GOOD'     as const },
           ].map(({ date, tech, score, gmax, result }) => (
             <div key={date} className="flex items-center gap-3 px-4 py-2.5 border-b last:border-0"
               style={{ borderColor: '#F1F5F9' }}>
@@ -507,7 +507,7 @@ function ComponentSwatches() {
           <div className="text-base font-semibold" style={{ color: B.slate }}>Heading H3</div>
           <div className="text-sm" style={{ color: B.slate }}>Body — Regular paragraph text for descriptions and content that users read at length. Clear and legible.</div>
           <div className="text-xs" style={{ color: B.slateLight }}>Caption — metadata, dates, sub-labels</div>
-          <div className="text-xs font-mono px-2 py-1 rounded" style={{ backgroundColor: B.navy + '10', color: B.navy }}>GMAX · HIC · Shear · Infill</div>
+          <div className="text-xs font-mono px-2 py-1 rounded" style={{ backgroundColor: B.navy + '10', color: B.navy }}>GMAX · Shear · Infill</div>
         </div>
       </div>
     </div>

@@ -41,8 +41,8 @@ function gmaxAvgColor(avg: number | null): string {
 
 function shearAvgColor(avg: number | null): string {
   if (avg === null) return 'text-slate-400'
-  if (avg >= 40) return 'text-green-600'
-  if (avg >= 25) return 'text-amber-600'
+  if (avg >= 25 && avg <= 50) return 'text-green-600'
+  if (avg >= 20 && avg <= 55) return 'text-amber-600'
   return 'text-red-600'
 }
 
@@ -338,7 +338,7 @@ export default function NewTestPage() {
                   <span className={`font-bold text-lg ${shearAvgColor(shearAvg)}`}>
                     {shearAvg !== null ? shearAvg.toFixed(1) : '—'}
                   </span>
-                  <span className="text-xs text-slate-400 ml-1">N·m / 40 target</span>
+                  <span className="text-xs text-slate-400 ml-1">N·m / 25–50 range</span>
                 </div>
                 <div>
                   <span className="text-xs text-slate-500 block">Infill Avg</span>

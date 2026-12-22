@@ -6,7 +6,7 @@ import { FieldDiagram } from '@/components/ui/field-diagram'
 // ─── Pitch-deck field stubs (typed as any — display only) ────────────────────
 
 const PITCH_FOOTBALL = { id: 'pitch-fb', name: 'Senior HS Varsity Football', type: 'football', status: 'monitor' } as any
-const PITCH_SOCCER   = { id: 'pitch-sc', name: 'Plano East Soccer Complex',  type: 'soccer',   status: 'good'    } as any
+const PITCH_SOCCER   = { id: 'pitch-sc', name: 'District Soccer Complex',    type: 'soccer',   status: 'good'    } as any
 const PITCH_BASEBALL = { id: 'pitch-bb', name: 'Varsity Baseball Complex',   type: 'baseball', status: 'good'    } as any
 
 // Custom test data for pitch — tells a story: mostly good, critical cluster in south end zone
@@ -19,24 +19,24 @@ const PITCH_FOOTBALL_DATA = {
   gmaxReadings: [112, 178, 167, 173, 95, 188, 192, 196, 162, 108],
   gmaxAverage: 157,
   gmaxStatus: 'monitor',
-  shearReadings: [22, 34, 31, 32, 21, 37, 39, 41, 30, 24],
-  shearAverage: 31,
+  shearReadings: [28, 34, 31, 32, 27, 37, 39, 41, 30, 29],
+  shearAverage: 33,
   shearStatus: 'good',
   infillDepthReadings: [44, 29, 32, 31, 47, 27, 25, 23, 33, 45],
   infillDepthAverage: 34,
   infillDepthStatus: 'monitor',
   overallStatus: 'monitor',
   testingLocations: [
-    { id: 'p1',  name: 'N Goal Line — Center',  zone: 'Goal Line',     position: { x: 0.5,  y: 0.083 }, gmaxReading: 112, shearReading: 22, infillDepthReading: 44 },
+    { id: 'p1',  name: 'N Goal Line — Center',  zone: 'Goal Line',     position: { x: 0.5,  y: 0.083 }, gmaxReading: 112, shearReading: 28, infillDepthReading: 44 },
     { id: 'p2',  name: 'N 25-Yd — Left Hash',   zone: 'North Quarter', position: { x: 0.33, y: 0.292 }, gmaxReading: 178, shearReading: 34, infillDepthReading: 29 },
     { id: 'p3',  name: 'N 25-Yd — Right Hash',  zone: 'North Quarter', position: { x: 0.67, y: 0.292 }, gmaxReading: 167, shearReading: 31, infillDepthReading: 32 },
     { id: 'p4',  name: '50-Yd — Left Hash',     zone: 'Midfield',      position: { x: 0.33, y: 0.500 }, gmaxReading: 173, shearReading: 32, infillDepthReading: 31 },
-    { id: 'p5',  name: '50-Yd — Center',        zone: 'Midfield',      position: { x: 0.5,  y: 0.500 }, gmaxReading: 95,  shearReading: 21, infillDepthReading: 47 },
+    { id: 'p5',  name: '50-Yd — Center',        zone: 'Midfield',      position: { x: 0.5,  y: 0.500 }, gmaxReading: 95,  shearReading: 27, infillDepthReading: 47 },
     { id: 'p6',  name: 'S 40-Yd — Center',      zone: 'South Third',   position: { x: 0.5,  y: 0.583 }, gmaxReading: 188, shearReading: 37, infillDepthReading: 27 },
     { id: 'p7',  name: 'S 25-Yd — Left Hash',   zone: 'South Quarter', position: { x: 0.33, y: 0.708 }, gmaxReading: 192, shearReading: 39, infillDepthReading: 25 },
     { id: 'p8',  name: 'S 25-Yd — Right Hash',  zone: 'South Quarter', position: { x: 0.67, y: 0.708 }, gmaxReading: 196, shearReading: 41, infillDepthReading: 23 },
     { id: 'p9',  name: 'S 10-Yd — Center',      zone: 'South Goal Area',position:{ x: 0.5,  y: 0.833 }, gmaxReading: 162, shearReading: 30, infillDepthReading: 33 },
-    { id: 'p10', name: 'S Goal Line — Center',  zone: 'Goal Line',     position: { x: 0.5,  y: 0.917 }, gmaxReading: 108, shearReading: 24, infillDepthReading: 45 },
+    { id: 'p10', name: 'S Goal Line — Center',  zone: 'Goal Line',     position: { x: 0.5,  y: 0.917 }, gmaxReading: 108, shearReading: 29, infillDepthReading: 45 },
   ],
 } as any
 
@@ -141,7 +141,7 @@ function AppShell({ children, page = 'Dashboard' }: { children: React.ReactNode;
       <div className="w-44 bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
         <div className="px-4 py-3 border-b border-gray-100">
           <div className="font-bold text-emerald-600 text-sm">Field Health</div>
-          <div className="text-gray-400 text-xs mt-0.5">Plano ISD</div>
+          <div className="text-gray-400 text-xs mt-0.5">Example ISD</div>
         </div>
         <nav className="flex-1 py-2 px-2 space-y-0.5">
           {['Dashboard', 'Fields', 'Testing', 'Maintenance', 'Reports', 'Analytics'].map((label) => (
@@ -156,7 +156,7 @@ function AppShell({ children, page = 'Dashboard' }: { children: React.ReactNode;
             <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-xs">A</div>
             <div>
               <div className="font-medium text-gray-700" style={{ fontSize: '10px' }}>Athletic Dir.</div>
-              <div className="text-gray-400" style={{ fontSize: '9px' }}>plano-isd.edu</div>
+              <div className="text-gray-400" style={{ fontSize: '9px' }}>example-isd.edu</div>
             </div>
           </div>
         </div>
@@ -185,17 +185,17 @@ function StatusPill({ status }: { status: string }) {
 function DashboardMockup() {
   const fields = [
     { name: 'Senior HS Varsity Football', type: 'Football', score: 32, status: 'CRITICAL', last: 'Nov 15, 2024' },
-    { name: 'Williams MS Football', type: 'Football', score: 57, status: 'MONITOR', last: 'Nov 18, 2024' },
+    { name: 'Middle School Football', type: 'Football', score: 57, status: 'MONITOR', last: 'Nov 18, 2024' },
     { name: 'Junior HS Lacrosse Field', type: 'Multi-Use', score: 68, status: 'GOOD', last: 'Nov 28, 2024' },
-    { name: 'Clark HS Varsity Football', type: 'Football', score: 76, status: 'GOOD', last: 'Dec 1, 2024' },
-    { name: 'Plano East Soccer Complex', type: 'Soccer', score: 91, status: 'EXCELLENT', last: 'Dec 4, 2024' },
+    { name: 'North HS Varsity Football', type: 'Football', score: 76, status: 'GOOD', last: 'Dec 1, 2024' },
+    { name: 'District Soccer Complex', type: 'Soccer', score: 91, status: 'EXCELLENT', last: 'Dec 4, 2024' },
   ]
   return (
     <AppShell page="Dashboard">
       <div className="space-y-3">
         <div className="grid grid-cols-4 gap-2">
           {[
-            { label: 'Total Fields', value: '8', sub: 'Plano ISD' },
+            { label: 'Total Fields', value: '8', sub: 'Example ISD' },
             { label: 'Critical', value: '1', sub: 'Needs attention', color: 'text-red-600' },
             { label: 'Monitor', value: '2', sub: 'Watch closely', color: 'text-amber-600' },
             { label: 'Compliant', value: '5', sub: 'ASTM F1936', color: 'text-emerald-600' },
@@ -210,7 +210,7 @@ function DashboardMockup() {
         <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
           <div className="px-3 py-2 border-b border-gray-100 flex items-center justify-between">
             <span className="font-semibold text-gray-700" style={{ fontSize: '10px' }}>Fields — Sorted by Field Health Score</span>
-            <span className="text-gray-400" style={{ fontSize: '9px' }}>Score = GMAX + HIC + Shear + Infill</span>
+            <span className="text-gray-400" style={{ fontSize: '9px' }}>Score = GMAX + Shear + Infill</span>
           </div>
           {fields.map(({ name, type, score, status, last }) => (
             <div key={name} className="flex items-center gap-3 px-3 py-2 border-b border-gray-50">
@@ -232,7 +232,7 @@ function DashboardMockup() {
 }
 
 function FieldDetailMockup() {
-  const readings = [62, 58, 188, 59, 185, 64, 182, 63, 180, 62]
+  const readings: number[] = PITCH_FOOTBALL_DATA.gmaxReadings
   return (
     <AppShell page="Fields">
       <div className="grid grid-cols-5 gap-3 h-full">
@@ -247,10 +247,10 @@ function FieldDetailMockup() {
             </div>
             <div className="grid grid-cols-2 gap-1.5 mt-2">
               {[
-                { label: 'GMAX Avg', value: '188', warn: true },
-                { label: 'HIC Score', value: '912', warn: true },
-                { label: 'Shear Factor', value: '24 Nm', warn: false },
-                { label: 'Infill Depth', value: '1.4"', warn: true },
+                { label: 'Highest GMAX', value: '196', warn: true },
+                { label: 'GMAX Avg', value: '157', warn: false },
+                { label: 'Shear Avg', value: '33 Nm', warn: false },
+                { label: 'Lowest Infill', value: '23 mm', warn: true },
               ].map(({ label, value, warn }) => (
                 <div key={label} className="bg-gray-50 rounded px-2 py-1.5">
                   <div className="text-gray-400" style={{ fontSize: '8px' }}>{label}</div>
@@ -261,17 +261,17 @@ function FieldDetailMockup() {
           </div>
           <div className="bg-red-50 border border-red-200 rounded-lg p-2.5">
             <div className="text-red-700 font-semibold" style={{ fontSize: '9px' }}>Maintenance Alert</div>
-            <div className="text-red-600 mt-1" style={{ fontSize: '9px' }}>GMAX and HIC readings in NE quadrant near limits. Priority inspection recommended before Dec 12 game.</div>
+            <div className="text-red-600 mt-1" style={{ fontSize: '9px' }}>Three GMAX readings on the south half are near the 200 g limit. Priority inspection recommended before Dec 12 game.</div>
           </div>
           <div className="bg-white rounded-lg border border-gray-200 p-2.5">
             <div className="font-semibold text-gray-700 mb-1.5" style={{ fontSize: '9px' }}>ASTM F1936 Compliance</div>
             <div className="flex items-center gap-2 mb-1">
               <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 rounded-full" style={{ width: '94%' }} />
+                <div className="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 rounded-full" style={{ width: '98%' }} />
               </div>
-              <span className="text-red-600 font-bold" style={{ fontSize: '9px' }}>188/200</span>
+              <span className="text-red-600 font-bold" style={{ fontSize: '9px' }}>196/200</span>
             </div>
-            <div className="text-gray-400" style={{ fontSize: '8px' }}>12 G-units from ASTM failure threshold</div>
+            <div className="text-gray-400" style={{ fontSize: '8px' }}>Highest reading is 4 g below the ASTM limit</div>
           </div>
         </div>
         <div className="col-span-3 space-y-2">
@@ -280,7 +280,7 @@ function FieldDetailMockup() {
             <div className="relative bg-emerald-900/10 rounded border border-emerald-200 overflow-hidden" style={{ height: '110px' }}>
               <div className="absolute inset-2 grid grid-cols-5 grid-rows-2 gap-1">
                 {readings.map((r, i) => {
-                  const color = r >= 180 ? 'bg-red-500 text-white' : r >= 160 ? 'bg-amber-400 text-white' : 'bg-emerald-500 text-white'
+                  const color = r >= 180 ? 'bg-red-500 text-white' : r >= 165 ? 'bg-amber-400 text-white' : 'bg-emerald-500 text-white'
                   return (
                     <div key={i} className={`${color} rounded-full flex items-center justify-center font-bold shadow`} style={{ fontSize: '8px' }}>{r}</div>
                   )
@@ -288,7 +288,7 @@ function FieldDetailMockup() {
               </div>
             </div>
             <div className="flex gap-3 mt-1.5">
-              {[{ color: 'bg-red-500', label: '≥180 Critical' }, { color: 'bg-amber-400', label: '160–179 Monitor' }, { color: 'bg-emerald-500', label: '<160 Good' }].map(({ color, label }) => (
+              {[{ color: 'bg-red-500', label: '180+ Near limit' }, { color: 'bg-amber-400', label: '165–179 Monitor' }, { color: 'bg-emerald-500', label: '<165 Good' }].map(({ color, label }) => (
                 <div key={label} className="flex items-center gap-1">
                   <div className={`w-2 h-2 rounded-full ${color}`} />
                   <span className="text-gray-400" style={{ fontSize: '8px' }}>{label}</span>
@@ -298,18 +298,17 @@ function FieldDetailMockup() {
           </div>
           <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
             <div className="px-3 py-2 border-b border-gray-100">
-              <span className="font-semibold text-gray-700" style={{ fontSize: '10px' }}>Testing History</span>
+              <span className="font-semibold text-gray-700" style={{ fontSize: '10px' }}>Testing History — Highest GMAX</span>
             </div>
             {[
-              { date: 'Nov 15, 2024', tech: 'S. Johnson, ASTF Cert.', gmax: 188, hic: 912, result: 'WARN', color: 'text-red-600' },
-              { date: 'Aug 12, 2024', tech: 'M. Davis, ASTF Cert.', gmax: 171, hic: 820, result: 'WARN', color: 'text-amber-600' },
-              { date: 'Apr 8, 2024', tech: 'S. Johnson, ASTF Cert.', gmax: 154, hic: 741, result: 'PASS', color: 'text-emerald-600' },
-            ].map(({ date, tech, gmax, hic, result, color }) => (
+              { date: 'Nov 15, 2024', tech: 'S. Johnson', gmax: 196, result: 'WARN', color: 'text-red-600' },
+              { date: 'Aug 12, 2024', tech: 'M. Davis', gmax: 178, result: 'WARN', color: 'text-amber-600' },
+              { date: 'Apr 8, 2024', tech: 'S. Johnson', gmax: 154, result: 'PASS', color: 'text-emerald-600' },
+            ].map(({ date, tech, gmax, result, color }) => (
               <div key={date} className="flex items-center px-3 py-1.5 border-b border-gray-50 gap-2">
                 <span className="text-gray-500 w-20 flex-shrink-0" style={{ fontSize: '9px' }}>{date}</span>
                 <span className="text-gray-400 flex-1" style={{ fontSize: '9px' }}>{tech}</span>
                 <span className="font-mono text-gray-600" style={{ fontSize: '9px' }}>G{gmax}</span>
-                <span className="font-mono text-gray-600" style={{ fontSize: '9px' }}>HIC {hic}</span>
                 <span className={`font-bold ${color}`} style={{ fontSize: '9px' }}>{result}</span>
               </div>
             ))}
@@ -483,7 +482,7 @@ function TestingProcessSlide() {
           { icon: 'calendar', step: '01', label: 'Schedule', desc: 'We coordinate visits around your game calendar — twice a year per field.' },
           { icon: 'truck', step: '02', label: 'Arrive On-Site', desc: 'We set up the test equipment and check field and weather conditions.' },
           { icon: 'grid', step: '03', label: 'Test the Grid', desc: '10 mapped points on a football field, tested in the same locations every visit.' },
-          { icon: 'clipboard', step: '04', label: 'Report & Upload', desc: 'Full results delivered within 24 hours and synced to your dashboard.' },
+          { icon: 'clipboard', step: '04', label: 'Report & Upload', desc: 'Written report within 24 to 48 hours, with results in your dashboard.' },
         ].map(({ icon, step, label, desc }, i, arr) => (
           <div key={step} className="flex items-start gap-4 flex-1">
             <div className="flex flex-col items-center">
@@ -508,7 +507,7 @@ function TestingProcessSlide() {
       {/* Measurements */}
       <div className="border-t border-slate-800 pt-6">
         <div className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-4">What We Measure at Every Test Point</div>
-        <div className="grid grid-cols-4 gap-4 mb-4">
+        <div className="grid grid-cols-3 gap-4 mb-4">
           {[
             {
               label: 'GMAX',
@@ -519,18 +518,10 @@ function TestingProcessSlide() {
               badge: 'text-red-400',
             },
             {
-              label: 'HIC',
-              full: 'Head Injury Criterion',
-              limit: 'Limit: 1,000',
-              desc: 'A calculated score that integrates the deceleration curve over time. Directly correlated to traumatic brain injury risk — stricter than GMAX alone.',
-              color: 'border-amber-500/30 bg-amber-500/5',
-              badge: 'text-amber-400',
-            },
-            {
               label: 'Shear Factor',
               full: 'Rotational Resistance',
-              limit: 'Target: < 25 Nm',
-              desc: 'Measures how much rotational force the surface applies to a cleat. High shear increases ACL and knee injury risk — especially relevant for soccer and football.',
+              limit: 'Range: 25–50 Nm',
+              desc: 'Measures how strongly the surface grips a turning cleat. Too high and the foot can lock in place, raising knee injury risk. Too low and athletes slip.',
               color: 'border-violet-500/30 bg-violet-500/5',
               badge: 'text-violet-400',
             },
@@ -556,7 +547,7 @@ function TestingProcessSlide() {
         <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-5 py-3 flex items-center gap-4">
           <div className="text-emerald-400 flex-shrink-0"><Icon name="chart" className="w-5 h-5" /></div>
           <p className="text-slate-300 text-sm">
-            All four measurements feed into our proprietary <span className="text-emerald-400 font-bold">Field Health Score</span> — a single composite indicator that determines each field&apos;s status:&nbsp;
+            All three measurements feed into our proprietary <span className="text-emerald-400 font-bold">Field Health Score</span> — a single composite indicator that determines each field&apos;s status:&nbsp;
             <span className="text-sky-400 font-semibold">EXCELLENT</span>, <span className="text-emerald-400 font-semibold">GOOD</span>, <span className="text-amber-400 font-semibold">MONITOR</span>, or <span className="text-red-400 font-semibold">CRITICAL</span>.
             No single metric tells the whole story — the score combines them all.
           </p>
@@ -574,7 +565,7 @@ function PlatformSlide() {
         <h2 className="text-4xl font-black text-white mb-2">Test results don&apos;t live in a PDF.</h2>
         <p className="text-slate-400 text-base max-w-2xl">
           After every visit, results are uploaded to your district dashboard — giving you a permanent, searchable record of every test, every technician, and every field across your entire campus.
-          Fields are ranked by their <span className="text-emerald-400 font-semibold">Field Health Score</span>, a composite of GMAX, HIC, Shear Factor, and Infill Depth, so you always know which field needs attention first.
+          Fields are ranked by their <span className="text-emerald-400 font-semibold">Field Health Score</span>, a composite of GMAX, Shear Factor, and Infill Depth, so you always know which field needs attention first.
         </p>
       </div>
       <div className="flex-1 min-h-0" style={{ height: '320px' }}>
@@ -618,7 +609,7 @@ function Platform2Slide() {
           Every test point.<br />Mapped to the exact spot.
         </h2>
         <p className="text-slate-400 text-lg mb-8 max-w-lg leading-relaxed">
-          The south end zone on this field has three readings above 185 — all trending toward the ASTM limit of 200.
+          The south half of this field has three readings above 185 — all trending toward the ASTM limit of 200.
           The platform surfaced it in November, six weeks before the December playoffs.
         </p>
         <div className="space-y-4">
@@ -626,17 +617,17 @@ function Platform2Slide() {
             {
               icon: 'grid',
               label: 'Hot zones visible at a glance',
-              sub: 'Red markers cluster where infill has compacted and GMAX is rising. No spreadsheet required.',
+              sub: 'Amber markers cluster where infill has compacted and GMAX is rising. No spreadsheet required.',
             },
             {
               icon: 'wrench',
               label: 'Target maintenance exactly',
-              sub: 'Crews work the south end zone — not the whole field. Data-driven, not guesswork.',
+              sub: 'Crews work the south half — not the whole field. Data-driven, not guesswork.',
             },
             {
               icon: 'document',
               label: 'Every reading on the record',
-              sub: 'Technician name, date, GPS coordinates, equipment calibration certificate — all attached.',
+              sub: 'Technician name, date, test location map, equipment calibration certificate — all attached.',
             },
           ].map(({ icon, label, sub }) => (
             <div key={label} className="flex items-start gap-4">
@@ -730,7 +721,7 @@ function SafetyInvestmentSlide() {
               },
               {
                 label: 'Proactive vs. reactive',
-                sub: 'Finding a GMAX of 188 in November is a chance to act before the December playoffs. Finding out after an athlete is hurt is a different conversation entirely.',
+                sub: 'Finding a GMAX of 196 in November is a chance to act before the December playoffs. Finding out after an athlete is hurt is a different conversation entirely.',
               },
               {
                 label: 'Districts have a duty to know',
@@ -806,12 +797,12 @@ function InsuranceSlide() {
           {
             icon: 'document',
             title: 'Chain of Custody',
-            desc: 'Every test record includes technician name, calibrated equipment ID, date, weather conditions, and GPS coordinates. Nothing is left to memory or a spreadsheet.',
+            desc: 'Every test record includes technician name, calibrated equipment ID, date, weather conditions, and mapped test locations. Nothing is left to memory or a spreadsheet.',
           },
           {
             icon: 'chart',
             title: 'Trend Documentation',
-            desc: 'Year-over-year GMAX and HIC trajectories show underwriters that the district is actively monitoring — not discovering problems after the fact.',
+            desc: 'Year-over-year GMAX trends show underwriters that the district is actively monitoring — not discovering problems after the fact.',
           },
           {
             icon: 'shield',
@@ -832,13 +823,12 @@ function InsuranceSlide() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-2">
             {[
               'GMAX readings — all 10 football test points',
-              'HIC scores at every location',
               'Shear factor measurements',
               'Infill depth by zone',
-              'Technician credentials on file',
+              'Technician name and test date',
               'Equipment calibration certificate',
               'Weather and surface temperature',
-              'Signed compliance declaration',
+              'Results compared with the ASTM F1936 limit',
             ].map((item) => (
               <div key={item} className="flex items-start gap-2 text-slate-400 text-xs">
                 <div className="text-emerald-400 flex-shrink-0 mt-0.5"><Icon name="check" className="w-3 h-3" /></div>

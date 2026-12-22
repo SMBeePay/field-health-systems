@@ -303,18 +303,18 @@ export default function TestingDataPage() {
                   <h4 className="text-sm font-semibold text-red-700 mb-2">GMAX Testing</h4>
                   <ul className="text-sm text-gray-600 space-y-1">
                     <li>• Measures surface hardness</li>
-                    <li>• Safe limit: &lt;165 (football: &lt;200)</li>
-                    <li>• Critical: &gt;200</li>
-                    <li>• Take 8+ readings across field</li>
+                    <li>• STC guideline: under 165</li>
+                    <li>• ASTM limit: under 200 at every point</li>
+                    <li>• Football: 10 mapped test points</li>
                   </ul>
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold" style={{ color: '#1F8A8A' }}>Shear Factor</h4>
                   <ul className="text-sm text-gray-600 space-y-1 mt-2">
                     <li>• Measures traction / grip</li>
-                    <li>• Target: ≥40 N·m</li>
-                    <li>• Monitor: 25–40 N·m</li>
-                    <li>• Critical: &lt;25 N·m</li>
+                    <li>• In range: 25–50 N·m</li>
+                    <li>• Below 25 N·m: athletes may slip</li>
+                    <li>• Above 50 N·m: foot can lock in place</li>
                   </ul>
                 </div>
                 <div>

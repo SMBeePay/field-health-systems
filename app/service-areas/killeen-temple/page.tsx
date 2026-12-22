@@ -110,11 +110,11 @@ export default function KilleenTemplePage() {
       {/* Districts */}
       <section className="py-12 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold mb-4" style={{ color: '#12324A' }}>Killeen-Temple Area Districts Served</h2>
+          <h2 className="text-3xl font-bold mb-4" style={{ color: '#12324A' }}>Killeen-Temple Districts in Our Service Area</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {DISTRICTS.map((district) => (
               <div key={district} className="flex items-center gap-2 p-3 bg-white rounded-lg border border-gray-100">
-                <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0" />
+                <MapPin className="w-4 h-4 text-green-600 flex-shrink-0" />
                 <span className="text-sm font-medium text-gray-800">{district}</span>
               </div>
             ))}

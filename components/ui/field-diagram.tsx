@@ -5,7 +5,7 @@ import { Field, TestingData } from '@/lib/schemas'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-type Metric = 'gmax' | 'hic' | 'shear' | 'infill'
+type Metric = 'gmax' | 'shear' | 'infill'
 
 interface TestPoint {
   id: string
@@ -15,7 +15,6 @@ interface TestPoint {
   // y = 0–1 along field LENGTH (one end → other end)
   position: { x: number; y: number }
   gmax: number
-  hic?: number
   shear: number
   infill: number // inches
 }
@@ -43,18 +42,11 @@ function markerColor(point: TestPoint, metric: Metric): string {
     if (v < 200) return '#f59e0b'  // amber — monitor
     return '#ef4444'               // red   — critical
   }
-  if (metric === 'hic') {
-    const v = point.hic ?? 0
-    if (v < 500) return '#0ea5e9'
-    if (v < 750) return '#10b981'
-    if (v < 1000) return '#f59e0b'
-    return '#ef4444'
-  }
   if (metric === 'shear') {
     const v = point.shear
-    if (v < 20) return '#0ea5e9'
-    if (v <= 30) return '#10b981'
-    if (v <= 40) return '#f59e0b'
+    // Reference range 25–50 Nm (FIFA / Synthetic Turf Council)
+    if (v < 25) return '#f59e0b'
+    if (v <= 50) return '#10b981'
     return '#ef4444'
   }
   // infill (mm — typical spec: 38–50mm)
@@ -68,7 +60,6 @@ function markerColor(point: TestPoint, metric: Metric): string {
 function markerLabel(point: TestPoint, metric: Metric): string {
   switch (metric) {
     case 'gmax':  return String(point.gmax)
-    case 'hic':   return point.hic ? String(point.hic) : '?'
     case 'shear': return `${point.shear}`
     case 'infill': return `${point.infill}mm`
   }
@@ -90,22 +81,20 @@ function avgGmax(pts: TestPoint[]) {
 // position.x = 0–1 across WIDTH (left→right, portrait orientation on screen)
 // position.y = 0–1 along LENGTH (top→bottom)
 
-const FOOTBALL_TEMPLATE: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[] = [
+const FOOTBALL_TEMPLATE: Omit<TestPoint, 'gmax' | 'shear' | 'infill'>[] = [
   { id: 'f1',  name: 'N Goal Line — Center',    zone: 'Goal Line',      position: { x: 0.5,  y: 0.083 } },
   { id: 'f2',  name: 'N 25-Yd — Left Hash',     zone: 'North Quarter',  position: { x: 0.33, y: 0.292 } },
   { id: 'f3',  name: 'N 25-Yd — Right Hash',    zone: 'North Quarter',  position: { x: 0.67, y: 0.292 } },
-  { id: 'f4',  name: 'N 40-Yd — Center',        zone: 'North Third',    position: { x: 0.5,  y: 0.417 } },
-  { id: 'f5',  name: '50-Yd — Left Hash',       zone: 'Midfield',       position: { x: 0.33, y: 0.500 } },
-  { id: 'f6',  name: '50-Yd — Center',          zone: 'Midfield',       position: { x: 0.5,  y: 0.500 } },
-  { id: 'f7',  name: '50-Yd — Right Hash',      zone: 'Midfield',       position: { x: 0.67, y: 0.500 } },
-  { id: 'f8',  name: 'S 40-Yd — Center',        zone: 'South Third',    position: { x: 0.5,  y: 0.583 } },
-  { id: 'f9',  name: 'S 25-Yd — Left Hash',     zone: 'South Quarter',  position: { x: 0.33, y: 0.708 } },
-  { id: 'f10', name: 'S 25-Yd — Right Hash',    zone: 'South Quarter',  position: { x: 0.67, y: 0.708 } },
-  { id: 'f11', name: 'S 10-Yd — Center',        zone: 'South Goal Area',position: { x: 0.5,  y: 0.833 } },
-  { id: 'f12', name: 'S Goal Line — Center',    zone: 'Goal Line',      position: { x: 0.5,  y: 0.917 } },
+  { id: 'f4',  name: '50-Yd — Left Hash',       zone: 'Midfield',       position: { x: 0.33, y: 0.500 } },
+  { id: 'f5',  name: '50-Yd — Center',          zone: 'Midfield',       position: { x: 0.5,  y: 0.500 } },
+  { id: 'f6',  name: 'S 40-Yd — Center',        zone: 'South Third',    position: { x: 0.5,  y: 0.583 } },
+  { id: 'f7',  name: 'S 25-Yd — Left Hash',     zone: 'South Quarter',  position: { x: 0.33, y: 0.708 } },
+  { id: 'f8',  name: 'S 25-Yd — Right Hash',    zone: 'South Quarter',  position: { x: 0.67, y: 0.708 } },
+  { id: 'f9',  name: 'S 10-Yd — Center',        zone: 'South Goal Area',position: { x: 0.5,  y: 0.833 } },
+  { id: 'f10', name: 'S Goal Line — Center',    zone: 'Goal Line',      position: { x: 0.5,  y: 0.917 } },
 ]
 
-const SOCCER_TEMPLATE: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[] = [
+const SOCCER_TEMPLATE: Omit<TestPoint, 'gmax' | 'shear' | 'infill'>[] = [
   { id: 's1',  name: 'N Penalty Area — Left',   zone: 'N Penalty Area', position: { x: 0.22, y: 0.10 } },
   { id: 's2',  name: 'N Penalty Area — Center', zone: 'N Penalty Area', position: { x: 0.50, y: 0.10 } },
   { id: 's3',  name: 'N Penalty Area — Right',  zone: 'N Penalty Area', position: { x: 0.78, y: 0.10 } },
@@ -121,7 +110,7 @@ const SOCCER_TEMPLATE: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[] = 
   { id: 's13', name: 'S Penalty Area — Right',  zone: 'S Penalty Area', position: { x: 0.78, y: 0.90 } },
 ]
 
-const BASEBALL_TEMPLATE: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[] = [
+const BASEBALL_TEMPLATE: Omit<TestPoint, 'gmax' | 'shear' | 'infill'>[] = [
   { id: 'b1',  name: 'Home Plate Area',         zone: 'Infield',        position: { x: 0.50, y: 0.88 } },
   { id: 'b2',  name: "Pitcher's Mound",         zone: 'Infield',        position: { x: 0.50, y: 0.65 } },
   { id: 'b3',  name: '1st Base Area',           zone: 'Infield',        position: { x: 0.73, y: 0.75 } },
@@ -136,7 +125,7 @@ const BASEBALL_TEMPLATE: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[] 
   { id: 'b12', name: 'Right Field',             zone: 'Outfield',       position: { x: 0.78, y: 0.32 } },
 ]
 
-const LACROSSE_TEMPLATE: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[] = [
+const LACROSSE_TEMPLATE: Omit<TestPoint, 'gmax' | 'shear' | 'infill'>[] = [
   { id: 'l1',  name: 'N Crease — Left',         zone: 'N Crease',       position: { x: 0.38, y: 0.10 } },
   { id: 'l2',  name: 'N Crease — Center',       zone: 'N Crease',       position: { x: 0.50, y: 0.10 } },
   { id: 'l3',  name: 'N Crease — Right',        zone: 'N Crease',       position: { x: 0.62, y: 0.10 } },
@@ -153,23 +142,23 @@ const LACROSSE_TEMPLATE: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[] 
 
 // Demo readings — varied to show the heat-map effect
 const DEMO_READINGS = [
-  { gmax: 62,  hic: 310, shear: 18, infill: 48 },
-  { gmax: 143, hic: 715, shear: 34, infill: 33 },
-  { gmax: 88,  hic: 440, shear: 22, infill: 44 },
-  { gmax: 108, hic: 540, shear: 25, infill: 50 },
-  { gmax: 173, hic: 865, shear: 38, infill: 29 },
-  { gmax: 95,  hic: 475, shear: 21, infill: 46 },
-  { gmax: 71,  hic: 355, shear: 19, infill: 49 },
-  { gmax: 165, hic: 825, shear: 36, infill: 31 },
-  { gmax: 118, hic: 590, shear: 28, infill: 38 },
-  { gmax: 78,  hic: 390, shear: 20, infill: 45 },
-  { gmax: 189, hic: 945, shear: 41, infill: 27 },
-  { gmax: 115, hic: 575, shear: 27, infill: 40 },
-  { gmax: 97,  hic: 485, shear: 23, infill: 43 },
+  { gmax: 62,  shear: 30, infill: 48 },
+  { gmax: 143, shear: 34, infill: 33 },
+  { gmax: 88,  shear: 29, infill: 44 },
+  { gmax: 108, shear: 25, infill: 50 },
+  { gmax: 173, shear: 38, infill: 29 },
+  { gmax: 95,  shear: 28, infill: 46 },
+  { gmax: 71,  shear: 27, infill: 49 },
+  { gmax: 165, shear: 36, infill: 31 },
+  { gmax: 118, shear: 28, infill: 38 },
+  { gmax: 78,  shear: 31, infill: 45 },
+  { gmax: 189, shear: 41, infill: 27 },
+  { gmax: 115, shear: 27, infill: 40 },
+  { gmax: 97,  shear: 32, infill: 43 },
 ]
 
 function buildPoints(
-  template: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[],
+  template: Omit<TestPoint, 'gmax' | 'shear' | 'infill'>[],
   testingData?: TestingData,
 ): TestPoint[] {
   if (testingData?.testingLocations?.length) {
@@ -179,7 +168,6 @@ function buildPoints(
       zone: loc.zone ?? '',
       position: loc.position,
       gmax:   loc.gmaxReading           ?? testingData.gmaxReadings?.[i]          ?? 0,
-      hic:    undefined,
       shear:  loc.shearReading          ?? testingData.shearReadings?.[i]          ?? 0,
       infill: loc.infillDepthReading    ?? testingData.infillDepthReadings?.[i]    ?? 0,
     }))
@@ -569,7 +557,6 @@ function Tooltip({ hover, W, H }: { hover: HoverState; W: number; H: number }) {
       {/* Readings */}
       {[
         { label: 'GMAX',   val: String(point.gmax),        color: markerColor(point, 'gmax') },
-        { label: 'HIC',    val: point.hic ? String(point.hic) : '—', color: markerColor(point, 'hic') },
         { label: 'Shear',  val: `${point.shear} Nm`,       color: markerColor(point, 'shear') },
         { label: 'Infill', val: `${point.infill}mm`,        color: markerColor(point, 'infill') },
       ].map(({ label, val, color }, i) => {
@@ -603,19 +590,11 @@ function Legend({ metric }: { metric: Metric }) {
         { color: '#f59e0b', label: 'Monitor  165–199' },
         { color: '#ef4444', label: 'Critical  200+' },
       ]
-    : metric === 'hic'
-    ? [
-        { color: '#0ea5e9', label: 'Excellent  < 500' },
-        { color: '#10b981', label: 'Good  500–749' },
-        { color: '#f59e0b', label: 'Monitor  750–999' },
-        { color: '#ef4444', label: 'Critical  1000+' },
-      ]
     : metric === 'shear'
     ? [
-        { color: '#0ea5e9', label: 'Excellent  < 20 Nm' },
-        { color: '#10b981', label: 'Good  20–30 Nm' },
-        { color: '#f59e0b', label: 'Monitor  31–40 Nm' },
-        { color: '#ef4444', label: 'Critical  > 40 Nm' },
+        { color: '#f59e0b', label: 'Low  < 25 Nm' },
+        { color: '#10b981', label: 'In range  25–50 Nm' },
+        { color: '#ef4444', label: 'High  > 50 Nm' },
       ]
     : [
         { color: '#0ea5e9', label: 'Excellent  ≥ 44mm' },
@@ -640,7 +619,6 @@ function Legend({ metric }: { metric: Metric }) {
 
 const METRICS: { id: Metric; label: string }[] = [
   { id: 'gmax',  label: 'GMAX' },
-  { id: 'hic',   label: 'HIC' },
   { id: 'shear', label: 'Shear Factor' },
   { id: 'infill',label: 'Infill Depth' },
 ]
@@ -652,7 +630,7 @@ export function FieldDiagram({ field, testingData, className = '', maxDiagramHei
 
   // Pick template + aspect ratio based on field type
   type SportConfig = {
-    template: Omit<TestPoint, 'gmax' | 'hic' | 'shear' | 'infill'>[]
+    template: Omit<TestPoint, 'gmax' | 'shear' | 'infill'>[]
     W: number
     H: number
     sport: string

@@ -80,7 +80,7 @@ export default function TexasPage() {
             </p>
             <p>
               Synthetic turf does not last forever. Most installations carry a 10-year design life, but field hardness
-              as measured by GMAX and HIC scores begins to drift well before that. Infill compacts, fibers wear, and
+              as measured by GMAX begins to drift well before that. Infill compacts, fibers wear, and
               fields that looked fine at year three can present elevated injury risk by year six without anyone noticing
               unless they are tested. Independent, third-party testing is the only way to know.
             </p>

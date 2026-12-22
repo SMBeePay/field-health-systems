@@ -32,8 +32,9 @@ export const SPORT_STANDARDS: Record<string, FieldPerformanceStandards> = {
       optimal: { min: 15, max: 20 }
     },
     shear: {
-      range: { min: 15, max: 80 },
-      optimal: { min: 25, max: 45 }
+      // FIFA / Synthetic Turf Council reference range for rotational resistance
+      range: { min: 25, max: 50 },
+      optimal: { min: 25, max: 50 }
     }
   },
   soccer: {
@@ -47,8 +48,9 @@ export const SPORT_STANDARDS: Record<string, FieldPerformanceStandards> = {
       optimal: { min: 12, max: 18 }
     },
     shear: {
-      range: { min: 15, max: 80 },
-      optimal: { min: 20, max: 40 }
+      // FIFA / Synthetic Turf Council reference range for rotational resistance
+      range: { min: 25, max: 50 },
+      optimal: { min: 25, max: 50 }
     }
   },
   lacrosse: {
@@ -62,8 +64,9 @@ export const SPORT_STANDARDS: Record<string, FieldPerformanceStandards> = {
       optimal: { min: 14, max: 19 }
     },
     shear: {
-      range: { min: 15, max: 80 },
-      optimal: { min: 22, max: 42 }
+      // FIFA / Synthetic Turf Council reference range for rotational resistance
+      range: { min: 25, max: 50 },
+      optimal: { min: 25, max: 50 }
     }
   },
   field_hockey: {
@@ -77,8 +80,9 @@ export const SPORT_STANDARDS: Record<string, FieldPerformanceStandards> = {
       optimal: { min: 12, max: 16 }
     },
     shear: {
-      range: { min: 15, max: 80 },
-      optimal: { min: 18, max: 35 }
+      // FIFA / Synthetic Turf Council reference range for rotational resistance
+      range: { min: 25, max: 50 },
+      optimal: { min: 25, max: 50 }
     }
   },
   multi_purpose: {
@@ -92,8 +96,9 @@ export const SPORT_STANDARDS: Record<string, FieldPerformanceStandards> = {
       optimal: { min: 14, max: 19 }
     },
     shear: {
-      range: { min: 15, max: 80 },
-      optimal: { min: 20, max: 40 }
+      // FIFA / Synthetic Turf Council reference range for rotational resistance
+      range: { min: 25, max: 50 },
+      optimal: { min: 25, max: 50 }
     }
   },
   baseball: {
@@ -107,8 +112,9 @@ export const SPORT_STANDARDS: Record<string, FieldPerformanceStandards> = {
       optimal: { min: 13, max: 18 }
     },
     shear: {
-      range: { min: 15, max: 80 },
-      optimal: { min: 20, max: 38 }
+      // FIFA / Synthetic Turf Council reference range for rotational resistance
+      range: { min: 25, max: 50 },
+      optimal: { min: 25, max: 50 }
     }
   }
 }
@@ -232,7 +238,7 @@ export function getPerformanceStatus(
       if (adjustedValue >= metricStandards.range.min && adjustedValue <= metricStandards.range.max) {
         return 'good'
       }
-      if (adjustedValue >= metricStandards.range.min * 0.9 && adjustedValue <= metricStandards.range.max * 1.1) {
+      if (adjustedValue >= metricStandards.range.min * 0.8 && adjustedValue <= metricStandards.range.max * 1.1) {
         return 'monitor'
       }
       return 'critical'

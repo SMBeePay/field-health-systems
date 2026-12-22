@@ -66,9 +66,9 @@ export default function WireframesPage() {
         <div className="bg-white border border-gray-200 rounded-xl px-5 py-3 mb-5 flex items-center gap-3 text-sm">
           <div className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
           <span className="text-gray-500">
-            {activeTab === 'football' && 'American football — 12-point ASTM standard grid across hash marks and yard lines'}
-            {activeTab === 'soccer'   && 'Soccer / Association football — 13-point grid covering penalty areas, wings, and center circle'}
-            {activeTab === 'baseball' && 'Baseball — 12-point grid covering all infield positions, pitcher\'s mound, and outfield zones'}
+            {activeTab === 'football' && 'American football — mapped test points across hash marks and yard lines'}
+            {activeTab === 'soccer'   && 'Soccer / Association football — mapped test points covering penalty areas, wings, and center circle'}
+            {activeTab === 'baseball' && 'Baseball — mapped test points covering all infield positions, pitcher\'s mound, and outfield zones'}
           </span>
           <span className="ml-auto text-emerald-600 font-semibold">
             {activeTesting ? 'Live test data' : 'Demo data'}
@@ -105,7 +105,7 @@ export default function WireframesPage() {
               </div>
               <div className="flex items-start gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0" />
-                <span>Hover any marker to see all four readings for that location</span>
+                <span>Hover any marker to see all three readings for that location</span>
               </div>
             </div>
           </div>
@@ -119,11 +119,7 @@ export default function WireframesPage() {
               </div>
               <div className="flex items-start gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" />
-                <span><strong>HIC</strong> — head injury criterion, limit 1,000. Derived from deceleration curve over time</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" />
-                <span><strong>Shear Factor</strong> — rotational resistance in Nm. High values increase ACL risk</span>
+                <span><strong>Shear Factor</strong> — rotational resistance in Nm. Reference range 25–50 Nm</span>
               </div>
               <div className="flex items-start gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 flex-shrink-0" />

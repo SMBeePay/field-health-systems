@@ -715,7 +715,7 @@ export default function MarketingHomePage() {
                           <div className="w-2 h-2 bg-yellow-400 rounded-full mx-auto"></div>
                           <div className="w-2 h-2 bg-green-400 rounded-full mx-auto"></div>
                         </div>
-                        <div className="text-xs text-green-100 text-center mt-1">8 Test Locations</div>
+                        <div className="text-xs text-green-100 text-center mt-1">10 Test Locations</div>
                       </div>
 
                       {/* Metrics */}
@@ -741,7 +741,7 @@ export default function MarketingHomePage() {
               <div className="space-y-3 text-sm">
                 <div className="flex items-center space-x-2">
                   <CheckCircle className="w-4 h-4 text-blue-600" />
-                  <span className="text-gray-700">Satellite imagery with GPS-precise testing locations</span>
+                  <span className="text-gray-700">Satellite imagery with mapped testing locations</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <CheckCircle className="w-4 h-4 text-blue-600" />
