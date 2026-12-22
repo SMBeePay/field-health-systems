@@ -879,28 +879,28 @@ function PricingSlide() {
           {
             name: 'One-Time Test',
             price: '$3,500',
-            per: 'per field',
+            per: 'one field',
             sub: 'Single visit',
             desc: 'A snapshot of one day',
-            features: ['1 on-site assessment', 'GMAX, infill depth, visual condition', 'Independent written report'],
+            features: ['1 on-site assessment', 'GMAX, shear factor, infill depth, visual condition', 'Independent written report'],
             highlight: false,
           },
           {
-            name: 'Multi-Year Agreement',
+            name: 'Multi-Field Agreement',
             price: '$2,500',
             per: 'per field / year',
-            sub: '3-year term',
-            desc: '2 visits/year, every year',
-            features: ['Everything in Annual', 'Year-over-year wear record for each field', 'Data to support replacement budgets'],
+            sub: 'Two or more fields',
+            desc: '2 visits/year',
+            features: ['2 on-site assessments per field', 'GMAX, shear factor, infill depth, visual condition', 'Independent written reports', 'Field Health dashboard access', 'Year-over-year wear record'],
             highlight: true,
           },
           {
-            name: 'Annual Agreement',
-            price: '$2,500',
-            per: 'per field / year',
-            sub: '1-year term',
-            desc: '2 visits/year',
-            features: ['2 on-site assessments', 'GMAX, infill depth, visual condition', 'Independent written reports', 'Field Health dashboard access', 'Shear testing available on request'],
+            name: 'Larger or Longer',
+            price: 'Custom',
+            per: 'quoted per agreement',
+            sub: 'Multi-year terms, more fields',
+            desc: '2 visits/year, every year',
+            features: ['Everything in Multi-Field', 'Discounts for more fields', 'Discounts for longer terms', 'Data to support replacement budgets'],
             highlight: false,
           },
         ].map(({ name, price, per, sub, desc, features, highlight }) => (
@@ -927,7 +927,7 @@ function PricingSlide() {
       <div className="mt-6 flex items-center justify-center gap-8 text-slate-400 text-sm">
         <span>Platform access <span className="text-white font-medium">included in agreements</span> — historical records, compliance docs, trend tracking</span>
         <span>·</span>
-        <span>Agreements cost less per year than a single one-time test.</span>
+        <span>Discounts for more fields and longer agreements.</span>
       </div>
     </div>
   )

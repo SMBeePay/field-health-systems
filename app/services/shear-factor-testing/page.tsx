@@ -21,7 +21,7 @@ export default function ShearFactorTestingPage() {
         <div className="relative z-10 max-w-5xl mx-auto px-6">
           <div className="max-w-3xl">
             <span className="bg-green-500/20 text-green-300 border border-green-400/30 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm inline-block mb-6">
-              Available on Request
+              Included in Every Assessment
             </span>
             <h1 className="text-5xl font-bold text-white mb-6 leading-tight">
               Shear Factor Testing<br />
@@ -169,7 +169,7 @@ export default function ShearFactorTestingPage() {
             <h2 className="text-3xl font-bold text-gray-900">How Field Health Systems Tests Shear Factor</h2>
           </div>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-            Shear factor testing is an add-on to a standard assessment, available on request and quoted separately. As with GMAX testing, we test at multiple points across the full playing surface rather than a single center-field measurement.
+            Shear factor testing is part of every assessment we do. As with GMAX testing, we test at multiple points across the full playing surface rather than a single center-field measurement.
           </p>
           <div className="space-y-4 mb-8">
             {[

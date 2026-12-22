@@ -215,7 +215,7 @@ export default function ScheduleAssessmentPage() {
                 {[
                   {
                     icon: <CheckCircle className="w-5 h-5 text-green-500" />,
-                    text: "GMAX and infill depth testing"
+                    text: "GMAX, shear factor, and infill depth testing"
                   },
                   {
                     icon: <CheckCircle className="w-5 h-5 text-green-500" />,

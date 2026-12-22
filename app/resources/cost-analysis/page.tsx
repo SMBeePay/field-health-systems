@@ -103,7 +103,7 @@ export default function CostAnalysisResourcesPage() {
           </div>
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
             <div className="text-2xl font-bold text-blue-600 mb-2">$2,500</div>
-            <div className="text-sm text-blue-800">Per field, per year for two independent assessments</div>
+            <div className="text-sm text-blue-800">Per field, per year for two assessments (multi-field agreement)</div>
           </div>
           <div className="bg-orange-50 border border-orange-200 rounded-lg p-6 text-center">
             <div className="text-2xl font-bold text-orange-600 mb-2">5:1</div>

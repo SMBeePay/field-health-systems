@@ -78,7 +78,7 @@ export default function GMAXTestingGuidePage() {
                 "name": "How much does GMAX testing cost?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Field Health Systems charges $2,500 per field per year for a monitoring agreement with two on-site assessments, or $3,500 per field for a one-time test. An agreement costs less and builds a year-over-year record of the field. Either is small compared to the $2M+ potential liability from an untested field or the $500K-$800K cost of emergency field replacement."
+                  "text": "Field Health Systems charges $3,500 to test one field one time. Multi-field agreements are $2,500 per field per year with two on-site assessments, and discounts are available based on the number of fields and the length of the agreement. Either is small compared to the $2M+ potential liability from an untested field or the $500K-$800K cost of emergency field replacement."
                 }
               },
               {
@@ -527,7 +527,7 @@ export default function GMAXTestingGuidePage() {
             </div>
             <div className="grid md:grid-cols-3 gap-6">
               <div>
-                <p className="text-sm text-red-700 mb-1">Monitoring Agreement, Per Field Per Year</p>
+                <p className="text-sm text-red-700 mb-1">Multi-Field Agreement, Per Field Per Year</p>
                 <p className="text-3xl font-bold text-red-900">$2,500</p>
               </div>
               <div>
@@ -869,7 +869,7 @@ export default function GMAXTestingGuidePage() {
           <h3 className="text-2xl font-bold text-gray-900 mb-4">The Bottom Line</h3>
 
           <p className="text-xl text-gray-700 leading-relaxed mb-6">
-            For $2,500 per field per year, you can check your fields against published safety limits twice a year and keep a dated, independent record of their condition.
+            With a multi-field agreement at $2,500 per field per year, you can check your fields against published safety limits twice a year and keep a dated, independent record of their condition.
           </p>
 
           <p className="text-xl text-gray-700 leading-relaxed mb-8">
@@ -902,7 +902,7 @@ export default function GMAXTestingGuidePage() {
               </Link>
             </div>
             <p className="text-sm text-gray-600 mt-4">
-              ✓ Independent Third Party | ✓ Testing to ASTM F1936 | ✓ Written Report
+              ✓ Independent Third Party | ✓ Testing to ASTM F1936 | ✓ Professional Liability Coverage
             </p>
           </div>
         </section>
@@ -915,7 +915,7 @@ export default function GMAXTestingGuidePage() {
             <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-3">How much does GMAX testing cost?</h3>
               <p className="text-gray-700">
-                Field Health Systems charges $2,500 per field per year for a monitoring agreement with two on-site assessments, or $3,500 per field for a one-time test. An agreement costs less and builds a year-over-year record of the field. Either is small compared to the $2M+ potential liability from an untested field or the $500K-$800K cost of emergency field replacement.
+                Field Health Systems charges $3,500 to test one field one time. Multi-field agreements are $2,500 per field per year with two on-site assessments, and discounts are available based on the number of fields and the length of the agreement. Either is small compared to the $2M+ potential liability from an untested field or the $500K-$800K cost of emergency field replacement.
               </p>
             </div>
 
@@ -996,7 +996,7 @@ export default function GMAXTestingGuidePage() {
             </Link>
           </div>
           <p className="text-green-100 mt-6">
-            ✓ Independent Third Party | ✓ Testing to ASTM F1936 | ✓ Written Report
+            ✓ Independent Third Party | ✓ Testing to ASTM F1936 | ✓ Professional Liability Coverage
           </p>
         </div>
       </section>

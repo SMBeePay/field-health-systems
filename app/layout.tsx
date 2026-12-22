@@ -143,8 +143,8 @@ const structuredData = {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Annual Monitoring Agreement",
-              "description": "2 on-site assessments per year with written reports, platform access, and historical trend tracking"
+              "name": "Multi-Field Monitoring Agreement",
+              "description": "2 on-site assessments per year with GMAX, shear factor, and infill depth testing, written reports, platform access, and historical trend tracking"
             },
             "price": "2500",
             "priceCurrency": "USD",
@@ -152,7 +152,7 @@ const structuredData = {
               "@type": "UnitPriceSpecification",
               "price": "2500",
               "priceCurrency": "USD",
-              "unitText": "per field per year"
+              "unitText": "per field per year, multi-field agreement"
             }
           },
           {
@@ -160,7 +160,7 @@ const structuredData = {
             "itemOffered": {
               "@type": "Service",
               "name": "One-Time Field Test",
-              "description": "Single on-site assessment with an independent written report"
+              "description": "Single on-site assessment with GMAX, shear factor, and infill depth testing and an independent written report"
             },
             "price": "3500",
             "priceCurrency": "USD",
@@ -200,7 +200,7 @@ const structuredData = {
           "@type": "PriceSpecification",
           "price": "2500",
           "priceCurrency": "USD",
-          "unitText": "per field per year"
+          "unitText": "per field per year, multi-field agreement"
         },
         "availability": "InStock",
         "validFrom": "2024-01-01"
@@ -217,7 +217,7 @@ const structuredData = {
           {
             "@type": "Service", 
             "name": "Shear Factor Analysis",
-            "description": "Rotational traction testing, available on request"
+            "description": "Rotational traction testing on every assessment"
           },
           {
             "@type": "Service",

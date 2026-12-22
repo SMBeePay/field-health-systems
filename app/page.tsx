@@ -657,8 +657,8 @@ export default function MarketingHomePage() {
                     <CheckCircle className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold text-[#0D1B2A]">Documented Record</p>
-                    <p className="text-sm text-gray-600">Dated reports that show how each field changes from visit to visit</p>
+                    <p className="font-semibold text-[#0D1B2A]">Documented and Insured</p>
+                    <p className="text-sm text-gray-600">Dated reports for every visit, backed by professional liability coverage</p>
                   </div>
                 </div>
               </div>
@@ -1069,7 +1069,7 @@ export default function MarketingHomePage() {
                 One report is a snapshot. A testing agreement shows how your fields change over time.
               </p>
               <p className="text-lg text-[#1E88E5] mt-3 font-semibold">
-                Agreements cost less per year than a single one-time test
+                Save with more fields and longer agreements
               </p>
             </motion.div>
           </div>
@@ -1085,7 +1085,7 @@ export default function MarketingHomePage() {
               <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold text-[#0D1B2A] mb-2">One-Time Testing</h3>
                 <div className="text-4xl font-bold bg-gradient-to-r from-[#1E88E5] to-[#1976D2] bg-clip-text text-transparent mb-2">$3,500</div>
-                <div className="text-gray-600">per field, single visit</div>
+                <div className="text-gray-600">one field, single visit</div>
                 <div className="mt-3 inline-flex items-center gap-2 text-sm text-[#43B02A] font-semibold bg-[#43B02A]/10 px-4 py-2 rounded-full">
                   <CheckCircle className="w-4 h-4" />
                   For a one-off need
@@ -1095,7 +1095,7 @@ export default function MarketingHomePage() {
               <div className="space-y-4 mb-8">
                 {[
                   "1 on-site assessment",
-                  "GMAX, infill depth, and visual condition",
+                  "GMAX, shear factor, infill depth, and visual condition",
                   "Digital photo documentation",
                   "Independent written report",
                   "Maintenance recommendations",
@@ -1138,17 +1138,17 @@ export default function MarketingHomePage() {
               <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold mb-2">Annual Monitoring Agreement</h3>
                 <div className="text-4xl font-bold mb-2">$2,500</div>
-                <div className="text-gray-300">per field, per year</div>
+                <div className="text-gray-300">per field, per year for multi-field agreements</div>
                 <div className="mt-3 inline-flex items-center gap-2 text-sm text-[#43B02A] font-semibold bg-[#43B02A]/20 px-4 py-2 rounded-full">
                   <CheckCircle className="w-4 h-4" />
-                  2 visits a year • Multi-year terms available
+                  2 visits a year • Discounts for more fields and longer terms
                 </div>
               </div>
 
               <div className="space-y-4 mb-8">
                 {[
                   "2 on-site assessments per year",
-                  "GMAX, infill depth, and visual condition",
+                  "GMAX, shear factor, infill depth, and visual condition",
                   "Digital photo documentation",
                   "Professional written reports",
                   "Full software dashboard access",
@@ -1196,8 +1196,8 @@ export default function MarketingHomePage() {
                   <Target className="w-8 h-8 text-white" />
                 </div>
                 <h4 className="font-bold text-[#0D1B2A] mb-2">Lower Cost</h4>
-                <p className="text-sm text-gray-600">Two assessments a year for $1,000 less than a single one-time test</p>
-                <p className="text-xs text-[#43B02A] font-bold mt-2">$1,250 per visit vs. $3,500</p>
+                <p className="text-sm text-gray-600">Multi-field agreements cover two assessments a year for $1,000 less per field than a one-time test</p>
+                <p className="text-xs text-[#43B02A] font-bold mt-2">Discounts based on number of fields</p>
               </div>
               <div className="text-center p-6 bg-gradient-to-br from-[#1E88E5]/5 to-[#1E88E5]/10 rounded-xl border border-[#1E88E5]/20">
                 <div className="w-16 h-16 bg-[#1E88E5] rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
@@ -1205,7 +1205,7 @@ export default function MarketingHomePage() {
                 </div>
                 <h4 className="font-bold text-[#0D1B2A] mb-2">A Year-Over-Year Record</h4>
                 <p className="text-sm text-gray-600">Every visit adds to a documented history of how each field is wearing</p>
-                <p className="text-xs text-[#1E88E5] font-bold mt-2">Multi-year terms available</p>
+                <p className="text-xs text-[#1E88E5] font-bold mt-2">Discounts based on length of agreement</p>
               </div>
             </div>
 
@@ -1400,7 +1400,7 @@ export default function MarketingHomePage() {
             {[
               {
                 question: "How often should artificial turf fields be professionally tested?",
-                answer: "We test twice a year. Two visits let you see how a field changes across a season of play, and repeat testing builds a year-over-year record of GMAX, infill depth, and surface condition. That record helps you spot problem areas early and plan maintenance and replacement budgets."
+                answer: "We test twice a year. Two visits let you see how a field changes across a season of play, and repeat testing builds a year-over-year record of GMAX, shear factor, infill depth, and surface condition. That record helps you spot problem areas early and plan maintenance and replacement budgets."
               },
               {
                 question: "What is GMAX testing and why is it important for artificial turf maintenance?",
@@ -1408,11 +1408,11 @@ export default function MarketingHomePage() {
               },
               {
                 question: "How much does independent turf field testing cost?",
-                answer: "A monitoring agreement is $2,500 per field per year and includes two on-site assessments, GMAX testing, infill depth measurement, a visual condition inspection, and written reports. A one-time test is $3,500 per field. Most of the value comes from tracking a field over time, so we recommend an agreement."
+                answer: "Testing one field one time is $3,500. Multi-field agreements are $2,500 per field per year and include two on-site assessments with GMAX, shear factor, and infill depth testing, a visual condition inspection, and written reports. Discounts are available based on the number of fields and the length of the agreement. Most of the value comes from tracking a field over time, so we recommend an agreement."
               },
               {
                 question: "What is included in field monitoring?",
-                answer: "Each assessment includes GMAX testing, infill depth measurement, a visual field inspection, digital photo documentation, a written report, and online dashboard access. Shear factor (rotational traction) testing is available on request and quoted separately."
+                answer: "Each assessment includes GMAX testing, shear factor (rotational traction) testing, infill depth measurement, a visual field inspection, digital photo documentation, and a written report. Agreements also include online dashboard access."
               },
               {
                 question: "Can artificial turf maintenance prevent expensive field repairs?",

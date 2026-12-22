@@ -604,7 +604,7 @@ export default function AthleteSafetyPage() {
                   Professional Testing & Maintenance
                 </h4>
                 <ul className="space-y-2 text-sm text-green-700">
-                  <li>• Two independent assessments a year, GMAX included: $2,500/field</li>
+                  <li>• Two independent assessments a year: $2,500/field (multi-field agreement)</li>
                   <li>• Preventive maintenance: $3,000-5,000/year</li>
                 </ul>
                 <div className="mt-4 p-3 bg-green-200 rounded">

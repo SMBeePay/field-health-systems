@@ -37,9 +37,9 @@ export function MarketingNav({ activePath }: MarketingNavProps) {
             <Image
               src="/fhs-horizontal-approved.svg"
               alt="Field Health Systems"
-              width={120}
-              height={18}
-              className="h-3 w-auto transition-opacity group-hover:opacity-80"
+              width={431}
+              height={70}
+              className="w-[200px] sm:w-[240px] lg:w-[190px] xl:w-[320px] transition-opacity group-hover:opacity-80"
               priority
             />
           </Link>

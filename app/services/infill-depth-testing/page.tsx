@@ -241,7 +241,7 @@ export default function InfillDepthTestingPage() {
               'We record the manufacturer specified depth for the field and express each reading as both an absolute depth and a percentage of specification.',
               'We identify and flag any zones where infill depth falls below a threshold that warrants replenishment.',
               'All test points are geo-referenced so the results can be mapped and compared against the same locations on future visits.',
-              'Infill depth data is compared with GMAX readings from the same visit, allowing direct analysis of how infill condition is affecting performance metrics.',
+              'Infill depth data is compared with GMAX and shear factor readings from the same visit, allowing direct analysis of how infill condition is affecting performance metrics.',
             ].map((point) => (
               <div key={point} className="flex items-start space-x-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />

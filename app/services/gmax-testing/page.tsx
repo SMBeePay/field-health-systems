@@ -231,7 +231,7 @@ export default function GmaxTestingPage() {
             Fields in their first two to three years may show relatively stable GMAX numbers and annual testing is sufficient. Fields in years four through eight, when infill compaction and fiber wear become more pronounced, benefit most from consistent annual data that allows trend modeling.
           </p>
           <p className="text-lg text-gray-600 leading-relaxed">
-            Field Health Systems agreements include two visits a year. We measure infill depth alongside GMAX on every visit, and shear factor testing can be added on request. Together, these three metrics together give a complete biomechanical picture of the field: how hard it is (GMAX), how grippy it is (shear factor), and why it is behaving that way (infill depth). Treating them as a package rather than individual tests is both more cost-efficient and more informative.
+            Field Health Systems agreements include two visits a year. We measure shear factor and infill depth alongside GMAX on every visit. Together, these three metrics give a complete biomechanical picture of the field: how hard it is (GMAX), how grippy it is (shear factor), and why it is behaving that way (infill depth). Treating them as a package rather than individual tests is both more cost-efficient and more informative.
           </p>
         </div>
       </section>
