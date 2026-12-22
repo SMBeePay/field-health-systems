@@ -18,14 +18,12 @@ export const authOptions: NextAuthOptions = {
           return null
         }
 
-        const user = await prisma.user.findUnique({
-          where: {
-            email: credentials.email
-          },
-          include: {
-            organization: true
-          }
-        })
+        // New accounts store lowercase emails; people may type capitals
+        const email = credentials.email.trim()
+        const include = { organization: true }
+        const user =
+          (await prisma.user.findUnique({ where: { email }, include })) ??
+          (await prisma.user.findUnique({ where: { email: email.toLowerCase() }, include }))
 
         if (!user) {
           return null

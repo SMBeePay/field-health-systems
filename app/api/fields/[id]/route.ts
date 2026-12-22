@@ -87,6 +87,15 @@ export async function PATCH(
 
     const body = await req.json()
 
+    // These change a field's test result, so only FHS can set them
+    const resultFields = ['status', 'lastTestingDate', 'infillSpecDepth']
+    if (role !== UserRole.SUPER_ADMIN && resultFields.some((key) => key in body)) {
+      return NextResponse.json(
+        { error: 'Only Field Health Systems can change test results or the infill spec' },
+        { status: 403 }
+      )
+    }
+
     // Whitelist updatable fields to prevent accidental overwrite of org/id
     const allowedFields = [
       'name',

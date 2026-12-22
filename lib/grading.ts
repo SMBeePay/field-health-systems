@@ -108,3 +108,12 @@ export function parseInfillSpec(value: unknown): { value: number | null } | { er
   }
   return { value: n }
 }
+
+export const NOT_TESTED = 'not tested yet'
+
+/** Status to show for a field, in lowercase. New fields are stored as GOOD, which
+ *  means nothing until there is a test behind it. */
+export function shownStatus(field: { status?: unknown; lastTestingDate?: unknown }): string {
+  const status = String(field.status ?? '').toLowerCase()
+  return field.lastTestingDate || status === 'out_of_service' ? status : NOT_TESTED
+}

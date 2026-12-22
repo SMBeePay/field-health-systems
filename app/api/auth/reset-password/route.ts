@@ -48,10 +48,16 @@ export async function POST(request: NextRequest) {
     await prisma.$transaction([
       prisma.user.update({
         where: { id: resetToken.user.id },
-        data: { password: hashedPassword }
+        data: {
+          password: hashedPassword,
+          // A new contact's first password turns the account on
+          ...(resetToken.user.status === 'PENDING'
+            ? { status: 'ACTIVE' as const, emailVerified: new Date() }
+            : {})
+        }
       }),
-      prisma.passwordResetToken.update({
-        where: { id: resetToken.id },
+      prisma.passwordResetToken.updateMany({
+        where: { userId: resetToken.user.id, used: false },
         data: { used: true }
       })
     ])

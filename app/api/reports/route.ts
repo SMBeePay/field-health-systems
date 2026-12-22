@@ -3,7 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { FieldStatus } from '@prisma/client'
-import { highestGmax, infillGradeLabel } from '@/lib/grading'
+import { highestGmax, infillGradeLabel, shownStatus } from '@/lib/grading'
 
 // ─── CSV helpers ──────────────────────────────────────────────────────────────
 
@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
           fieldId: field.id,
           fieldName: field.name,
           type: field.type,
-          status: field.status,
+          status: shownStatus(field).toUpperCase(),
           lastTestDate: field.lastTestingDate,
           latestTest: latest
             ? {
@@ -106,7 +106,7 @@ export async function GET(req: NextRequest) {
       return [
         csvCell(field.name),
         csvCell(field.type),
-        csvCell(field.status),
+        csvCell(shownStatus(field).toUpperCase()),
         csvCell(formatDate(field.lastTestingDate)),
         csvCell(latest ? latest.gmaxAverage.toFixed(2) : ''),
         csvCell(latest ? highestGmax(latest).toFixed(2) : ''),

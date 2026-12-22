@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { LogOut } from 'lucide-react'
 import { FieldStatusCard } from '@/components/ui/field-status-card'
+import { NOT_TESTED, shownStatus } from '@/lib/grading'
 import { StatusOverview } from '@/components/ui/status-overview'
 
 interface OrganizationData {
@@ -63,7 +64,7 @@ export default function OrganizationDashboard() {
   const isSuperAdmin = session.user.role === 'SUPER_ADMIN'
   const canAddFields = isSuperAdmin || session.user.role === 'ORG_ADMIN'
   const addFieldHref = `/app/fields/new?org=${orgData.slug}`
-  const count = (s: string) => orgData.fields.filter((f) => f.status === s).length
+  const count = (s: string) => orgData.fields.filter((f) => shownStatus(f) === s).length
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -98,10 +99,11 @@ export default function OrganizationDashboard() {
         <div className="mb-8">
           <StatusOverview
             stats={{
-              excellent: count('EXCELLENT'),
-              good: count('GOOD'),
-              monitor: count('MONITOR'),
-              critical: count('CRITICAL'),
+              excellent: count('excellent'),
+              good: count('good'),
+              monitor: count('monitor'),
+              critical: count('critical'),
+              notTested: count(NOT_TESTED),
               total: orgData.fields.length,
             }}
           />

@@ -15,9 +15,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if user exists
-    const user = await prisma.user.findUnique({
-      where: { email }
-    })
+    const typed = String(email).trim()
+    const user =
+      (await prisma.user.findUnique({ where: { email: typed } })) ??
+      (await prisma.user.findUnique({ where: { email: typed.toLowerCase() } }))
 
     if (!user) {
       // Don't reveal if user exists or not for security
@@ -63,7 +64,7 @@ export async function POST(request: NextRequest) {
 
         await transporter.sendMail({
           from: env.EMAIL_FROM || env.SMTP_FROM,
-          to: email,
+          to: user.email,
           subject: 'Password Reset Request - Field Health Systems',
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

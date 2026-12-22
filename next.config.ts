@@ -89,6 +89,8 @@ const nextConfig: NextConfig = {
         destination: '/services/turf-testing',
         permanent: true,
       },
+      { source: '/app/admin/users', destination: '/app/admin/organizations', permanent: false },
+      { source: '/app/admin/settings', destination: '/app/admin', permanent: false },
       // Older sign-in and dashboard addresses, including links in sent emails
       { source: '/app/login', destination: '/app/auth/login', permanent: false },
       { source: '/app/forgot-password', destination: '/app/auth/forgot-password', permanent: false },

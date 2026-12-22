@@ -388,7 +388,7 @@ export default function NewTestPage() {
                         id="technicianName"
                         type="text"
                         required
-                        placeholder="e.g. Sarah Davis, Clean Green Turf"
+                        placeholder="Name of the person who ran the test"
                         value={technicianName}
                         onChange={(e) => setTechnicianName(e.target.value)}
                         className={inputClass}

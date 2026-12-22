@@ -11,6 +11,7 @@ function ResetPasswordForm() {
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
   const [tokenValid, setTokenValid] = useState<boolean | null>(null)
+  const [account, setAccount] = useState<{ email?: string; newAccount?: boolean }>({})
 
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -33,6 +34,7 @@ function ResetPasswordForm() {
           body: JSON.stringify({ token }),
         })
 
+        if (response.ok) setAccount(await response.json())
         setTokenValid(response.ok)
       } catch {
         setTokenValid(false)
@@ -88,7 +90,7 @@ function ResetPasswordForm() {
       <div className="min-h-screen flex items-center justify-center" style={{ background: '#F7FAFC' }}>
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 mx-auto" style={{ borderColor: '#4CAF50' }}></div>
-          <p className="mt-2 text-gray-600">Verifying reset token...</p>
+          <p className="mt-2 text-gray-600">Checking your link...</p>
         </div>
       </div>
     )
@@ -100,10 +102,11 @@ function ResetPasswordForm() {
         <div className="max-w-md w-full space-y-8">
           <div className="text-center">
             <h2 className="mt-6 text-3xl font-extrabold text-red-600">
-              Invalid Reset Link
+              This link no longer works
             </h2>
             <p className="mt-2 text-sm text-gray-600">
-              This password reset link is invalid or has expired.
+              It may have been used already, replaced by a newer one, or expired. If Field Health
+              Systems sent it to you, reply to that email and ask for a new link.
             </p>
             <div className="mt-6">
               <Link
@@ -111,7 +114,7 @@ function ResetPasswordForm() {
                 className="text-sm font-medium hover:underline"
                 style={{ color: '#1F8A8A' }}
               >
-                Request a new reset link
+                Reset your password by email
               </Link>
             </div>
           </div>
@@ -126,10 +129,10 @@ function ResetPasswordForm() {
         <div className="max-w-md w-full space-y-8">
           <div className="text-center">
             <h2 className="mt-6 text-3xl font-extrabold text-green-600">
-              Password Reset Successful
+              Your password is set
             </h2>
             <p className="mt-2 text-sm text-gray-600">
-              Your password has been reset. You will be redirected to login shortly.
+              Taking you to the sign-in page. Sign in with {account.email}.
             </p>
             <div className="mt-6">
               <Link
@@ -151,8 +154,11 @@ function ResetPasswordForm() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold" style={{ color: '#12324A' }}>
-            Set new password
+            {account.newAccount ? 'Welcome. Choose your password' : 'Set new password'}
           </h2>
+          {account.email && (
+            <p className="mt-2 text-center text-sm text-gray-600">You&apos;ll sign in with {account.email}</p>
+          )}
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="space-y-4">

@@ -11,6 +11,7 @@ import { FieldStatusCard } from '@/components/ui/field-status-card'
 import { MaintenanceAlerts } from '@/components/ui/maintenance-alerts'
 import { CapitalPlanSummary } from '@/components/ui/capital-plan-summary'
 import { designTokens } from '@/lib/design-tokens'
+import { NOT_TESTED, shownStatus } from '@/lib/grading'
 import { Plus } from 'lucide-react'
 
 // The API returns Prisma enum values (UPPERCASE). Normalise to lowercase
@@ -18,7 +19,7 @@ import { Plus } from 'lucide-react'
 function normaliseField(raw: Record<string, unknown>) {
   return {
     ...raw,
-    status: String(raw.status ?? '').toLowerCase(),
+    status: shownStatus(raw),
     type: String(raw.type ?? '').toLowerCase(),
     installDate: raw.installDate ? new Date(raw.installDate as string) : undefined,
     lastTestingDate: raw.lastTestingDate ? new Date(raw.lastTestingDate as string) : undefined,
@@ -93,10 +94,11 @@ export default function Dashboard() {
       else if (s === 'good') stats.good++
       else if (s === 'monitor') stats.monitor++
       else if (s === 'critical') stats.critical++
+      else if (s === NOT_TESTED) stats.notTested++
       stats.total++
       return stats
     },
-    { excellent: 0, good: 0, monitor: 0, critical: 0, total: 0 }
+    { excellent: 0, good: 0, monitor: 0, critical: 0, notTested: 0, total: 0 }
   )
 
   return (

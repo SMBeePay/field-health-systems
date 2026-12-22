@@ -6,6 +6,7 @@ import { Header } from '@/components/layout/header'
 import { Sidebar } from '@/components/layout/sidebar'
 import { FieldStatusCard } from '@/components/ui/field-status-card'
 import { designTokens } from '@/lib/design-tokens'
+import { NOT_TESTED, shownStatus } from '@/lib/grading'
 import {
   Search,
   MapPin,
@@ -20,7 +21,7 @@ import Link from 'next/link'
 function normaliseField(raw: Record<string, unknown>) {
   return {
     ...raw,
-    status: String(raw.status ?? '').toLowerCase(),
+    status: shownStatus(raw),
     type: String(raw.type ?? '').toLowerCase(),
     installDate: raw.installDate ? new Date(raw.installDate as string) : undefined,
     lastTestingDate: raw.lastTestingDate ? new Date(raw.lastTestingDate as string) : undefined,
@@ -213,6 +214,7 @@ export default function FieldsPage() {
                     <option value="good">Good</option>
                     <option value="monitor">Monitor</option>
                     <option value="critical">Critical</option>
+                    <option value={NOT_TESTED}>Not tested yet</option>
                   </select>
                   <div className="flex border border-slate-200 rounded-lg overflow-hidden">
                     <button
@@ -318,6 +320,8 @@ export default function FieldsPage() {
                                     ? designTokens.colors.status.monitor.bg +
                                       ' ' +
                                       designTokens.colors.status.monitor.text
+                                    : field.status === NOT_TESTED
+                                    ? 'bg-gray-100 text-gray-700'
                                     : designTokens.colors.status.critical.bg +
                                       ' ' +
                                       designTokens.colors.status.critical.text

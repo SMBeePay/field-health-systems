@@ -7,7 +7,8 @@ import { Sidebar } from '@/components/layout/sidebar'
 import { designTokens } from '@/lib/design-tokens'
 import { Activity, Calendar, Plus, ArrowRight, Loader2, ChevronDown, ChevronUp } from 'lucide-react'
 import Link from 'next/link'
-import { gradeGmax, gradeInfill, gradeShear, gradeTextColor, highestGmax } from '@/lib/grading'
+import { useSession } from 'next-auth/react'
+import { gradeGmax, gradeInfill, gradeShear, gradeTextColor, highestGmax, NOT_TESTED, shownStatus } from '@/lib/grading'
 
 // ── Types coming from the API ──────────────────────────────────────────────────
 interface ApiField {
@@ -42,6 +43,8 @@ interface ApiTestRecord {
 function statusBadgeClass(s: string) {
   const lower = s.toLowerCase()
   switch (lower) {
+    case NOT_TESTED:
+      return 'bg-gray-100 text-gray-700'
     case 'excellent':
     case 'passed':
       return designTokens.colors.status.excellent.bg + ' ' + designTokens.colors.status.excellent.text
@@ -63,6 +66,8 @@ function formatStatus(s: string) {
 
 // ── Testing history row for a single field ────────────────────────────────────
 function FieldTestingRow({ field }: { field: ApiField }) {
+  const { data: session } = useSession()
+  const isFhsAdmin = session?.user.role === 'SUPER_ADMIN'
   const [expanded, setExpanded] = useState(false)
   const tests = field.testingData ?? []
   const latestTest = tests[0] ?? null
@@ -76,9 +81,9 @@ function FieldTestingRow({ field }: { field: ApiField }) {
           <div className="flex items-center gap-3 flex-wrap">
             <h3 className="font-semibold text-slate-800">{field.name}</h3>
             <span
-              className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize ${statusBadgeClass(field.status)}`}
+              className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize ${statusBadgeClass(shownStatus(field))}`}
             >
-              {formatStatus(field.status)}
+              {formatStatus(shownStatus(field))}
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-0.5 capitalize">
@@ -124,14 +129,16 @@ function FieldTestingRow({ field }: { field: ApiField }) {
 
         {/* Action buttons */}
         <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href={`/app/fields/${field.id}/test/new`}
-            className="inline-flex items-center gap-1.5 text-white rounded-lg px-3 py-1.5 text-xs font-semibold"
-            style={{ background: '#4CAF50' }}
-          >
-            <Plus className="w-3.5 h-3.5" />
-            Log Test
-          </Link>
+          {isFhsAdmin && (
+            <Link
+              href={`/app/fields/${field.id}/test/new`}
+              className="inline-flex items-center gap-1.5 text-white rounded-lg px-3 py-1.5 text-xs font-semibold"
+              style={{ background: '#4CAF50' }}
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Log Test
+            </Link>
+          )}
 
           <Link
             href={`/app/fields/${field.id}`}
@@ -352,7 +359,7 @@ export default function TestingDataPage() {
                 <Activity className="w-12 h-12 text-slate-300 mx-auto mb-3" />
                 <h3 className="text-lg font-semibold text-slate-700 mb-1">No fields yet</h3>
                 <p className="text-sm text-slate-500 mb-6">
-                  Add a field first, then log test results.
+                  Add your first field to get started.
                 </p>
                 <Link
                   href="/app/fields/new"

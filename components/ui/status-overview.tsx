@@ -10,6 +10,7 @@ interface StatusOverviewProps {
     good: number
     monitor: number
     critical: number
+    notTested: number
     total: number
   }
 }
@@ -57,6 +58,9 @@ export function StatusOverview({ stats }: StatusOverviewProps) {
         <div className="text-right">
           <div className="text-2xl font-bold text-gray-900">{stats.total}</div>
           <div className={designTokens.typography.body.small}>Total Fields</div>
+          {stats.notTested > 0 && (
+            <div className={designTokens.typography.body.small + ' text-gray-600'}>{stats.notTested} not tested yet</div>
+          )}
         </div>
       </div>
 

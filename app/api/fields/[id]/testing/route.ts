@@ -63,21 +63,20 @@ export async function POST(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { role, organizationId } = session.user
+    // Results are independent of the client, so only FHS can enter them
+    if (session.user.role !== UserRole.SUPER_ADMIN) {
+      return NextResponse.json({ error: 'Only Field Health Systems can enter test results' }, { status: 403 })
+    }
+
     const { id: fieldId } = await params
 
-    // Verify field exists and belongs to the user's org
     const field = await prisma.field.findUnique({
       where: { id: fieldId },
-      select: { organizationId: true, infillSpecDepth: true },
+      select: { infillSpecDepth: true },
     })
 
     if (!field) {
       return NextResponse.json({ error: 'Field not found' }, { status: 404 })
-    }
-
-    if (role !== UserRole.SUPER_ADMIN && field.organizationId !== organizationId) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     const body = await req.json()

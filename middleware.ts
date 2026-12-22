@@ -16,7 +16,9 @@ export default withAuth(
     if (section === 'auth') return NextResponse.next()
 
     if (token?.role === 'SUPER_ADMIN') return NextResponse.next()
-    if (SHARED_SECTIONS.has(section)) return NextResponse.next()
+    // Only FHS enters test results: /app/fields/[id]/test/...
+    const isTestEntry = section === 'fields' && request.nextUrl.pathname.split('/')[4] === 'test'
+    if (SHARED_SECTIONS.has(section) && !isTestEntry) return NextResponse.next()
 
     // Anything else is /app/admin (super admins only) or /app/[orgSlug]
     if (section !== 'admin' && token?.organizationSlug === section) return NextResponse.next()

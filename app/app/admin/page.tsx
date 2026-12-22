@@ -3,7 +3,7 @@
 import { useSession, signOut } from 'next-auth/react'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Users, Building2, Settings, Shield, FileText, LogOut } from 'lucide-react'
+import { Users, Building2, Shield, FileText, LogOut } from 'lucide-react'
 
 interface DashboardStats {
   totalUsers: number
@@ -144,43 +144,18 @@ export default function AdminDashboard() {
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           <Link
-            href="/app/admin/users"
-            className="bg-white p-6 rounded-lg shadow-sm border hover:shadow-md transition-shadow"
-          >
-            <div className="flex items-center">
-              <Users className="w-8 h-8 text-teal-600" />
-              <div className="ml-4">
-                <h3 className="text-lg font-semibold text-gray-900">Manage Users</h3>
-                <p className="text-sm text-gray-600">Add, edit, and manage user accounts</p>
-              </div>
-            </div>
-          </Link>
-
-          <Link
             href="/app/admin/organizations"
             className="bg-white p-6 rounded-lg shadow-sm border hover:shadow-md transition-shadow"
           >
             <div className="flex items-center">
               <Building2 className="w-8 h-8 text-green-600" />
               <div className="ml-4">
-                <h3 className="text-lg font-semibold text-gray-900">Organizations</h3>
-                <p className="text-sm text-gray-600">Manage client organizations</p>
+                <h3 className="text-lg font-semibold text-gray-900">Clients</h3>
+                <p className="text-sm text-gray-600">Add clients, contacts and fields</p>
               </div>
             </div>
           </Link>
 
-          <Link
-            href="/app/admin/settings"
-            className="bg-white p-6 rounded-lg shadow-sm border hover:shadow-md transition-shadow"
-          >
-            <div className="flex items-center">
-              <Settings className="w-8 h-8 text-gray-600" />
-              <div className="ml-4">
-                <h3 className="text-lg font-semibold text-gray-900">System Settings</h3>
-                <p className="text-sm text-gray-600">Configure system settings</p>
-              </div>
-            </div>
-          </Link>
         </div>
 
         {/* Recent Activity */}

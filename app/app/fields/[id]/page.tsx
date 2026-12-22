@@ -7,7 +7,7 @@ import { Sidebar } from '@/components/layout/sidebar'
 import { FieldDiagram } from '@/components/ui/field-diagram'
 import { MaintenanceAlerts } from '@/components/ui/maintenance-alerts'
 import { InfillSpecEditor } from '@/components/ui/infill-spec-editor'
-import { gradeGmax, gradeInfill, gradeShear, gradeTextColor, highestGmax } from '@/lib/grading'
+import { gradeGmax, gradeInfill, gradeShear, gradeTextColor, highestGmax, shownStatus } from '@/lib/grading'
 import { CapitalForecastCard } from '@/components/ui/capital-forecast-card'
 import { designTokens } from '@/lib/design-tokens'
 import {
@@ -65,7 +65,7 @@ interface TestRecord {
 function normaliseField(raw: Record<string, unknown>): FieldRecord {
   return {
     ...raw,
-    status: String(raw.status ?? '').toLowerCase(),
+    status: shownStatus(raw),
     type: String(raw.type ?? '').toLowerCase(),
     installDate: raw.installDate ? new Date(raw.installDate as string) : undefined,
     lastTestingDate: raw.lastTestingDate ? new Date(raw.lastTestingDate as string) : undefined,
@@ -159,8 +159,9 @@ export default function FieldDetailPage() {
 
   // Administrators open fields from a client's page, so take them back there
   const { data: session } = useSession()
+  const isFhsAdmin = session?.user.role === 'SUPER_ADMIN'
   const backHref =
-    session?.user.role === 'SUPER_ADMIN' && field?.organization
+    isFhsAdmin && field?.organization
       ? `/app/${field.organization.slug}`
       : '/app/fields'
 
@@ -280,14 +281,16 @@ export default function FieldDetailPage() {
 
                 {/* Action buttons */}
                 <div className="flex items-center gap-3">
-                  <Link
-                    href={`/app/fields/${id}/test/new`}
-                    className="inline-flex items-center gap-2 text-white rounded-lg px-4 py-2.5 text-sm font-semibold"
-                    style={{ background: '#4CAF50' }}
-                  >
-                    <Plus className="w-4 h-4" />
-                    Log Test Results
-                  </Link>
+                  {isFhsAdmin && (
+                    <Link
+                      href={`/app/fields/${id}/test/new`}
+                      className="inline-flex items-center gap-2 text-white rounded-lg px-4 py-2.5 text-sm font-semibold"
+                      style={{ background: '#4CAF50' }}
+                    >
+                      <Plus className="w-4 h-4" />
+                      Log Test Results
+                    </Link>
+                  )}
                   <a
                     href={`/api/fields/${id}/report`}
                     target="_blank"
@@ -447,13 +450,15 @@ export default function FieldDetailPage() {
                       <div className={designTokens.components.card + ' p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-3'}>
                         <Gauge className="w-10 h-10 text-slate-300" />
                         <p className="text-sm text-slate-500">No test results yet</p>
-                        <Link
-                          href={`/app/fields/${id}/test/new`}
-                          className="text-sm font-medium text-white rounded-lg px-4 py-2"
-                          style={{ background: '#4CAF50' }}
-                        >
-                          Log First Test
-                        </Link>
+                        {isFhsAdmin && (
+                          <Link
+                            href={`/app/fields/${id}/test/new`}
+                            className="text-sm font-medium text-white rounded-lg px-4 py-2"
+                            style={{ background: '#4CAF50' }}
+                          >
+                            Log First Test
+                          </Link>
+                        )}
                       </div>
                     )}
 
@@ -491,14 +496,16 @@ export default function FieldDetailPage() {
                 <div className="space-y-6">
                   {/* Quick action */}
                   <div className="flex justify-end">
-                    <Link
-                      href={`/app/fields/${id}/test/new`}
-                      className="inline-flex items-center gap-2 text-white rounded-lg px-4 py-2.5 text-sm font-semibold"
-                      style={{ background: '#4CAF50' }}
-                    >
-                      <Plus className="w-4 h-4" />
-                      Log New Test
-                    </Link>
+                    {isFhsAdmin && (
+                      <Link
+                        href={`/app/fields/${id}/test/new`}
+                        className="inline-flex items-center gap-2 text-white rounded-lg px-4 py-2.5 text-sm font-semibold"
+                        style={{ background: '#4CAF50' }}
+                      >
+                        <Plus className="w-4 h-4" />
+                        Log New Test
+                      </Link>
+                    )}
                   </div>
 
                   <FieldDiagram
@@ -517,14 +524,16 @@ export default function FieldDetailPage() {
                       <div className="px-6 py-12 text-center">
                         <Gauge className="w-10 h-10 text-slate-300 mx-auto mb-3" />
                         <p className="text-sm text-slate-500">No testing records yet.</p>
-                        <Link
-                          href={`/app/fields/${id}/test/new`}
-                          className="inline-flex items-center gap-2 mt-4 text-sm font-medium text-white rounded-lg px-4 py-2"
-                          style={{ background: '#4CAF50' }}
-                        >
-                          <Plus className="w-4 h-4" />
-                          Log First Test
-                        </Link>
+                        {isFhsAdmin && (
+                          <Link
+                            href={`/app/fields/${id}/test/new`}
+                            className="inline-flex items-center gap-2 mt-4 text-sm font-medium text-white rounded-lg px-4 py-2"
+                            style={{ background: '#4CAF50' }}
+                          >
+                            <Plus className="w-4 h-4" />
+                            Log First Test
+                          </Link>
+                        )}
                       </div>
                     ) : (
                       <div className="divide-y divide-gray-200">

@@ -13,7 +13,7 @@ interface InfillSpecEditorProps {
 
 export function InfillSpecEditor({ fieldId, spec, onSaved }: InfillSpecEditorProps) {
   const { data: session } = useSession()
-  const canEdit = session?.user.role === 'ORG_ADMIN' || session?.user.role === 'SUPER_ADMIN'
+  const canEdit = session?.user.role === 'SUPER_ADMIN'
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
   const [saving, setSaving] = useState(false)

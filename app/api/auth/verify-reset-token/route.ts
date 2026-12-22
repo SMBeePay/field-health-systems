@@ -20,7 +20,8 @@ export async function POST(request: NextRequest) {
         expires: {
           gt: new Date()
         }
-      }
+      },
+      include: { user: { select: { email: true, status: true } } }
     })
 
     if (!resetToken) {
@@ -30,7 +31,11 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    return NextResponse.json({ valid: true }, { status: 200 })
+    return NextResponse.json({
+      valid: true,
+      email: resetToken.user?.email,
+      newAccount: resetToken.user?.status === 'PENDING',
+    })
   } catch (error) {
     console.error('Token verification error:', error)
     return NextResponse.json(
