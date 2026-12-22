@@ -8,7 +8,6 @@ import { Header } from '@/components/layout/header'
 import { Sidebar } from '@/components/layout/sidebar'
 import { StatusOverview } from '@/components/ui/status-overview'
 import { FieldStatusCard } from '@/components/ui/field-status-card'
-import { MaintenanceAlerts } from '@/components/ui/maintenance-alerts'
 import { CapitalPlanSummary } from '@/components/ui/capital-plan-summary'
 import { designTokens } from '@/lib/design-tokens'
 import { NOT_TESTED, shownStatus } from '@/lib/grading'
@@ -134,9 +133,9 @@ export default function Dashboard() {
             </motion.div>
 
             {/* Main Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div className="mb-8">
               {/* Field Status Cards */}
-              <div className="lg:col-span-2">
+              <div>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -146,7 +145,7 @@ export default function Dashboard() {
                   <h2 className={designTokens.typography.heading.h2 + ' mb-4'}>Field Status</h2>
 
                   {loading && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {[0, 1, 2].map((i) => <SkeletonCard key={i} />)}
                     </div>
                   )}
@@ -190,7 +189,7 @@ export default function Dashboard() {
                   )}
 
                   {!loading && !error && fields.length > 0 && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {fields.map((field, index) => (
                         <motion.div
                           key={field.id as string}
@@ -208,15 +207,6 @@ export default function Dashboard() {
                   )}
                 </motion.div>
               </div>
-
-              {/* Maintenance Alerts sidebar — pass empty array when loading/no data */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.3, delay: 0.4 }}
-              >
-                <MaintenanceAlerts recommendations={[]} />
-              </motion.div>
             </div>
 
             {/* Capital Plan */}
