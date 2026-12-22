@@ -102,8 +102,8 @@ export default function CostAnalysisResourcesPage() {
             <div className="text-sm text-green-800">Average cost per sq ft for annual maintenance</div>
           </div>
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
-            <div className="text-2xl font-bold text-blue-600 mb-2">73%</div>
-            <div className="text-sm text-blue-800">Reduction in emergency repairs with proper planning</div>
+            <div className="text-2xl font-bold text-blue-600 mb-2">$2,500</div>
+            <div className="text-sm text-blue-800">Per field, per year for two independent assessments</div>
           </div>
           <div className="bg-orange-50 border border-orange-200 rounded-lg p-6 text-center">
             <div className="text-2xl font-bold text-orange-600 mb-2">5:1</div>
@@ -241,7 +241,7 @@ export default function CostAnalysisResourcesPage() {
                 <h3 className="font-semibold text-green-900 mb-3">Preventive Maintenance</h3>
                 <ul className="space-y-2 text-green-800 text-sm">
                   <li>• Regular brushing reduces deep cleaning costs</li>
-                  <li>• Quarterly testing prevents emergency repairs</li>
+                  <li>• Regular testing helps catch problems before they become emergency repairs</li>
                   <li>• Seasonal inspections catch issues early</li>
                 </ul>
               </div>

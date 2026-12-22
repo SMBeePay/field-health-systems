@@ -5,8 +5,7 @@ export default function StructuredData() {
     "name": "Field Health Systems",
     "url": "https://www.fieldhealthsystems.com",
     "logo": "https://www.fieldhealthsystems.com/images/logo.png",
-    "description": "Professional artificial turf testing, GMAX testing, and field safety monitoring services nationwide. ASTM certified testing for athletic fields.",
-    "telephone": "+1-555-123-4567",
+    "description": "Professional artificial turf testing, GMAX testing, and field safety monitoring services. GMAX testing follows ASTM F1936.",
     "email": "andrew@fieldhealthsystems.com",
     "address": {
       "@type": "PostalAddress",
@@ -32,7 +31,7 @@ export default function StructuredData() {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "GMAX Testing Services",
-    "description": "Professional GMAX testing for artificial turf fields using ASTM F355 standards. Certified testing with 24-48 hour reporting nationwide.",
+    "description": "Professional GMAX testing for artificial turf fields following ASTM F1936 and the ASTM F355 test method, with written reports in 24-48 hours.",
     "provider": {
       "@type": "Organization",
       "name": "Field Health Systems"

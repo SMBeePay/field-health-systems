@@ -233,7 +233,7 @@ export default function InfillDepthTestingPage() {
             <h2 className="text-3xl font-bold text-gray-900">How Field Health Systems Measures Infill Depth</h2>
           </div>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-            We measure infill depth using calibrated probes inserted into the turf surface at a structured grid of points across the entire field. Each measurement records the depth of infill above the backing, which is then compared against the manufacturer's specified depth for that field.
+            We measure infill depth using a depth gauge inserted into the turf surface at a structured grid of points across the entire field. Each measurement records the depth of infill above the backing, which is then compared against the manufacturer's specified depth for that field.
           </p>
           <div className="space-y-4 mb-8">
             {[
@@ -241,7 +241,7 @@ export default function InfillDepthTestingPage() {
               'We record the manufacturer specified depth for the field and express each reading as both an absolute depth and a percentage of specification.',
               'We identify and flag any zones where infill depth falls below a threshold that warrants replenishment.',
               'All test points are geo-referenced so the results can be mapped and compared against the same locations on future visits.',
-              'Infill depth data is correlated with GMAX and shear factor data from the same visit, allowing direct analysis of how infill condition is affecting performance metrics.',
+              'Infill depth data is compared with GMAX readings from the same visit, allowing direct analysis of how infill condition is affecting performance metrics.',
             ].map((point) => (
               <div key={point} className="flex items-start space-x-3">
                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />

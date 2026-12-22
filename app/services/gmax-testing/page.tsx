@@ -21,7 +21,7 @@ export default function GmaxTestingPage() {
         <div className="relative z-10 max-w-5xl mx-auto px-6">
           <div className="max-w-3xl">
             <span className="bg-green-500/20 text-green-300 border border-green-400/30 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm inline-block mb-6">
-              ASTM F1936 Certified Testing
+              Testing to ASTM F1936
             </span>
             <h1 className="text-5xl font-bold text-white mb-6 leading-tight">
               GMAX Testing for<br />
@@ -64,7 +64,7 @@ export default function GmaxTestingPage() {
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">What GMAX Actually Measures</h2>
           <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-            GMAX -- short for maximum G-force -- measures shock attenuation: the ability of a surface to absorb and reduce the impact force generated when an athlete's head or body strikes the turf. The test uses a standardized drop weight called a Clegg hammer, which is dropped from a fixed height onto the playing surface and records the peak deceleration in G's.
+            GMAX -- short for maximum G-force -- measures shock attenuation: the ability of a surface to absorb and reduce the impact force generated when an athlete's head or body strikes the turf. The test uses the ASTM F355 method: a 20 lb flat-faced missile is dropped from 24 inches onto the playing surface, and an accelerometer records the peak deceleration in G's.
           </p>
           <p className="text-lg text-gray-600 mb-6 leading-relaxed">
             A G-force reading represents how many times Earth's gravitational acceleration the impact generates. A reading of 100G means the impacting object decelerates at 100 times the force of gravity. The higher the number, the harder the surface, and the more force is transmitted to whatever -- or whoever -- hits it.
@@ -185,7 +185,7 @@ export default function GmaxTestingPage() {
             {[
               'We test at a structured grid of points across the entire playing surface, including all high-traffic zones such as goal mouths, hash marks, sideline areas, and center field.',
               'We include baseline control points in lower-traffic areas to establish a clear comparison between worn and relatively unworn sections of the same field.',
-              'We conduct multiple drops at each test point and record the highest reading, consistent with ASTM F1936 methodology.',
+              'We drop the missile three times at each test point and average the second and third readings, as the ASTM method calls for.',
               'All readings are geo-referenced so they can be mapped and compared against the same locations on future visits.',
               'We do not average results across the field. A field can pass on average but have localized zones well above 200G. We report every point.',
             ].map((point) => (
@@ -231,7 +231,7 @@ export default function GmaxTestingPage() {
             Fields in their first two to three years may show relatively stable GMAX numbers and annual testing is sufficient. Fields in years four through eight, when infill compaction and fiber wear become more pronounced, benefit most from consistent annual data that allows trend modeling.
           </p>
           <p className="text-lg text-gray-600 leading-relaxed">
-            We recommend pairing GMAX testing with shear factor testing and infill depth measurement on every visit. These three metrics together give a complete biomechanical picture of the field: how hard it is (GMAX), how grippy it is (shear factor), and why it is behaving that way (infill depth). Treating them as a package rather than individual tests is both more cost-efficient and more informative.
+            Field Health Systems agreements include two visits a year. We measure infill depth alongside GMAX on every visit, and shear factor testing can be added on request. Together, these three metrics together give a complete biomechanical picture of the field: how hard it is (GMAX), how grippy it is (shear factor), and why it is behaving that way (infill depth). Treating them as a package rather than individual tests is both more cost-efficient and more informative.
           </p>
         </div>
       </section>

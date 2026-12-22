@@ -89,6 +89,12 @@ const nextConfig: NextConfig = {
         destination: '/services/turf-testing',
         permanent: true,
       },
+      // Outdated copy of the homepage with old pricing
+      {
+        source: '/marketing',
+        destination: '/',
+        permanent: false,
+      },
     ]
   },
 

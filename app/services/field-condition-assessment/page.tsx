@@ -275,7 +275,7 @@ export default function FieldConditionAssessmentPage() {
           <Shield className="w-12 h-12 text-green-400 mx-auto mb-4" />
           <h2 className="text-4xl font-bold mb-4">Get the Complete Picture</h2>
           <p className="text-gray-300 text-xl mb-8">
-            A full field condition assessment paired with GMAX, shear factor, and infill depth testing -- all on one visit, all documented in your software dashboard. Serving all of Texas from DFW.
+            A full field condition assessment paired with GMAX and infill depth testing -- all on one visit, all documented in your software dashboard. Serving all of Texas from DFW.
           </p>
           <Link
             href="/schedule-assessment"

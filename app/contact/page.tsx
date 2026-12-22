@@ -32,7 +32,7 @@ const contactInfo = [
   {
     icon: <MapPin className="w-6 h-6" />,
     title: "Service Area",
-    details: "Nationwide",
+    details: "Texas, based in DFW",
     link: null
   },
   {
@@ -147,8 +147,8 @@ export default function ContactPage() {
             <div className="bg-white border border-gray-200 rounded-lg p-6">
               <h3 className="font-semibold text-gray-900 mb-3">What areas do you serve?</h3>
               <p className="text-gray-600 text-sm">
-                We provide field testing services nationwide. Travel costs may apply for locations
-                outside our primary service areas. Contact us for specific availability in your area.
+                We are based in Dallas-Fort Worth and serve all of Texas. Travel costs may apply for locations
+                outside DFW. Contact us for specific availability in your area.
               </p>
             </div>
             <div className="bg-white border border-gray-200 rounded-lg p-6">
@@ -159,10 +159,10 @@ export default function ContactPage() {
               </p>
             </div>
             <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h3 className="font-semibold text-gray-900 mb-3">What testing certifications do you hold?</h3>
+              <h3 className="font-semibold text-gray-900 mb-3">What standards does your testing follow?</h3>
               <p className="text-gray-600 text-sm">
-                Our testing professionals are certified in ASTM testing procedures and maintain
-                current certifications for all major testing equipment and methodologies.
+                GMAX testing follows ASTM F1936 and the ASTM F355 impact test method. Every report lists the
+                method used and the reading at each test point.
               </p>
             </div>
           </div>

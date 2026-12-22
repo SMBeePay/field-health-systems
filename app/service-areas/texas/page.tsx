@@ -128,7 +128,7 @@ export default function TexasPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold mb-4" style={{ color: '#12324A' }}>Testing Services Available Statewide</h2>
           <p className="text-gray-600 mb-8 text-lg">
-            Every service is performed on-site by Andrew Neal, a certified independent testing specialist.
+            Every service is performed on-site by Andrew Neal, an independent testing specialist.
             Results are delivered through the Field Health Systems platform with permanent recordkeeping.
           </p>
           <div className="grid md:grid-cols-2 gap-4">

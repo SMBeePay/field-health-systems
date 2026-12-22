@@ -94,13 +94,6 @@ const structuredData = {
         "Field Testing Equipment",
         "Athletic Field Compliance"
       ],
-      "hasCredential": [
-        {
-          "@type": "EducationalOccupationalCredential",
-          "credentialCategory": "Professional Certification",
-          "name": "ASTM Field Testing Certification"
-        }
-      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "email": "andrew@fieldhealthsystems.com",
@@ -150,14 +143,14 @@ const structuredData = {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Field Health Essential",
-              "description": "2 on-site testing visits per year with platform access, compliance reports, and historical trend tracking"
+              "name": "Annual Monitoring Agreement",
+              "description": "2 on-site assessments per year with written reports, platform access, and historical trend tracking"
             },
-            "price": "3000",
+            "price": "2500",
             "priceCurrency": "USD",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
-              "price": "3000",
+              "price": "2500",
               "priceCurrency": "USD",
               "unitText": "per field per year"
             }
@@ -166,16 +159,16 @@ const structuredData = {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Field Health Pro",
-              "description": "Quarterly on-site monitoring with full platform access, maintenance alerts, and insurer-ready documentation"
+              "name": "One-Time Field Test",
+              "description": "Single on-site assessment with an independent written report"
             },
-            "price": "5400",
+            "price": "3500",
             "priceCurrency": "USD",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
-              "price": "5400",
+              "price": "3500",
               "priceCurrency": "USD",
-              "unitText": "per field per year"
+              "unitText": "per field, single visit"
             }
           }
         ]
@@ -185,7 +178,7 @@ const structuredData = {
       "@type": "ProfessionalService",
       "@id": "https://www.fieldhealthsystems.com/#service",
       "name": "Artificial Turf Field Maintenance & Testing",
-      "description": "Professional quarterly field monitoring and testing services including GMAX testing, infill depth analysis, and predictive maintenance planning for synthetic sports fields.",
+      "description": "Twice-yearly field monitoring and testing services including GMAX testing, infill depth analysis, and predictive maintenance planning for synthetic sports fields.",
       "provider": {
         "@id": "https://www.fieldhealthsystems.com/#organization"
       },
@@ -201,11 +194,11 @@ const structuredData = {
       },
       "offers": {
         "@type": "Offer",
-        "price": "3000",
+        "price": "2500",
         "priceCurrency": "USD",
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "price": "3000",
+          "price": "2500",
           "priceCurrency": "USD",
           "unitText": "per field per year"
         },
@@ -219,12 +212,12 @@ const structuredData = {
           {
             "@type": "Service",
             "name": "GMAX Safety Testing",
-            "description": "ASTM F1936 compliant shock absorption testing"
+            "description": "Shock absorption testing following ASTM F1936"
           },
           {
             "@type": "Service", 
             "name": "Shear Factor Analysis",
-            "description": "Rotational traction testing for injury prevention"
+            "description": "Rotational traction testing, available on request"
           },
           {
             "@type": "Service",

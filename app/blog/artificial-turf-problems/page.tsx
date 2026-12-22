@@ -94,7 +94,7 @@ export default function ArtificialTurfProblemsPage() {
         </p>
 
         <p className="text-gray-700 mb-4 leading-relaxed">
-          The problem can go in either direction. A surface with too much rotational grip locks the foot in place during a cutting movement. The knee absorbs the torsional force that the surface should have released. A surface with too little grip causes slipping and falling. The ASTM F1337 standard defines the acceptable range, and fields outside that range in either direction represent an injury risk that is not visible to anyone watching practice or a game.
+          The problem can go in either direction. A surface with too much rotational grip locks the foot in place during a cutting movement. The knee absorbs the torsional force that the surface should have released. A surface with too little grip causes slipping and falling. Fields at either extreme represent an injury risk that is not visible to anyone watching practice or a game.
         </p>
 
         <p className="text-gray-700 mb-8 leading-relaxed">
@@ -105,7 +105,7 @@ export default function ArtificialTurfProblemsPage() {
           <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold text-amber-800 mb-1">Visual warning signs: none</p>
-            <p className="text-amber-700 text-sm leading-relaxed">Rotational traction cannot be assessed visually or by walking the field. It requires a calibrated rotational traction device and follows ASTM F1337 test protocol.</p>
+            <p className="text-amber-700 text-sm leading-relaxed">Rotational traction cannot be assessed visually or by walking the field. It requires a rotational traction device. ASTM F2333 describes how shoe-to-surface traction is measured.</p>
           </div>
         </div>
 

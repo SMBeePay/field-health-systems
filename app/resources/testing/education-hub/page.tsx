@@ -226,7 +226,6 @@ export default function TestingEducationHub() {
               "name": "Field Health Systems",
               "url": "https://www.fieldhealthsystems.com"
             },
-            "educationalCredentialAwarded": "Sports Surface Testing Certification",
             "offers": {
               "@type": "Course",
               "name": "Sports Surface Testing Professional Development",
@@ -436,17 +435,16 @@ export default function TestingEducationHub() {
             <div className="space-y-4 text-gray-700 leading-relaxed">
               <p>
                 This educational hub is maintained by Field Health Systems, the independent third-party testing
-                specialists who&apos;ve been protecting athletes and investments through professional field monitoring
-                for over a decade.
+                specialists focused on protecting athletes and field investments through regular field monitoring.
               </p>
               <p>
-                <strong>We have no conflicts of interest</strong> - we don&apos;t sell field products or maintenance services.
-                We simply provide the unbiased, data-driven testing and analysis that helps you make informed decisions
+                Field Health Systems <strong>does not sell field products or maintenance services</strong>.
+                We provide the data-driven testing and analysis that helps you make informed decisions
                 about field safety and maintenance.
               </p>
               <p>
-                Our professional-grade calibrated equipment and ASTM-compliant procedures ensure you&apos;re getting accurate,
-                reliable information you can trust when making critical safety decisions.
+                GMAX testing follows ASTM F1936 and the ASTM F355 test method, and every reading is documented so you can
+                see exactly what a safety decision is based on.
               </p>
             </div>
           </div>

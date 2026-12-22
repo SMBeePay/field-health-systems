@@ -76,12 +76,12 @@ export default function TestingResourcesPage() {
             <div className="text-sm text-red-800">Maximum GMAX reading for safe artificial turf</div>
           </div>
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
-            <div className="text-2xl font-bold text-blue-600 mb-2">Quarterly</div>
-            <div className="text-sm text-blue-800">Recommended GMAX testing frequency</div>
+            <div className="text-2xl font-bold text-blue-600 mb-2">2x a year</div>
+            <div className="text-sm text-blue-800">Our testing schedule for monitored fields</div>
           </div>
           <div className="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
             <div className="text-2xl font-bold mb-2" style={{ color: '#4CAF50' }}>ASTM</div>
-            <div className="text-sm text-green-800">F355A & F1936 compliance standards</div>
+            <div className="text-sm text-green-800">F355 test method & F1936 specification</div>
           </div>
         </div>
 
@@ -207,7 +207,7 @@ export default function TestingResourcesPage() {
         <section className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-8 text-center text-white">
           <h2 className="text-2xl font-bold mb-4">Need Professional Field Testing?</h2>
           <p className="text-lg mb-6 opacity-90">
-            Get certified GMAX testing and comprehensive field safety assessment from independent
+            Get GMAX testing to ASTM F1936 and comprehensive field safety assessment from independent
             testing specialists. Ensure compliance and protect your athletes with professional testing services.
           </p>
           <Link

@@ -207,7 +207,7 @@ export default function ScheduleAssessmentPage() {
               </h1>
 
               <p className="text-xl text-gray-600 mb-8">
-                Discover hidden issues before they become expensive problems. Our certified technicians will evaluate your field&apos;s safety, performance, and compliance in a comprehensive 60-90 minute assessment.
+                Discover hidden issues before they become expensive problems. We will evaluate your field&apos;s safety, performance, and compliance in a comprehensive 60-90 minute assessment.
               </p>
 
               {/* Value Points */}
@@ -215,7 +215,7 @@ export default function ScheduleAssessmentPage() {
                 {[
                   {
                     icon: <CheckCircle className="w-5 h-5 text-green-500" />,
-                    text: "Comprehensive GMAX, shear, and infill depth testing"
+                    text: "GMAX and infill depth testing"
                   },
                   {
                     icon: <CheckCircle className="w-5 h-5 text-green-500" />,
@@ -227,11 +227,11 @@ export default function ScheduleAssessmentPage() {
                   },
                   {
                     icon: <CheckCircle className="w-5 h-5 text-green-500" />,
-                    text: "Safety compliance evaluation for insurance/liability"
+                    text: "Readings compared with ASTM and Synthetic Turf Council limits"
                   },
                   {
                     icon: <CheckCircle className="w-5 h-5 text-green-500" />,
-                    text: "Budget planning consultation ($500 value)"
+                    text: "Budget planning discussion"
                   }
                 ].map((item, index) => (
                   <motion.div

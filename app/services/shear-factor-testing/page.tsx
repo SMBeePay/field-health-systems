@@ -21,7 +21,7 @@ export default function ShearFactorTestingPage() {
         <div className="relative z-10 max-w-5xl mx-auto px-6">
           <div className="max-w-3xl">
             <span className="bg-green-500/20 text-green-300 border border-green-400/30 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm inline-block mb-6">
-              ASTM F1337 Certified Testing
+              Available on Request
             </span>
             <h1 className="text-5xl font-bold text-white mb-6 leading-tight">
               Shear Factor Testing<br />
@@ -46,9 +46,9 @@ export default function ShearFactorTestingPage() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             {[
-              { stat: 'ASTM F1337', label: 'governing test standard' },
+              { stat: 'ASTM F2333', label: 'traction test method' },
               { stat: '25-50 Nm', label: 'typical safe operating range' },
-              { stat: 'ACL Tears', label: 'primary injury shear factor prevents' },
+              { stat: 'ACL Tears', label: 'injury linked to excess traction' },
             ].map(({ stat, label }) => (
               <div key={stat} className="border border-white/10 rounded-xl py-6 px-4">
                 <div className="text-3xl font-bold text-green-400 mb-1">{stat}</div>
@@ -67,7 +67,7 @@ export default function ShearFactorTestingPage() {
             Shear factor -- also called rotational traction -- measures the resistive torque a surface produces when a loaded cleat rotates. In practical terms: when an athlete plants a foot and pivots, the surface either releases the foot smoothly or grips it and holds. The magnitude of that grip is what shear factor quantifies.
           </p>
           <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-            The test is conducted per ASTM F1337 using a rotational traction device: a weighted probe with a cleat pattern is pressed into the surface under a standardized load, then rotated. The torque required to rotate it -- measured in Newton-meters (Nm) -- is the shear factor value.
+            ASTM F2333 describes how traction between an athletic shoe and a sports surface is measured; it does not set a pass/fail limit. A rotational traction test works like this: a weighted probe with a cleat pattern is pressed into the surface under a standardized load, then rotated. The torque required to rotate it -- measured in Newton-meters (Nm) -- is the shear factor value.
           </p>
           <p className="text-lg text-gray-600 leading-relaxed">
             Unlike GMAX, which has a single direction of failure (too high), shear factor can fail in both directions. A surface that grips too strongly is dangerous. A surface that releases too easily is also dangerous. The field has to occupy a specific middle range to be both functional and safe for athletic use.
@@ -169,7 +169,7 @@ export default function ShearFactorTestingPage() {
             <h2 className="text-3xl font-bold text-gray-900">How Field Health Systems Tests Shear Factor</h2>
           </div>
           <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-            We conduct shear factor testing per ASTM F1337 using a calibrated rotational traction device. As with GMAX testing, we test at multiple points across the full playing surface rather than a single center-field measurement.
+            Shear factor testing is an add-on to a standard assessment, available on request and quoted separately. As with GMAX testing, we test at multiple points across the full playing surface rather than a single center-field measurement.
           </p>
           <div className="space-y-4 mb-8">
             {[

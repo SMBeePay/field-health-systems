@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: "Complete Artificial Turf Maintenance Guide | Field Health Systems",
-  description: "Expert artificial turf maintenance guide covering cleaning procedures, infill management, testing schedules, and cost optimization. Reduce field repairs by 73% with proper maintenance protocols.",
+  description: "Expert artificial turf maintenance guide covering cleaning procedures, infill management, testing schedules, and cost optimization.",
   keywords: "artificial turf maintenance, synthetic turf care, field maintenance guide, turf cleaning procedures, infill maintenance, artificial turf maintenance schedule, synthetic field cleaning, turf field care, artificial grass maintenance, field maintenance best practices",
   openGraph: {
     title: "Complete Artificial Turf Maintenance Guide | Expert Field Care",
@@ -85,7 +85,7 @@ export default function ArtificialTurfMaintenanceGuide() {
               },
               {
                 "@type": "HowToStep",
-                "name": "Quarterly Testing",
+                "name": "Twice-Yearly Testing",
                 "text": "Perform GMAX testing and comprehensive field assessment",
                 "position": 4
               }
@@ -124,8 +124,8 @@ export default function ArtificialTurfMaintenanceGuide() {
           </h1>
 
           <p className="text-xl text-gray-600 leading-relaxed mb-6">
-            Proper artificial turf maintenance extends field life by up to 40% and reduces emergency repairs by 73%.
-            This comprehensive guide covers everything from daily cleaning to quarterly assessments, helping you maximize
+            Proper artificial turf maintenance helps extend field life and catch problems before they become emergency repairs.
+            This comprehensive guide covers everything from daily cleaning to twice-yearly assessments, helping you maximize
             your field investment while ensuring optimal player safety and performance.
           </p>
 
@@ -297,9 +297,9 @@ export default function ArtificialTurfMaintenanceGuide() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div className="bg-white border border-gray-200 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Quarterly GMAX Testing</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Twice-Yearly GMAX Testing</h3>
               <ul className="space-y-2 text-gray-700">
-                <li>• Required for safety compliance</li>
+                <li>• Checks the field against ASTM F1936 limits</li>
                 <li>• Tests surface hardness and shock absorption</li>
                 <li>• Identifies areas needing maintenance</li>
                 <li>• Documents field performance over time</li>
@@ -340,7 +340,7 @@ export default function ArtificialTurfMaintenanceGuide() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <h4 className="font-semibold text-green-900 mb-2">Preventive Maintenance</h4>
-                <p className="text-green-800 text-sm">Regular care prevents 73% of emergency repairs, saving $15,000-$30,000 annually per field.</p>
+                <p className="text-green-800 text-sm">Regular care helps catch problems while they are still small, planned repairs.</p>
               </div>
               <div>
                 <h4 className="font-semibold text-green-900 mb-2">Bulk Purchasing</h4>
@@ -372,7 +372,7 @@ export default function ArtificialTurfMaintenanceGuide() {
         <section className="rounded-lg p-8 text-center text-white" style={{ background: 'linear-gradient(to right, #4CAF50, #2563eb)' }}>
           <h2 className="text-2xl font-bold mb-4">Need Professional Field Assessment?</h2>
           <p className="text-lg mb-6 opacity-90">
-            Our certified experts can evaluate your current maintenance practices and develop a customized care plan
+            We can evaluate your current maintenance practices and develop a customized care plan
             to maximize your field investment.
           </p>
           <div className="space-x-4">

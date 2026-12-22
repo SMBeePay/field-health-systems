@@ -42,7 +42,7 @@ const featuredResources: ResourceCard[] = [
   },
   {
     title: "Complete Artificial Turf Maintenance Guide",
-    description: "Comprehensive guide covering all aspects of artificial turf maintenance, from daily cleaning to seasonal deep maintenance. Reduce field repairs by 73% with proper care.",
+    description: "Comprehensive guide covering all aspects of artificial turf maintenance, from daily cleaning to seasonal deep maintenance.",
     href: "/resources/maintenance/guides/artificial-turf-maintenance-complete-guide",
     category: "Maintenance",
     readTime: "12 min read",
@@ -271,7 +271,7 @@ export default function ResourcesPage() {
       <section className="mt-16 rounded-lg p-8 text-center text-white" style={{ background: 'linear-gradient(to right, #4CAF50, #2563eb)' }}>
         <h2 className="text-2xl font-bold mb-4">Need Expert Field Assessment?</h2>
         <p className="text-lg mb-6 opacity-90">
-          Get professional GMAX testing and comprehensive field health analysis from certified experts.
+          Get professional GMAX testing and comprehensive field health analysis from an independent third party.
         </p>
         <Link
           href="/contact"

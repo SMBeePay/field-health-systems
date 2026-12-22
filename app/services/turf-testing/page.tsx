@@ -21,7 +21,7 @@ const testingServices = [
   {
     icon: <Activity className="w-8 h-8 text-blue-600" />,
     name: 'Shear Factor Testing',
-    standard: 'ASTM F1337',
+    standard: 'Available on request',
     description: 'Rotational traction testing that measures how much resistance the surface provides when an athlete plants and cuts. Too much traction causes ACL tears. Too little causes slips and falls.',
     what: [
       'Rotational resistance at multiple field locations',
@@ -221,7 +221,7 @@ export default function ServicesPage() {
             <span className="text-green-400">In One Place.</span>
           </h1>
           <p className="text-xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Professional on-site testing across every key metric -- GMAX, shear factor, infill depth, and field condition -- combined with a software platform that tracks every result over time.
+            On-site GMAX, infill depth, and field condition testing, with shear factor testing available on request, combined with a software platform that tracks every result over time.
           </p>
           <Link
             href="/schedule-assessment"
@@ -240,7 +240,7 @@ export default function ServicesPage() {
           <div className="text-center mb-14">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">On-Site Testing Services</h2>
             <p className="text-xl text-gray-500 max-w-2xl mx-auto">
-              Every visit covers all four testing areas. You get a complete picture of your field, not just one metric.
+              Every visit covers GMAX, infill depth, and field condition. Shear factor testing can be added and is quoted separately.
             </p>
           </div>
 
@@ -334,7 +334,7 @@ export default function ServicesPage() {
               {
                 step: '1',
                 title: 'We Come to You',
-                desc: 'Our technician visits your fields and runs all four testing protocols. Typically 60-90 minutes per field.',
+                desc: 'We visit twice a year and test GMAX, infill depth, and field condition. Typically 60-90 minutes per field.',
               },
               {
                 step: '2',

@@ -156,7 +156,7 @@ export default function ElPasoPage() {
           <h2 className="text-3xl font-bold text-white mb-4">Schedule an El Paso Field Assessment</h2>
           <p className="text-gray-300 mb-8 text-lg">
             Distance is not a barrier. Field Health Systems serves El Paso and Far West Texas with the same
-            independent, certified testing your athletes deserve.
+            independent, documented testing your athletes deserve.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/schedule-assessment">

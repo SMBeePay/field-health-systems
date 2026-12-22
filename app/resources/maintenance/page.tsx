@@ -71,8 +71,8 @@ export default function MaintenanceResourcesPage() {
         {/* Quick Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <div className="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
-            <div className="text-2xl font-bold mb-2" style={{ color: '#4CAF50' }}>73%</div>
-            <div className="text-sm text-green-800">Reduction in emergency repairs with proper maintenance</div>
+            <div className="text-2xl font-bold mb-2" style={{ color: '#4CAF50' }}>2x a year</div>
+            <div className="text-sm text-green-800">Independent testing in a monitoring agreement</div>
           </div>
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
             <div className="text-2xl font-bold text-blue-600 mb-2">40%</div>

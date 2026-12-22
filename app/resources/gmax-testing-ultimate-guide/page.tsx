@@ -78,7 +78,7 @@ export default function GMAXTestingGuidePage() {
                 "name": "How much does GMAX testing cost?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Professional GMAX testing typically costs between $750-$1,500 per field, depending on field size, location, and testing frequency. Annual monitoring programs with multiple tests per year often have discounted rates. This investment is minimal compared to the $2M+ potential liability from an untested field or the $500K-$800K cost of emergency field replacement."
+                  "text": "Field Health Systems charges $2,500 per field per year for a monitoring agreement with two on-site assessments, or $3,500 per field for a one-time test. An agreement costs less and builds a year-over-year record of the field. Either is small compared to the $2M+ potential liability from an untested field or the $500K-$800K cost of emergency field replacement."
                 }
               },
               {
@@ -102,7 +102,7 @@ export default function GMAXTestingGuidePage() {
                 "name": "Can I do GMAX testing myself or use my maintenance company?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Valid GMAX testing requires ASTM F355-A compliant equipment ($15,000+) with annual calibration certification, professional training, and liability insurance. Testing by your maintenance company creates a conflict of interest and may not be accepted by insurance or in legal proceedings. Independent third-party testing provides objective, defensible results."
+                  "text": "No. Valid GMAX testing requires an ASTM F355 impact test device with a current calibration certificate and someone trained to run the method. Testing by your maintenance company creates a conflict of interest and may not be accepted by insurance or in legal proceedings. Independent third-party testing provides objective, defensible results."
                 }
               },
               {
@@ -110,7 +110,7 @@ export default function GMAXTestingGuidePage() {
                 "name": "How often should schools test their fields?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Minimum annual testing is recommended for all fields. High-use football fields should be tested bi-annually (pre-season and mid-season). Multi-sport fields with year-round use benefit from quarterly testing. Texas fields should be tested post-summer to assess heat damage. Always test after severe weather events or if players report hardness concerns."
+                  "text": "Minimum annual testing is recommended for all fields. High-use football and multi-sport fields should be tested twice a year (for example, pre-season and mid-season). Texas fields should be tested post-summer to assess heat damage. Always test after severe weather events or if players report hardness concerns."
                 }
               },
               {
@@ -363,11 +363,11 @@ export default function GMAXTestingGuidePage() {
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-8">
             <h4 className="text-xl font-bold text-gray-900 mb-4">Testing Equipment Components:</h4>
             <ul className="space-y-3 text-gray-700">
-              <li><strong>Missile:</strong> A 20-pound cylindrical test object with a hemispherical striking surface</li>
+              <li><strong>Missile:</strong> A 20-pound cylindrical test object with a flat striking surface</li>
               <li><strong>Accelerometer:</strong> Precision sensor that measures impact G-forces (typically accurate to ±2%)</li>
               <li><strong>Drop mechanism:</strong> Releases the missile from exactly 24 inches above the surface</li>
               <li><strong>Data collection system:</strong> Records and analyzes impact measurements in real-time</li>
-              <li><strong>Calibration verification:</strong> Professional equipment costs $15,000+ and requires annual calibration certification</li>
+              <li><strong>Calibration verification:</strong> A current calibration certificate for the device</li>
             </ul>
           </div>
 
@@ -412,7 +412,7 @@ export default function GMAXTestingGuidePage() {
 
           <div className="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8">
             <p className="text-blue-900">
-              <strong>Professional Difference:</strong> While basic "homemade" drop tests exist, only ASTM F355-A compliant equipment provides accurate, defensible, insurance-acceptable results. Professional-grade equipment costs $15,000 to $25,000 and requires annual calibration certification to ensure accuracy.
+              <strong>Professional Difference:</strong> While basic "homemade" drop tests exist, a device built to the ASTM F355 method, with a current calibration certificate, gives you results you can compare against the ASTM F1936 limit.
             </p>
           </div>
 
@@ -527,8 +527,8 @@ export default function GMAXTestingGuidePage() {
             </div>
             <div className="grid md:grid-cols-3 gap-6">
               <div>
-                <p className="text-sm text-red-700 mb-1">Annual GMAX Testing</p>
-                <p className="text-3xl font-bold text-red-900">$750</p>
+                <p className="text-sm text-red-700 mb-1">Monitoring Agreement, Per Field Per Year</p>
+                <p className="text-3xl font-bold text-red-900">$2,500</p>
               </div>
               <div>
                 <p className="text-sm text-red-700 mb-1">Average Injury Settlement</p>
@@ -580,7 +580,7 @@ export default function GMAXTestingGuidePage() {
                 </tr>
                 <tr>
                   <td className="p-4 text-gray-700">Multi-Sport (Year-Round)</td>
-                  <td className="p-4 text-gray-700"><strong>Quarterly</strong> (Every 3 months)</td>
+                  <td className="p-4 text-gray-700"><strong>Twice a year</strong> (Pre-season + Mid-season)</td>
                 </tr>
                 <tr>
                   <td className="p-4 text-gray-700">Low Usage (&lt;20 hrs/week)</td>
@@ -588,7 +588,7 @@ export default function GMAXTestingGuidePage() {
                 </tr>
                 <tr>
                   <td className="p-4 text-gray-700">High Usage (40+ hrs/week)</td>
-                  <td className="p-4 text-gray-700"><strong>Quarterly</strong></td>
+                  <td className="p-4 text-gray-700"><strong>Twice a year</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -759,7 +759,7 @@ export default function GMAXTestingGuidePage() {
 
           <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6">
             <p className="text-yellow-900">
-              <strong>When in doubt, test.</strong> A $750 test is a small investment compared to a career-ending injury or million-dollar lawsuit. If something doesn&apos;t feel right, trust your instincts and schedule professional testing.
+              <strong>When in doubt, test.</strong> Testing is a small investment compared to a career-ending injury or million-dollar lawsuit. If something doesn&apos;t feel right, trust your instincts and schedule professional testing.
             </p>
           </div>
         </section>
@@ -778,7 +778,7 @@ export default function GMAXTestingGuidePage() {
             <div className="bg-green-50 border-2 border-green-200 rounded-xl p-6">
               <CheckCircle className="w-8 h-8 text-green-600 mb-3" />
               <h4 className="font-bold text-gray-900 mb-2">ASTM F355-A Compliant Equipment</h4>
-              <p className="text-gray-700 text-sm">Professional-grade testing device ($15K+) with annual calibration certification</p>
+              <p className="text-gray-700 text-sm">A device built to the ASTM F355 method, with a current calibration certificate</p>
             </div>
 
             <div className="bg-green-50 border-2 border-green-200 rounded-xl p-6">
@@ -821,7 +821,7 @@ export default function GMAXTestingGuidePage() {
             </li>
             <li className="flex items-start space-x-2">
               <span className="text-red-600 font-bold">✗</span>
-              <span>Price significantly below market rate ($750 is typical)</span>
+              <span>No mention of which ASTM method was used</span>
             </li>
           </ul>
         </section>
@@ -869,7 +869,7 @@ export default function GMAXTestingGuidePage() {
           <h3 className="text-2xl font-bold text-gray-900 mb-4">The Bottom Line</h3>
 
           <p className="text-xl text-gray-700 leading-relaxed mb-6">
-            For less than $1,000 per year, you can ensure your athletic fields meet safety standards, protect your student-athletes from preventable injuries, demonstrate duty of care, and defend your district against liability.
+            For $2,500 per field per year, you can check your fields against published safety limits twice a year and keep a dated, independent record of their condition.
           </p>
 
           <p className="text-xl text-gray-700 leading-relaxed mb-8">
@@ -879,7 +879,7 @@ export default function GMAXTestingGuidePage() {
           <div className="bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-300 rounded-2xl p-8">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">Ready to Get Started?</h3>
             <p className="text-lg text-gray-700 mb-6">
-              Schedule your professional GMAX field assessment today. Our certified technicians will test your field, provide a comprehensive report, and recommend any necessary remediation.
+              Schedule your professional GMAX field assessment today. We will test your field, provide a comprehensive report, and recommend any necessary remediation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/schedule-assessment">
@@ -902,7 +902,7 @@ export default function GMAXTestingGuidePage() {
               </Link>
             </div>
             <p className="text-sm text-gray-600 mt-4">
-              ✓ ASTM-Certified Equipment | ✓ Professional Liability Coverage | ✓ 20+ Years Experience
+              ✓ Independent Third Party | ✓ Testing to ASTM F1936 | ✓ Written Report
             </p>
           </div>
         </section>
@@ -915,7 +915,7 @@ export default function GMAXTestingGuidePage() {
             <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-3">How much does GMAX testing cost?</h3>
               <p className="text-gray-700">
-                Professional GMAX testing typically costs between $750-$1,500 per field, depending on field size, location, and testing frequency. Annual monitoring programs with multiple tests per year often have discounted rates. This investment is minimal compared to the $2M+ potential liability from an untested field or the $500K-$800K cost of emergency field replacement.
+                Field Health Systems charges $2,500 per field per year for a monitoring agreement with two on-site assessments, or $3,500 per field for a one-time test. An agreement costs less and builds a year-over-year record of the field. Either is small compared to the $2M+ potential liability from an untested field or the $500K-$800K cost of emergency field replacement.
               </p>
             </div>
 
@@ -936,14 +936,14 @@ export default function GMAXTestingGuidePage() {
             <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-3">Can I do GMAX testing myself or use my maintenance company?</h3>
               <p className="text-gray-700">
-                No. Valid GMAX testing requires ASTM F355-A compliant equipment ($15,000+) with annual calibration certification, professional training, and liability insurance. Testing by your maintenance company creates a conflict of interest and may not be accepted by insurance or in legal proceedings. Independent third-party testing provides objective, defensible results.
+                No. Valid GMAX testing requires an ASTM F355 impact test device with a current calibration certificate and someone trained to run the method. Testing by your maintenance company creates a conflict of interest and may not be accepted by insurance or in legal proceedings. Independent third-party testing provides objective, defensible results.
               </p>
             </div>
 
             <div className="bg-white border-2 border-gray-200 rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-3">How often should schools test their fields?</h3>
               <p className="text-gray-700">
-                Minimum annual testing is recommended for all fields. High-use football fields should be tested bi-annually (pre-season and mid-season). Multi-sport fields with year-round use benefit from quarterly testing. Texas fields should be tested post-summer to assess heat damage. Always test after severe weather events or if players report hardness concerns.
+                Minimum annual testing is recommended for all fields. High-use football and multi-sport fields should be tested twice a year (for example, pre-season and mid-season). Texas fields should be tested post-summer to assess heat damage. Always test after severe weather events or if players report hardness concerns.
               </p>
             </div>
 
@@ -979,7 +979,7 @@ export default function GMAXTestingGuidePage() {
             Ready to Protect Your Athletes and Your District?
           </h2>
           <p className="text-xl text-green-100 mb-8 max-w-3xl mx-auto">
-            Schedule a professional GMAX field assessment today. Our certified technicians use $15,000+ calibrated equipment to provide accurate, defensible results.
+            Schedule a professional GMAX field assessment today. Testing follows ASTM F1936, with every reading documented.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/schedule-assessment">
@@ -988,15 +988,15 @@ export default function GMAXTestingGuidePage() {
                 <span>Schedule Assessment</span>
               </button>
             </Link>
-            <Link href="tel:+1234567890">
+            <Link href="/contact">
               <button className="px-8 py-4 rounded-lg text-lg font-semibold transition-colors inline-flex items-center space-x-2 border-2 border-white text-white hover:bg-green-700">
                 <Phone className="w-5 h-5" />
-                <span>Call for Quote</span>
+                <span>Contact Us</span>
               </button>
             </Link>
           </div>
           <p className="text-green-100 mt-6">
-            ✓ 20+ Years Experience | ✓ ASTM-Certified Equipment | ✓ Professional Liability Coverage
+            ✓ Independent Third Party | ✓ Testing to ASTM F1936 | ✓ Written Report
           </p>
         </div>
       </section>

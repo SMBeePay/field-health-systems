@@ -529,7 +529,7 @@ export default function AthleteSafetyPage() {
                   <div>
                     <h4 className="font-semibold text-orange-800">Establish Testing Schedule</h4>
                     <p className="text-sm text-orange-700">
-                      Implement quarterly professional assessments to monitor field degradation
+                      Schedule twice-yearly professional assessments to monitor field degradation
                     </p>
                   </div>
                 </div>
@@ -604,13 +604,11 @@ export default function AthleteSafetyPage() {
                   Professional Testing & Maintenance
                 </h4>
                 <ul className="space-y-2 text-sm text-green-700">
-                  <li>• Annual GMAX testing: $1,000</li>
-                  <li>• Quarterly assessments: $2,500/field/year</li>
+                  <li>• Two independent assessments a year, GMAX included: $2,500/field</li>
                   <li>• Preventive maintenance: $3,000-5,000/year</li>
-                  <li>• Professional equipment: $15,000 (optional)</li>
                 </ul>
                 <div className="mt-4 p-3 bg-green-200 rounded">
-                  <div className="font-bold text-green-800">Total: $6,500-8,500/year</div>
+                  <div className="font-bold text-green-800">Total: $5,500-7,500/year</div>
                 </div>
               </div>
 

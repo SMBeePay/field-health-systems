@@ -372,8 +372,8 @@ export default function MarketingHomePage() {
                 <div className="text-sm text-gray-600">Potential injury risk reduction with proper maintenance</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold mb-2" style={{ color: '#43B02A' }}>&lt;$1,000</div>
-                <div className="text-sm text-gray-600">Annual GMAX testing cost vs. potential injury liability</div>
+                <div className="text-3xl font-bold mb-2" style={{ color: '#43B02A' }}>2x a year</div>
+                <div className="text-sm text-gray-600">Independent testing on every field in a monitoring agreement</div>
               </div>
             </div>
 
@@ -457,7 +457,7 @@ export default function MarketingHomePage() {
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-5 h-5 text-[#43B02A] mt-1 flex-shrink-0" />
-                  <p className="text-green-700">Professional quarterly assessments catch problems before they become disasters</p>
+                  <p className="text-green-700">Twice-yearly independent assessments catch problems before they become disasters</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="w-5 h-5 text-[#43B02A] mt-1 flex-shrink-0" />
@@ -630,8 +630,8 @@ export default function MarketingHomePage() {
                     <CheckCircle className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold text-[#0D1B2A]">20+ Years Industry Experience</p>
-                    <p className="text-sm text-gray-600">Certified technicians with decades of turf management expertise</p>
+                    <p className="font-semibold text-[#0D1B2A]">Independent Third-Party Reports</p>
+                    <p className="text-sm text-gray-600">A written field condition report from someone who did not install or maintain your turf</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
@@ -639,8 +639,8 @@ export default function MarketingHomePage() {
                     <CheckCircle className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold text-[#0D1B2A]">Professional-Grade Equipment</p>
-                    <p className="text-sm text-gray-600">$15,000+ calibrated GMAX testing equipment, not basic consumer tools</p>
+                    <p className="font-semibold text-[#0D1B2A]">Recognized Test Methods</p>
+                    <p className="text-sm text-gray-600">GMAX testing follows ASTM F1936, using the ASTM F355 impact test method</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
@@ -657,8 +657,8 @@ export default function MarketingHomePage() {
                     <CheckCircle className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold text-[#0D1B2A]">Legal Documentation</p>
-                    <p className="text-sm text-gray-600">Professional liability coverage and compliance reporting</p>
+                    <p className="font-semibold text-[#0D1B2A]">Documented Record</p>
+                    <p className="text-sm text-gray-600">Dated reports that show how each field changes from visit to visit</p>
                   </div>
                 </div>
               </div>
@@ -844,7 +844,7 @@ export default function MarketingHomePage() {
                     <Phone className="w-5 h-5 text-[#43B02A] mt-1 flex-shrink-0" />
                     <div>
                       <p className="font-semibold text-gray-900 text-sm">Direct Technician Contact</p>
-                      <p className="text-sm text-gray-600">One-tap access to certified professionals for emergency response</p>
+                      <p className="text-sm text-gray-600">One-tap access to contact us when a field needs attention</p>
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
@@ -893,7 +893,7 @@ export default function MarketingHomePage() {
                 <Users className="w-6 h-6 text-[#43B02A]" />
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-4">Independent Field Testing</h3>
-              <p className="text-gray-600 mb-4">Unbiased 3rd party testing by certified technicians using professional-grade equipment for accurate, reliable data</p>
+              <p className="text-gray-600 mb-4">Unbiased 3rd party testing that follows ASTM methods, with every reading documented</p>
 
               {/* Field Testing Image Placeholder */}
               <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-lg p-4 border border-green-200">
@@ -902,7 +902,7 @@ export default function MarketingHomePage() {
                     <Target className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Live Testing Session</p>
+                    <p className="font-medium text-gray-900 text-sm">Example Testing Session</p>
                     <p className="text-xs text-gray-600">North Field - Football</p>
                   </div>
                 </div>
@@ -913,7 +913,7 @@ export default function MarketingHomePage() {
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Technician:</span>
-                    <span className="font-medium">J. Martinez, Certified</span>
+                    <span className="font-medium">Sample data</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div className="bg-[#43B02A] h-2 rounded-full" style={{width: '85%'}}></div>
@@ -1063,13 +1063,13 @@ export default function MarketingHomePage() {
               viewport={{ once: true }}
             >
               <h2 className="text-4xl md:text-5xl font-bold text-[#0D1B2A] mb-4">
-                Custom Pricing for Your Needs
+                Simple, Per-Field Pricing
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Get a free quote tailored to your facility and testing schedule
+                One report is a snapshot. A testing agreement shows how your fields change over time.
               </p>
               <p className="text-lg text-[#1E88E5] mt-3 font-semibold">
-                Volume discounts available for multiple fields and regular testing
+                Agreements cost less per year than a single one-time test
               </p>
             </motion.div>
           </div>
@@ -1084,20 +1084,20 @@ export default function MarketingHomePage() {
             >
               <div className="text-center mb-8">
                 <h3 className="text-2xl font-bold text-[#0D1B2A] mb-2">One-Time Testing</h3>
-                <div className="text-4xl font-bold bg-gradient-to-r from-[#1E88E5] to-[#1976D2] bg-clip-text text-transparent mb-2">Custom Quote</div>
-                <div className="text-gray-600">single field inspection</div>
+                <div className="text-4xl font-bold bg-gradient-to-r from-[#1E88E5] to-[#1976D2] bg-clip-text text-transparent mb-2">$3,500</div>
+                <div className="text-gray-600">per field, single visit</div>
                 <div className="mt-3 inline-flex items-center gap-2 text-sm text-[#43B02A] font-semibold bg-[#43B02A]/10 px-4 py-2 rounded-full">
                   <CheckCircle className="w-4 h-4" />
-                  Free quote • No obligation
+                  For a one-off need
                 </div>
               </div>
 
               <div className="space-y-4 mb-8">
                 {[
-                  "Comprehensive GMAX, shear, infill testing",
+                  "1 on-site assessment",
+                  "GMAX, infill depth, and visual condition",
                   "Digital photo documentation",
-                  "Professional written report",
-                  "Safety compliance assessment",
+                  "Independent written report",
                   "Maintenance recommendations",
                   "No ongoing software access"
                 ].map((feature, index) => (
@@ -1131,24 +1131,24 @@ export default function MarketingHomePage() {
             >
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                 <span className="bg-[#1E88E5] text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg">
-                  Most Popular
+                  Best Value
                 </span>
               </div>
 
               <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold mb-2">Premium Monitoring</h3>
-                <div className="text-4xl font-bold mb-2">Custom Quote</div>
+                <h3 className="text-2xl font-bold mb-2">Annual Monitoring Agreement</h3>
+                <div className="text-4xl font-bold mb-2">$2,500</div>
                 <div className="text-gray-300">per field, per year</div>
                 <div className="mt-3 inline-flex items-center gap-2 text-sm text-[#43B02A] font-semibold bg-[#43B02A]/20 px-4 py-2 rounded-full">
                   <CheckCircle className="w-4 h-4" />
-                  Free quote • Volume discounts available
+                  2 visits a year • Multi-year terms available
                 </div>
               </div>
 
               <div className="space-y-4 mb-8">
                 {[
-                  "4 quarterly professional assessments",
-                  "Comprehensive GMAX, shear, infill testing",
+                  "2 on-site assessments per year",
+                  "GMAX, infill depth, and visual condition",
                   "Digital photo documentation",
                   "Professional written reports",
                   "Full software dashboard access",
@@ -1171,13 +1171,13 @@ export default function MarketingHomePage() {
 
               <Link href="/schedule-assessment" className="w-full">
                 <button className="w-full bg-[#1E88E5] py-4 rounded-lg font-bold hover:bg-[#1976D2] transition-all shadow-lg text-white">
-                  Get Your Free Quote
+                  Start an Agreement
                 </button>
               </Link>
             </motion.div>
           </div>
 
-          {/* Volume Discount Information */}
+          {/* Agreement vs. one-time comparison */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1186,8 +1186,8 @@ export default function MarketingHomePage() {
             className="mt-12 bg-white p-8 rounded-2xl shadow-lg border border-gray-200 text-center max-w-4xl mx-auto"
           >
             <div className="mb-6">
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Common Discounts Available</h3>
-              <p className="text-gray-600">Save more with volume and frequency discounts tailored to your facility</p>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Why Agreements Beat One-Time Tests</h3>
+              <p className="text-gray-600">A single test tells you where a field is today. Repeat testing tells you where it is heading.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -1195,22 +1195,22 @@ export default function MarketingHomePage() {
                 <div className="w-16 h-16 bg-[#43B02A] rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
                   <Target className="w-8 h-8 text-white" />
                 </div>
-                <h4 className="font-bold text-[#0D1B2A] mb-2">Multiple Fields</h4>
-                <p className="text-sm text-gray-600">Save more as you add fields to your monitoring program</p>
-                <p className="text-xs text-[#43B02A] font-bold mt-2">2+ fields qualify for discounts</p>
+                <h4 className="font-bold text-[#0D1B2A] mb-2">Lower Cost</h4>
+                <p className="text-sm text-gray-600">Two assessments a year for $1,000 less than a single one-time test</p>
+                <p className="text-xs text-[#43B02A] font-bold mt-2">$1,250 per visit vs. $3,500</p>
               </div>
               <div className="text-center p-6 bg-gradient-to-br from-[#1E88E5]/5 to-[#1E88E5]/10 rounded-xl border border-[#1E88E5]/20">
                 <div className="w-16 h-16 bg-[#1E88E5] rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
                   <Calendar className="w-8 h-8 text-white" />
                 </div>
-                <h4 className="font-bold text-[#0D1B2A] mb-2">Testing Frequency</h4>
-                <p className="text-sm text-gray-600">Lower per-test costs with quarterly or bi-annual programs</p>
-                <p className="text-xs text-[#1E88E5] font-bold mt-2">Annual programs get best rates</p>
+                <h4 className="font-bold text-[#0D1B2A] mb-2">A Year-Over-Year Record</h4>
+                <p className="text-sm text-gray-600">Every visit adds to a documented history of how each field is wearing</p>
+                <p className="text-xs text-[#1E88E5] font-bold mt-2">Multi-year terms available</p>
               </div>
             </div>
 
             <div className="mb-6 p-6 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200">
-              <h4 className="font-bold text-[#0D1B2A] mb-4">What affects your quote?</h4>
+              <h4 className="font-bold text-[#0D1B2A] mb-4">What goes into your proposal?</h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-700">
                 <div className="flex items-center space-x-2">
                   <div className="w-5 h-5 rounded-full bg-[#43B02A] flex items-center justify-center flex-shrink-0">
@@ -1222,13 +1222,13 @@ export default function MarketingHomePage() {
                   <div className="w-5 h-5 rounded-full bg-[#43B02A] flex items-center justify-center flex-shrink-0">
                     <CheckCircle className="w-3 h-3 text-white" />
                   </div>
-                  <span className="font-medium">Testing frequency</span>
+                  <span className="font-medium">Length of agreement</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="w-5 h-5 rounded-full bg-[#43B02A] flex items-center justify-center flex-shrink-0">
                     <CheckCircle className="w-3 h-3 text-white" />
                   </div>
-                  <span className="font-medium">Service level selected</span>
+                  <span className="font-medium">Preferred test dates</span>
                 </div>
               </div>
             </div>
@@ -1304,7 +1304,7 @@ export default function MarketingHomePage() {
                         <FileText className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-gray-900">Quarterly Field Assessment Report</h4>
+                        <h4 className="font-semibold text-gray-900">Field Assessment Report</h4>
                         <p className="text-sm text-gray-600">Lincoln High School - Q1 2025</p>
                       </div>
                     </div>
@@ -1400,27 +1400,27 @@ export default function MarketingHomePage() {
             {[
               {
                 question: "How often should artificial turf fields be professionally tested?",
-                answer: "Professional artificial turf maintenance testing should be conducted quarterly (every 3 months) to monitor field safety, performance metrics like GMAX and infill depth, and identify potential issues before they become costly emergency repairs. Regular synthetic field testing ensures optimal playing conditions and extends field lifespan."
+                answer: "We test twice a year. Two visits let you see how a field changes across a season of play, and repeat testing builds a year-over-year record of GMAX, infill depth, and surface condition. That record helps you spot problem areas early and plan maintenance and replacement budgets."
               },
               {
                 question: "What is GMAX testing and why is it important for artificial turf maintenance?",
                 answer: "GMAX testing measures the shock absorption of artificial turf fields, which is critical for athlete safety. Professional GMAX testing ensures your synthetic field meets safety standards (under 200 for football, under 130 for soccer). Regular GMAX monitoring helps identify when artificial turf maintenance is needed to prevent injuries."
               },
               {
-                question: "How much does professional artificial turf field maintenance cost?",
-                answer: "Our comprehensive artificial turf maintenance monitoring service costs $2,500 per field per year, which includes quarterly professional testing, GMAX analysis, infill depth measurement, and detailed maintenance recommendations. This proactive approach may help avoid costly emergency synthetic field repairs.*"
+                question: "How much does independent turf field testing cost?",
+                answer: "A monitoring agreement is $2,500 per field per year and includes two on-site assessments, GMAX testing, infill depth measurement, a visual condition inspection, and written reports. A one-time test is $3,500 per field. Most of the value comes from tracking a field over time, so we recommend an agreement."
               },
               {
-                question: "What artificial turf maintenance services are included in field monitoring?",
-                answer: "Our artificial turf maintenance program includes professional GMAX testing, shear factor analysis, infill depth measurement, visual field inspection, digital photo documentation, professional written reports, online dashboard access, and expert maintenance planning consultation for your synthetic sports field."
+                question: "What is included in field monitoring?",
+                answer: "Each assessment includes GMAX testing, infill depth measurement, a visual field inspection, digital photo documentation, a written report, and online dashboard access. Shear factor (rotational traction) testing is available on request and quoted separately."
               },
               {
                 question: "Can artificial turf maintenance prevent expensive field repairs?",
                 answer: "Professional artificial turf maintenance monitoring can help reduce emergency repairs by identifying synthetic field issues early through regular testing and professional assessment. Schools may be able to schedule planned maintenance that typically costs less than emergency turf field repairs.*"
               },
               {
-                question: "What synthetic field testing equipment do you use?",
-                answer: "We use professional-grade artificial turf testing equipment including calibrated GMAX devices for shock absorption measurement, infill depth gauges, and specialized tools for shear factor analysis. All synthetic field testing equipment is regularly calibrated to ensure accurate artificial turf maintenance assessments."
+                question: "What standards does your testing follow?",
+                answer: "GMAX testing follows ASTM F1936, the specification for impact attenuation of synthetic turf playing systems, using the ASTM F355 test method: a 20 lb flat-faced missile dropped from 24 inches. ASTM publishes test methods; it does not certify testing companies, so ask any provider which method they follow and for the calibration certificate for the device used on your field."
               }
             ].map((faq, index) => (
               <motion.div

@@ -276,7 +276,7 @@ export default function PartnershipsPage() {
                   "Preferred pricing for partner organization members",
                   "Co-branded safety materials and marketing collateral",
                   "Priority scheduling for partner district assessments",
-                  "Quarterly risk reduction reports and claims data analysis",
+                  "Twice-yearly risk reduction reports and claims data analysis",
                   "Joint webinars and educational content development",
                   "Direct liaison support for underwriting and claims teams",
                   "Custom dashboard for tracking partner district compliance",
@@ -663,7 +663,7 @@ export default function PartnershipsPage() {
               <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-12 text-white/60">
                 <div className="flex items-center space-x-2">
                   <Shield className="w-4 h-4" />
-                  <span>ASTM-Certified Field Testing</span>
+                  <span>GMAX Testing to ASTM F1936</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Award className="w-4 h-4" />
